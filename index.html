@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#050814" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <title>NHK-158 // Command Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #050814;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(6, 182, 212, 0.16), transparent 38%),
+        radial-gradient(circle at 80% 25%, rgba(139, 92, 246, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 42%),
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      background-attachment: fixed;
+    }
+    .launcher-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.86) 0%, rgba(8, 13, 28, 0.94) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: rgba(6, 182, 212, 0.2);
+    }
+    .launcher-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.12), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .launcher-btn:hover::before {
+      opacity: 1;
+    }
+    .launcher-btn:hover {
+      transform: translateY(-5px) scale(1.01);
+    }
+    .launcher-btn:active {
+      transform: scale(0.98);
+    }
+    .launcher-cyan:hover {
+      border-color: rgba(34, 211, 238, 0.65);
+      box-shadow: 0 22px 46px -14px rgba(6, 182, 212, 0.35), inset 0 1px 0 rgba(34, 211, 238, 0.2);
+    }
+    .launcher-violet:hover {
+      border-color: rgba(167, 139, 250, 0.65);
+      box-shadow: 0 22px 46px -14px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(167, 139, 250, 0.2);
+    }
+    .launcher-emerald:hover {
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 22px 46px -14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(52, 211, 153, 0.2);
+    }
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-1 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-2 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both; }
+    .stagger-3 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 2.4s linear infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-10 selection:bg-cyan-500/30">
+
+  <!-- Top Minimal Status Bar -->
+  <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+      <span class="text-xs font-mono tracking-widest uppercase text-slate-300" id="sydneyClock">
+        Sydney NSW • AEDT
+      </span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        id="resumeLastBtn"
+        type="button"
+        class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-xs font-mono text-cyan-200 transition"
+      >
+        <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
+        <span id="resumeLastLabel">Resume Last</span>
+      </button>
+      <button
+        id="openSettingsBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-xs font-mono text-slate-300 hover:text-white transition"
+      >
+        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-cyan-400"></i>
+        Edit Links
+      </button>
+    </div>
+  </header>
+
+  <!-- Centerpiece: Title + 3 Slick Dashboard Buttons -->
+  <main class="max-w-5xl w-full mx-auto my-auto py-10 sm:py-14">
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-mono uppercase tracking-widest text-cyan-300 mb-4">
+        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+        <span id="greetingBadge">Personal Command Portal</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+        NEXUS <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">COMMAND</span>
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-400">
+        Select a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-violet-300">2</span>, <span class="font-mono text-emerald-300">3</span>) to launch with animated telemetry sync.
+      </p>
+    </div>
+
+    <!-- 3 Dashboard Buttons -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="dashboardGrid">
+      <!-- Button 1: NEXUS // PULSE -->
+      <a
+        id="btn-pulse"
+        data-key="pulse"
+        data-title="NEXUS // PULSE"
+        data-status="SYNCING RADAR, NEWS & SPORTS TELEMETRY..."
+        data-color="cyan"
+        href="https://nhk-158.github.io/Nexus-pulse/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="launcher-btn launcher-cyan stagger-1 rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer"
+      >
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 group-hover:scale-105 transition">
+              <i data-lucide="radar" class="w-6 h-6"></i>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                01 • Live Hub
+              </span>
+            </div>
+          </div>
+          <h2 class="mt-6 text-xl font-bold text-white group-hover:text-cyan-200 transition">
+            NEXUS // PULSE
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Austral NSW weather & live rain radar, AU/World/VN/Sport news, European Football & UFC/Boxing in Sydney time.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-cyan-300">
+          <span>Launch Portal</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+        </div>
+      </a>
+
+      <!-- Button 2: MarketPulse Live -->
+      <a
+        id="btn-markets"
+        data-key="markets"
+        data-title="MarketPulse Live"
+        data-status="CONNECTING GLOBAL MARKETS & BTC TERMINAL..."
+        data-color="violet"
+        href="https://sites.google.com/d/1vikBsCdE0U9S-GFKKaONfNxqep_azYCd/edit?ouid=112253384304977636232"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="launcher-btn launcher-violet stagger-2 rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer"
+      >
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/40 flex items-center justify-center text-violet-300 group-hover:scale-105 transition">
+              <i data-lucide="candlestick-chart" class="w-6 h-6"></i>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/25">
+                02 • Markets
+              </span>
+            </div>
+          </div>
+          <h2 class="mt-6 text-xl font-bold text-white group-hover:text-violet-200 transition">
+            MarketPulse Live
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            US, ASX & VN-Index top 20 stocks/ETFs, unlimited BTC candlestick chart, crypto news & Sydney housing.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-violet-300">
+          <span>Launch Terminal</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+        </div>
+      </a>
+
+      <!-- Button 3: Daily Finance Log (Dave's Finance) -->
+      <a
+        id="btn-finance"
+        data-key="finance"
+        data-title="Daily Finance Log"
+        data-status="AUTHENTICATING PRIVATE GOOGLE DRIVE VAULT..."
+        data-color="emerald"
+        href="https://drive.google.com/file/d/1xWCC4UX3iChplsnf9_5a3wZV37143UM1/view?usp=drivesdk"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="launcher-btn launcher-emerald stagger-3 rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer"
+      >
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 group-hover:scale-105 transition">
+              <i data-lucide="wallet" class="w-6 h-6"></i>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                03 • Private Drive
+              </span>
+            </div>
+          </div>
+          <h2 class="mt-6 text-xl font-bold text-white group-hover:text-emerald-200 transition">
+            Daily Finance Log
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Dave's Finance — personal cashflow, budget vs actuals, Afterpay tracking & daily transaction records.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-emerald-300">
+          <span>Open Vault</span>
+          <i data-lucide="lock" class="w-4 h-4 group-hover:scale-110 transition"></i>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="max-w-5xl w-full mx-auto text-center text-[11px] font-mono text-slate-500">
+    NEXUS COMMAND • Ready for PC, Laptop, iPhone & iPad
+  </footer>
+
+  <!-- Cyber Warp Transition Overlay -->
+  <div id="warpOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center transition-opacity duration-200">
+    <div class="relative w-24 h-24 flex items-center justify-center mb-5">
+      <div class="absolute inset-0 rounded-full border-2 border-cyan-500/30 border-t-cyan-400 spin-slow"></div>
+      <div class="absolute inset-3 rounded-full border border-violet-500/30 border-b-violet-400 spin-slow" style="animation-direction: reverse; animation-duration: 1.6s;"></div>
+      <i data-lucide="radar" class="w-8 h-8 text-cyan-300"></i>
+    </div>
+    <div id="warpTitle" class="text-xl sm:text-2xl font-bold text-white tracking-wide">NEXUS // PULSE</div>
+    <div id="warpStatus" class="mt-1.5 text-xs font-mono tracking-widest text-cyan-300">INITIALIZING TELEMETRY...</div>
+    <div class="mt-5 w-64 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+      <div id="warpBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 transition-all duration-500 ease-out"></div>
+    </div>
+  </div>
+
+  <!-- Edit Links Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-bold text-white">Customize Dashboard Links</h3>
+        <button id="closeSettingsBtn" type="button" aria-label="Close settings" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="inputPulseUrl" class="block font-mono text-cyan-300 mb-1">NEXUS // PULSE URL</label>
+          <input id="inputPulseUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" />
+        </div>
+        <div>
+          <label for="inputMarketsUrl" class="block font-mono text-violet-300 mb-1">MarketPulse Live URL</label>
+          <input id="inputMarketsUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-violet-400" />
+        </div>
+        <div>
+          <label for="inputFinanceUrl" class="block font-mono text-emerald-300 mb-1">Daily Finance Log URL</label>
+          <input id="inputFinanceUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-400" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button id="resetLinksBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-300 hover:text-white">Reset</button>
+        <button id="saveLinksBtn" type="button" class="px-4 py-2 rounded-xl bg-cyan-500/25 border border-cyan-400/50 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/35">Save Links</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_LINKS = {
+      pulse: 'https://nhk-158.github.io/Nexus-pulse/',
+      markets: 'https://sites.google.com/d/1vikBsCdE0U9S-GFKKaONfNxqep_azYCd/edit?ouid=112253384304977636232',
+      finance: 'https://drive.google.com/file/d/1xWCC4UX3iChplsnf9_5a3wZV37143UM1/view?usp=drivesdk'
+    };
+
+    function loadLinks() {
+      try {
+        const raw = localStorage.getItem('nexus_command_links_v1');
+        if (raw) return { ...DEFAULT_LINKS, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { ...DEFAULT_LINKS };
+    }
+
+    function applyLinks(links) {
+      const p = document.getElementById('btn-pulse');
+      const m = document.getElementById('btn-markets');
+      const f = document.getElementById('btn-finance');
+      if (p) p.setAttribute('href', links.pulse);
+      if (m) m.setAttribute('href', links.markets);
+      if (f) f.setAttribute('href', links.finance);
+    }
+
+    function updateLastUsedUI() {
+      let last = null;
+      try { last = localStorage.getItem('nexus_command_last_v1'); } catch (e) {}
+      document.querySelectorAll('.launcher-btn').forEach(card => {
+        const badge = card.querySelector('.last-badge');
+        if (badge) badge.classList.toggle('hidden', card.dataset.key !== last);
+      });
+      const resumeBtn = document.getElementById('resumeLastBtn');
+      const resumeLbl = document.getElementById('resumeLastLabel');
+      if (last && resumeBtn && resumeLbl) {
+        const target = document.getElementById(`btn-${last}`);
+        if (target) {
+          resumeLbl.textContent = `Resume ${target.dataset.title}`;
+          resumeBtn.classList.remove('hidden');
+          resumeBtn.onclick = () => launchWithWarp(target);
+        }
+      }
+    }
+
+    function launchWithWarp(anchorEl) {
+      const url = anchorEl.getAttribute('href');
+      const key = anchorEl.dataset.key;
+      const title = anchorEl.dataset.title || 'Dashboard';
+      const status = anchorEl.dataset.status || 'LOADING WORKSPACE...';
+
+      try { localStorage.setItem('nexus_command_last_v1', key); } catch (e) {}
+      updateLastUsedUI();
+
+      const overlay = document.getElementById('warpOverlay');
+      const bar = document.getElementById('warpBar');
+      document.getElementById('warpTitle').textContent = title;
+      document.getElementById('warpStatus').textContent = status;
+
+      bar.style.width = '0%';
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bar.style.width = '100%';
+      });
+
+      setTimeout(() => {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        overlay.classList.add('hidden');
+        bar.style.width = '0%';
+      }, 550);
+    }
+
+    function startClock() {
+      const baseMs = new Date('2026-11-29T09:16:01+11:00').getTime();
+      const boot = Date.now();
+      const update = () => {
+        const now = new Date(baseMs + (Date.now() - boot));
+        const str = new Intl.DateTimeFormat('en-AU', {
+          timeZone: 'Australia/Sydney',
+          weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(now);
+        const hr = Number(new Intl.DateTimeFormat('en-AU', {
+          timeZone: 'Australia/Sydney', hour: '2-digit', hour12: false
+        }).format(now));
+        const el = document.getElementById('sydneyClock');
+        if (el) el.textContent = `Sydney NSW • ${str} AEDT`;
+        const greet = document.getElementById('greetingBadge');
+        if (greet) {
+          const period = hr < 12 ? 'Good Morning' : hr < 18 ? 'Good Afternoon' : 'Good Evening';
+          greet.textContent = `${period} • Personal Command Portal`;
+        }
+      };
+      update();
+      setInterval(update, 15000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      startClock();
+      let links = loadLinks();
+      applyLinks(links);
+      updateLastUsedUI();
+
+      // Magnetic cursor glow + animated warp transition on click
+      document.querySelectorAll('.launcher-btn').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+        card.addEventListener('click', e => {
+          e.preventDefault();
+          launchWithWarp(card);
+        });
+      });
+
+      // Keyboard shortcuts: 1, 2, 3
+      document.addEventListener('keydown', e => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === '1') launchWithWarp(document.getElementById('btn-pulse'));
+        if (e.key === '2') launchWithWarp(document.getElementById('btn-markets'));
+        if (e.key === '3') launchWithWarp(document.getElementById('btn-finance'));
+      });
+
+      const modal = document.getElementById('settingsModal');
+      const inP = document.getElementById('inputPulseUrl');
+      const inM = document.getElementById('inputMarketsUrl');
+      const inF = document.getElementById('inputFinanceUrl');
+
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        inP.value = links.pulse;
+        inM.value = links.markets;
+        inF.value = links.finance;
+        modal.classList.remove('hidden');
+      });
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+      });
+      modal.addEventListener('click', e => {
+        if (e.target === modal) modal.classList.add('hidden');
+      });
+      document.getElementById('saveLinksBtn').addEventListener('click', () => {
+        links = {
+          pulse: inP.value.trim() || DEFAULT_LINKS.pulse,
+          markets: inM.value.trim() || DEFAULT_LINKS.markets,
+          finance: inF.value.trim() || DEFAULT_LINKS.finance
+        };
+        try { localStorage.setItem('nexus_command_links_v1', JSON.stringify(links)); } catch (e) {}
+        applyLinks(links);
+        modal.classList.add('hidden');
+      });
+      document.getElementById('resetLinksBtn').addEventListener('click', () => {
+        links = { ...DEFAULT_LINKS };
+        try { localStorage.removeItem('nexus_command_links_v1'); } catch (e) {}
+        applyLinks(links);
+        inP.value = links.pulse;
+        inM.value = links.markets;
+        inF.value = links.finance;
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    });
+  </script>
+</body>
+</html>
