@@ -90,6 +90,45 @@
     .ticker-wrap:hover .ticker-track {
       animation-play-state: paused;
     }
+
+    /* NHK Unified Motion System */
+    button, a.group, tr[data-symbol] {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, color 0.18s ease;
+    }
+    button:active { transform: scale(0.965); }
+    a.group:active { transform: scale(0.988); }
+    .ripple-host { position: relative; overflow: hidden; }
+    .nhk-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(245, 158, 11, 0.14) 55%, transparent 72%);
+      animation: nhkRipple 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes nhkRipple {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(8px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal { animation: panelReveal 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes pricePop {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: pricePop 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes drawerSlide {
+      from { transform: translateX(100%); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .drawer-slide { animation: drawerSlide 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen text-slate-100 antialiased selection:bg-sky-500/30">
@@ -560,7 +599,7 @@
 
   <!-- Watchlist Slide-Over Drawer -->
   <div id="watchlist-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
-    <div class="w-full max-w-sm bg-slate-950 border-l border-slate-800 h-full flex flex-col p-5 shadow-2xl">
+    <div class="drawer-slide w-full max-w-sm bg-slate-950 border-l border-slate-800 h-full flex flex-col p-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2">
           <i data-lucide="star" class="h-4 w-4 text-amber-400"></i>
@@ -1077,7 +1116,11 @@
       const item = getAllEquities().find(i => i.symbol === symbol) || equitiesData.us_stocks[0];
       document.getElementById('chart-ticker-symbol').textContent = item.symbol;
       document.getElementById('chart-ticker-name').textContent = `${item.name} • ${item.focus}`;
-      document.getElementById('chart-ticker-price').textContent = formatPrice(item.price, item.cur);
+      const priceEl = document.getElementById('chart-ticker-price');
+      priceEl.textContent = formatPrice(item.price, item.cur);
+      priceEl.classList.remove('animate-pop');
+      void priceEl.offsetWidth;
+      priceEl.classList.add('animate-pop');
       const chgEl = document.getElementById('chart-ticker-chg');
       chgEl.textContent = (item.chg >= 0 ? '+' : '') + Number(item.chg).toFixed(2) + '%';
       chgEl.className = `text-xs font-mono font-semibold tabular-nums ${item.chg >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
@@ -1369,7 +1412,7 @@
 
       const leadHtml = `
         <a href="${escapeHtml(lead.url)}" target="_blank" rel="noopener noreferrer"
-           class="group relative block rounded-2xl overflow-hidden border border-slate-800 ${hoverBorder} bg-slate-950 min-h-[200px] shadow-xl transition">
+           class="animate-reveal group relative block rounded-2xl overflow-hidden border border-slate-800 ${hoverBorder} bg-slate-950 min-h-[200px] shadow-xl transition">
           ${lead.image ? `
             <img src="${escapeHtml(lead.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"
                  onerror="this.style.display='none'"
@@ -1402,13 +1445,14 @@
         </a>
       `;
 
-      const rowsHtml = rest.map(n => {
+      const rowsHtml = rest.map((n, rIdx) => {
         const age = formatRelativeAge(n.publishedAt) || n.date;
         const fresh = isFresh(n.publishedAt);
         const initials = escapeHtml((n.source || 'MP').slice(0, 2).toUpperCase());
         return `
           <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer"
-             class="group flex items-start gap-3 rounded-xl border border-slate-800/85 bg-slate-950/65 p-2.5 ${hoverBorder} hover:bg-panelHover transition">
+             style="animation-delay:${Math.min(rIdx, 7) * 28}ms"
+             class="animate-reveal group flex items-start gap-3 rounded-xl border border-slate-800/85 bg-slate-950/65 p-2.5 ${hoverBorder} hover:bg-panelHover transition">
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 text-[10px] font-mono">
                 <span class="text-slate-300 font-semibold truncate">${escapeHtml(n.source)}</span>
@@ -1729,6 +1773,24 @@
       document.getElementById('aedt-clock').textContent =
         `Sydney NSW • ${now.toLocaleString('en-AU', { timeZone: 'Australia/Sydney', dateStyle: 'medium', timeStyle: 'medium' })} ${getSydneyTzLabel(now)}`;
     }
+
+    // Global tactile click ripple on buttons & news cards
+    document.addEventListener('pointerdown', e => {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const host = e.target.closest('button, a.group');
+      if (!host || host.disabled) return;
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.85;
+      host.classList.add('ripple-host');
+      const span = document.createElement('span');
+      span.className = 'nhk-ripple';
+      span.style.width = `${size}px`;
+      span.style.height = `${size}px`;
+      span.style.left = `${e.clientX - rect.left}px`;
+      span.style.top = `${e.clientY - rect.top}px`;
+      host.appendChild(span);
+      setTimeout(() => span.remove(), 520);
+    });
 
     // Event listeners
     document.querySelectorAll('.equity-tab').forEach(btn => {

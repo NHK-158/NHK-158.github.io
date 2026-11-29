@@ -95,6 +95,58 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .leaflet-container { background: #060b18; font-family: 'Inter', system-ui, sans-serif; }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0f172a; color: #f1f5f9; border: 1px solid rgba(34, 211, 238, 0.35); }
+
+    /* NHK Unified Motion System */
+    button, .launcher-btn, .forecast-row {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease, color 0.18s ease;
+    }
+    button:active { transform: scale(0.965); }
+    .ripple-host { position: relative; overflow: hidden; }
+    .nhk-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.42) 0%, rgba(139, 92, 246, 0.16) 55%, transparent 72%);
+      animation: nhkRipple 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes nhkRipple {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(8px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal { animation: panelReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes tempPop {
+      0% { transform: scale(0.94); opacity: 0.65; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: tempPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes drawCurve {
+      from { stroke-dashoffset: 1200; }
+      to { stroke-dashoffset: 0; }
+    }
+    .svg-draw {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: drawCurve 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes ribbonFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .svg-fade { animation: ribbonFade 480ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop { animation: modalIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between px-4 sm:px-6 py-5 sm:py-8 selection:bg-cyan-500/30">
@@ -483,7 +535,7 @@
 
   <!-- Edit Links Modal -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4 shadow-2xl">
+    <div class="modal-pop w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 class="text-sm font-bold text-white">Customize NHK Hub Links</h3>
         <button id="closeSettingsBtn" type="button" aria-label="Close settings" class="text-slate-400 hover:text-white p-1">
@@ -596,6 +648,31 @@
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function triggerPop(el, cls = 'animate-pop') {
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    function spawnRipple(e, host) {
+      if (!host) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const rect = host.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.9;
+      const x = (e.clientX ? e.clientX - rect.left : rect.width / 2);
+      const y = (e.clientY ? e.clientY - rect.top : rect.height / 2);
+      host.classList.add('ripple-host');
+      const span = document.createElement('span');
+      span.className = 'nhk-ripple';
+      span.style.width = `${size}px`;
+      span.style.height = `${size}px`;
+      span.style.left = `${x}px`;
+      span.style.top = `${y}px`;
+      host.appendChild(span);
+      setTimeout(() => span.remove(), 540);
     }
 
     // =========================================================================
@@ -888,8 +965,8 @@
                 </filter>
               </defs>
               ${pts.map(p => `<line x1="${p.x.toFixed(1)}" y1="${topY - 6}" x2="${p.x.toFixed(1)}" y2="${botY + 12}" stroke="rgba(148,163,184,0.09)" stroke-dasharray="3 3"/>`).join('')}
-              <path d="${areaD}" fill="url(#hAreaGrad)"/>
-              <path d="${lineD}" fill="none" stroke="url(#hLineGrad)" stroke-width="3" stroke-linecap="round" filter="url(#glowLine)"/>
+              <path d="${areaD}" fill="url(#hAreaGrad)" class="svg-fade"/>
+              <path d="${lineD}" fill="none" stroke="url(#hLineGrad)" stroke-width="3" stroke-linecap="round" filter="url(#glowLine)" class="svg-draw"/>
               ${pts.map(p => {
                 const barH = Math.max(3, (p.rainNum / 100) * 18);
                 return `
@@ -907,7 +984,7 @@
 
           stripEl.className = 'grid grid-cols-4 sm:grid-cols-8 gap-1.5';
           stripEl.innerHTML = slices.map((s, idx) => `
-            <div class="rounded-xl p-2 border text-center ${idx === 0 ? 'bg-cyan-500/12 border-cyan-500/40' : 'bg-slate-900/70 border-slate-800/80'}">
+            <div style="animation-delay:${idx * 32}ms" class="animate-reveal rounded-xl p-2 border text-center cursor-pointer hover:border-cyan-400/50 hover:-translate-y-0.5 transition ${idx === 0 ? 'bg-cyan-500/12 border-cyan-500/40' : 'bg-slate-900/70 border-slate-800/80'}">
               <div class="text-[10px] font-mono ${idx === 0 ? 'text-cyan-200 font-bold' : 'text-slate-400'}">${escapeHtml(s.label)}</div>
               <div class="my-1.5 flex justify-center"><i data-lucide="${s.icon}" class="w-4 h-4 ${idx === 0 ? 'text-amber-300' : 'text-sky-300'}"></i></div>
               <div class="text-xs font-mono font-bold text-white">${Math.round(convertNumTemp(s.tempC))}°</div>
@@ -995,18 +1072,18 @@
               `).join('')}
 
               <!-- Translucent Thermal Band -->
-              <path d="${ribbonD}" fill="url(#thermalBand)"/>
+              <path d="${ribbonD}" fill="url(#thermalBand)" class="svg-fade"/>
 
               <!-- Smooth High & Low Curves -->
-              <path d="${hiD}" fill="none" stroke="url(#hiStroke)" stroke-width="3" stroke-linecap="round" filter="url(#warmGlow)"/>
-              <path d="${loD}" fill="none" stroke="url(#loStroke)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+              <path d="${hiD}" fill="none" stroke="url(#hiStroke)" stroke-width="3" stroke-linecap="round" filter="url(#warmGlow)" class="svg-draw"/>
+              <path d="${loD}" fill="none" stroke="url(#loStroke)" stroke-width="2.2" stroke-linecap="round" opacity="0.9" class="svg-draw"/>
 
               <!-- Nodes, Direct Temp Labels & Horizon Rain Capsules -->
               ${highPts.map((hp, i) => {
                 const lp = lowPts[i];
                 const rainW = Math.max(12, Math.round((hp.rainNum / 100) * 44));
                 return `
-                  <g>
+                  <g data-day-node="${i}" class="day-svg-node transition-opacity duration-200">
                     <circle cx="${hp.x.toFixed(1)}" cy="${hp.y.toFixed(1)}" r="4.5" fill="#050814" stroke="#FBBF24" stroke-width="2.5"/>
                     <text x="${hp.x.toFixed(1)}" y="${(hp.y - 11).toFixed(1)}" text-anchor="middle" fill="#FEF3C7" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace">${hp.val}°</text>
 
@@ -1035,7 +1112,7 @@
             const leftPct = ((lo - rangeMin) / totalSpan) * 100;
             const widthPct = Math.max(10, ((hi - lo) / totalSpan) * 100);
             return `
-              <div class="grid grid-cols-12 items-center gap-2 px-3 py-2 rounded-xl border transition ${idx === 0 ? 'bg-cyan-500/10 border-cyan-500/35' : 'bg-slate-900/60 border-slate-800/80 hover:border-slate-700'}">
+              <div data-day-row="${idx}" style="animation-delay:${idx * 42}ms" class="forecast-row animate-reveal cursor-pointer grid grid-cols-12 items-center gap-2 px-3 py-2 rounded-xl border ${idx === 0 ? 'bg-cyan-500/10 border-cyan-500/35' : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-400/45 hover:bg-slate-900/90'}">
                 <div class="col-span-3 sm:col-span-3 flex items-center gap-2 min-w-0">
                   <i data-lucide="${d.icon}" class="w-4 h-4 shrink-0 ${idx === 0 ? 'text-amber-300' : 'text-sky-300'}"></i>
                   <div class="min-w-0">
@@ -1064,6 +1141,25 @@
         }
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
+      triggerPop(document.getElementById('heroTemp'));
+
+      // Interactive day-row click spotlight synced with SVG nodes
+      stripEl.querySelectorAll('.forecast-row').forEach(row => {
+        row.addEventListener('click', e => {
+          spawnRipple(e, row);
+          const idx = row.dataset.dayRow;
+          stripEl.querySelectorAll('.forecast-row').forEach(r => {
+            const active = r.dataset.dayRow === idx;
+            r.classList.toggle('bg-cyan-500/15', active);
+            r.classList.toggle('border-cyan-400/55', active);
+            r.classList.toggle('bg-slate-900/60', !active);
+            r.classList.toggle('border-slate-800/80', !active);
+          });
+          ribbonBox.querySelectorAll('.day-svg-node').forEach(g => {
+            g.style.opacity = g.dataset.dayNode === idx ? '1' : '0.42';
+          });
+        });
+      });
     }
 
     // Device GPS Location Detection + Reverse Geocoding
@@ -1305,6 +1401,12 @@
         fetchWeatherForLocation(activeLocation);
         loadLiveRadarFrames(false);
       }, 900000);
+
+      // Global tactile click ripple on buttons & launcher cards
+      document.addEventListener('pointerdown', e => {
+        const target = e.target.closest('button, .launcher-btn');
+        if (target && !target.disabled) spawnRipple(e, target);
+      });
 
       // Magnetic cursor glow + animated warp transition on launcher click
       document.querySelectorAll('.launcher-btn').forEach(card => {
