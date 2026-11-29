@@ -324,11 +324,58 @@ async function fetchCryptoSnapshot() {
   }
 }
 
+async function fetchVnIndex() {
+  try {
+    const to = Math.floor(Date.now() / 1000);
+    const from = to - 35 * 86400;
+    const url = `https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from=${from}&to=${to}`;
+    const res = await fetchWithTimeout(url, 8000);
+    if (res.ok) {
+      const d = await res.json();
+      if (Array.isArray(d.t) && Array.isArray(d.c) && d.c.length >= 2) {
+        const pts = d.t.map((ts, i) => ({
+          label: new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short' }).format(new Date(ts * 1000)),
+          price: Number(Number(d.c[i]).toFixed(2))
+        })).filter(p => !isNaN(p.price));
+        if (pts.length >= 2) {
+          const last = pts[pts.length - 1].price;
+          const prev = pts[pts.length - 2].price;
+          const chg = prev ? Number((((last - prev) / prev) * 100).toFixed(2)) : 0;
+          return {
+            symbol: 'VN-INDEX',
+            price: last,
+            chg,
+            cur: 'PTS',
+            series: pts.slice(-14).map(p => p.price),
+            labels: pts.slice(-14).map(p => p.label)
+          };
+        }
+      }
+    }
+  } catch {}
+  try {
+    const res = await fetch('https://scanner.tradingview.com/vietnam/scan', {
+      method: 'POST',
+      headers: { 'User-Agent': UA, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ symbols: { tickers: ['HOSE:VNINDEX'] }, columns: ['close', 'change'] })
+    });
+    if (res.ok) {
+      const j = await res.json();
+      const row = j?.data?.[0]?.d;
+      if (Array.isArray(row) && typeof row[0] === 'number') {
+        return { symbol: 'VN-INDEX', price: Number(row[0].toFixed(2)), chg: Number((row[1] || 0).toFixed(2)), cur: 'PTS', series: [], labels: [] };
+      }
+    }
+  } catch {}
+  return null;
+}
+
 async function main() {
   const allSymbols = Object.values(EQUITY_UNIVERSE).flat();
-  const [macroRaw, equityRaw, crypto, financialNews, cryptoNews, housingNews] = await Promise.all([
+  const [macroRaw, equityRaw, vnIndex, crypto, financialNews, cryptoNews, housingNews] = await Promise.all([
     runPool(MACRO_SYMBOLS, async m => ({ key: m.key, quote: await fetchYahooQuote(m.symbol) }), 7),
     runPool(allSymbols, fetchYahooQuote, 12),
+    fetchVnIndex(),
     fetchCryptoSnapshot(),
     fetchNewsGroup('financial'),
     fetchNewsGroup('crypto'),
@@ -339,11 +386,13 @@ async function main() {
   for (const m of macroRaw) {
     if (m?.quote) macro[m.key] = m.quote;
   }
+  if (vnIndex) macro.vnindex = vnIndex;
 
   const quotes = {};
   for (const q of equityRaw) {
     if (q?.symbol) quotes[q.symbol] = q;
   }
+  if (vnIndex) quotes['VN-INDEX'] = vnIndex;
 
   const audPerUsd = macro.audusd?.price ? Number((1 / macro.audusd.price).toFixed(4)) : 1.50;
   const now = new Date();

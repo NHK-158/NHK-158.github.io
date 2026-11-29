@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nexus-command-v3';
+const CACHE_NAME = 'nexus-command-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
