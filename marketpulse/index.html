@@ -6,11 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MarketPulse" />
+  <meta name="theme-color" content="#050814" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <title>MarketPulse AU/US/VN — Global Markets, Crypto &amp; Housing Dashboard</title>
+  <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+  <title>MarketPulse Live — Global Markets, BTC &amp; Visual Financial News</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -20,11 +22,14 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
           colors: {
-            canvas: '#090E1A',
-            panel: '#111827',
-            panelHover: '#162033',
+            canvas: '#050814',
+            panel: '#0D1426',
+            panelHover: '#131E36',
             borderSubtle: '#1E293B'
           }
         }
@@ -32,88 +37,135 @@
     };
   </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background-color: #090E1A; color: #F1F5F9; -webkit-tap-highlight-color: transparent; padding-bottom: env(safe-area-inset-bottom); }
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #050814;
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.13), transparent 36%),
+        radial-gradient(circle at 86% 16%, rgba(139, 92, 246, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.08), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      background-attachment: fixed;
+      color: #F1F5F9;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.86) 0%, rgba(9, 14, 29, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #090E1A; }
+    ::-webkit-scrollbar-track { background: #050814; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.85); }
     }
     .live-dot { animation: pulseDot 2s infinite; }
+    .news-img-zoom { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .group:hover .news-img-zoom { transform: scale(1.06); }
+    @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-anim { animation: spin360 0.8s linear infinite; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 48s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
   </style>
 </head>
-<body class="min-h-screen bg-canvas text-slate-100 antialiased selection:bg-sky-500/30">
+<body class="min-h-screen text-slate-100 antialiased selection:bg-sky-500/30">
 
   <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-30 border-b border-borderSubtle bg-canvas/90 backdrop-blur-md">
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-canvas/90 backdrop-blur-xl">
     <div class="mx-auto max-w-[1440px] px-4 py-3 sm:px-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Brand & Clock -->
         <div class="flex items-center gap-3">
-          <a href="../" title="Back to NHK Command" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-2 text-xs font-mono text-slate-300 hover:border-sky-400/60 hover:text-white transition">
+          <a href="../" title="Back to NHK Command" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 px-2.5 py-2 text-xs font-mono text-slate-300 hover:border-sky-400/60 hover:text-white transition">
             <i data-lucide="arrow-left" class="h-3.5 w-3.5 text-sky-400"></i>
             <span class="hidden sm:inline">NHK Command</span>
           </a>
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/20">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 shadow-lg shadow-sky-500/20">
             <i data-lucide="activity" class="h-5 w-5 text-white"></i>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">MarketPulse</h1>
-              <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-400 flex items-center gap-1.5">
+              <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">MarketPulse <span class="text-sky-400">Live</span></h1>
+              <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-emerald-300 flex items-center gap-1.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 live-dot"></span>
-                US • AU • VN
+                US • AU • VN • BTC
               </span>
             </div>
-            <p id="aedt-clock" class="text-xs text-slate-400 tabular-nums">Sydney AEDT — Loading...</p>
+            <p id="aedt-clock" class="text-xs font-mono text-slate-400 tabular-nums">Sydney NSW — Syncing clock...</p>
           </div>
         </div>
 
         <!-- Controls Toolbar -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Market Refresh Control -->
-          <div class="flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-panel px-2.5 py-1.5 text-xs">
+          <!-- Live Crypto / Market Refresh Control -->
+          <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/85 px-2.5 py-1.5 text-xs">
             <i data-lucide="refresh-cw" class="h-3.5 w-3.5 text-sky-400"></i>
-            <span class="hidden text-slate-400 sm:inline">Markets:</span>
-            <select id="market-interval-select" class="bg-transparent font-medium text-slate-200 focus:outline-none cursor-pointer">
-              <option value="15" class="bg-panel">15s</option>
-              <option value="60" selected class="bg-panel">60s</option>
-              <option value="300" class="bg-panel">5m</option>
-              <option value="0" class="bg-panel">Paused</option>
+            <span class="hidden text-slate-400 sm:inline">Live:</span>
+            <select id="market-interval-select" class="bg-transparent font-mono font-medium text-slate-200 focus:outline-none cursor-pointer">
+              <option value="30" class="bg-slate-900">30s</option>
+              <option value="60" selected class="bg-slate-900">60s</option>
+              <option value="300" class="bg-slate-900">5m</option>
+              <option value="0" class="bg-slate-900">Paused</option>
             </select>
-            <span id="market-countdown" class="rounded bg-slate-800 px-1.5 py-0.5 text-[11px] text-sky-300 tabular-nums">60s</span>
-            <button id="btn-sync-markets" title="Refresh Markets Now" class="ml-1 rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            <span id="market-countdown" class="rounded bg-slate-800 px-1.5 py-0.5 text-[11px] font-mono text-sky-300 tabular-nums">60s</span>
+            <button id="btn-sync-markets" title="Sync Stocks, BTC & FX Now" class="ml-0.5 rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-sky-300 transition">
               <i data-lucide="zap" class="h-3.5 w-3.5"></i>
             </button>
           </div>
 
-          <!-- Hourly News Refresh Indicator -->
-          <div class="flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-panel px-2.5 py-1.5 text-xs">
+          <!-- News Auto-Refresh Control (15 min poll + 30 min backend) -->
+          <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/85 px-2.5 py-1.5 text-xs">
             <i data-lucide="newspaper" class="h-3.5 w-3.5 text-amber-400"></i>
-            <span class="hidden text-slate-400 sm:inline">News (1h):</span>
-            <span id="news-countdown" class="font-medium text-amber-300 tabular-nums">59:59</span>
-            <button id="btn-sync-news" title="Refresh News Now" class="ml-1 rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-white transition">
+            <span class="hidden text-slate-400 sm:inline">News:</span>
+            <span id="news-countdown" class="font-mono font-medium text-amber-300 tabular-nums">15:00</span>
+            <button id="btn-sync-news" title="Refresh Photo News Now" class="ml-0.5 rounded p-1 text-slate-300 hover:bg-slate-800 hover:text-amber-300 transition">
               <i data-lucide="rotate-cw" class="h-3.5 w-3.5"></i>
             </button>
           </div>
 
           <!-- Currency Toggle -->
-          <div class="flex rounded-lg border border-borderSubtle bg-panel p-0.5 text-xs font-medium">
-            <button id="btn-cur-usd" class="rounded-md px-2.5 py-1 transition bg-sky-500/20 text-sky-300">USD</button>
-            <button id="btn-cur-aud" class="rounded-md px-2.5 py-1 transition text-slate-400 hover:text-white">AUD</button>
+          <div class="flex rounded-xl border border-slate-800 bg-slate-900/85 p-0.5 text-xs font-mono font-medium">
+            <button id="btn-cur-usd" class="rounded-lg px-2.5 py-1 transition bg-sky-500/20 text-sky-300">USD</button>
+            <button id="btn-cur-aud" class="rounded-lg px-2.5 py-1 transition text-slate-400 hover:text-white">AUD</button>
           </div>
 
           <!-- Watchlist Button -->
-          <button id="btn-open-watchlist" class="flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-panel px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-panelHover transition">
+          <button id="btn-open-watchlist" class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/85 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-amber-400/50 hover:text-white transition">
             <i data-lucide="star" class="h-3.5 w-3.5 text-amber-400"></i>
-            <span>Watchlist</span>
-            <span id="watchlist-count" class="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[11px] text-amber-300 tabular-nums">0</span>
+            <span class="hidden sm:inline">Watchlist</span>
+            <span id="watchlist-count" class="rounded-full bg-amber-500/20 px-1.5 py-0.5 text-[11px] font-mono text-amber-300 tabular-nums">0</span>
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- Live Scrolling Market Ticker Tape -->
+    <div class="ticker-wrap border-t border-slate-800/70 bg-slate-950/85 overflow-hidden py-1.5">
+      <div id="live-ticker-track" class="ticker-track gap-6 px-4 text-[11px] font-mono">
+        <span class="text-slate-400">Syncing live global market tape...</span>
       </div>
     </div>
   </header>
@@ -122,71 +174,71 @@
   <main class="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 space-y-5">
 
     <!-- Toast Banner -->
-    <div id="toast-bar" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-sky-500/30 bg-panel/95 px-4 py-2.5 text-xs font-medium text-sky-200 shadow-xl backdrop-blur">
+    <div id="toast-bar" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-sky-500/40 bg-slate-950/95 px-4 py-2.5 text-xs font-medium text-sky-200 shadow-2xl backdrop-blur">
       <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
       <span id="toast-msg">Updated</span>
     </div>
 
-    <!-- Macro Benchmark Strip (6 KPIs including VN-Index) -->
+    <!-- Macro Benchmark Strip (6 Live KPIs) -->
     <section aria-label="Macro Benchmarks" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      <div class="rounded-xl border border-borderSubtle bg-panel p-3.5 hover:border-slate-700 transition">
-        <div class="flex items-center justify-between text-xs text-slate-400">
+      <div class="glass-panel rounded-xl p-3.5 hover:border-sky-500/40 transition">
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span>S&amp;P 500 (US)</span>
-          <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">INDEX</span>
+          <span class="rounded bg-slate-800/90 px-1.5 py-0.5 text-[9px] font-mono text-sky-300">US</span>
         </div>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span id="macro-sp500" class="text-base font-bold text-white tabular-nums sm:text-lg">7,297.49</span>
-          <span id="macro-sp500-chg" class="text-xs font-semibold text-emerald-400 tabular-nums">+1.60%</span>
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
+          <span id="macro-sp500" class="text-base font-bold text-white tabular-nums sm:text-lg">—</span>
+          <span id="macro-sp500-chg" class="text-xs font-mono font-semibold text-emerald-400 tabular-nums">—</span>
         </div>
       </div>
-      <div class="rounded-xl border border-borderSubtle bg-panel p-3.5 hover:border-slate-700 transition">
-        <div class="flex items-center justify-between text-xs text-slate-400">
+      <div class="glass-panel rounded-xl p-3.5 hover:border-violet-500/40 transition">
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span>NASDAQ Comp</span>
-          <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">TECH</span>
+          <span class="rounded bg-slate-800/90 px-1.5 py-0.5 text-[9px] font-mono text-violet-300">TECH</span>
         </div>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span id="macro-nasdaq" class="text-base font-bold text-white tabular-nums sm:text-lg">24,129.50</span>
-          <span id="macro-nasdaq-chg" class="text-xs font-semibold text-emerald-400 tabular-nums">+2.30%</span>
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
+          <span id="macro-nasdaq" class="text-base font-bold text-white tabular-nums sm:text-lg">—</span>
+          <span id="macro-nasdaq-chg" class="text-xs font-mono font-semibold text-emerald-400 tabular-nums">—</span>
         </div>
       </div>
-      <div class="rounded-xl border border-borderSubtle bg-panel p-3.5 hover:border-slate-700 transition">
-        <div class="flex items-center justify-between text-xs text-slate-400">
+      <div class="glass-panel rounded-xl p-3.5 hover:border-emerald-500/40 transition">
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span>S&amp;P/ASX 200</span>
-          <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">AU</span>
+          <span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-mono text-emerald-300">AU</span>
         </div>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span id="macro-asx200" class="text-base font-bold text-white tabular-nums sm:text-lg">8,833.60</span>
-          <span id="macro-asx200-chg" class="text-xs font-semibold text-emerald-400 tabular-nums">+2.80% wk</span>
-        </div>
-      </div>
-      <div class="rounded-xl border border-borderSubtle bg-panel p-3.5 hover:border-slate-700 transition">
-        <div class="flex items-center justify-between text-xs text-slate-400">
-          <span>VN-Index (HOSE)</span>
-          <span class="rounded bg-rose-500/15 px-1.5 py-0.5 text-[10px] text-rose-300">VN</span>
-        </div>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span id="macro-vnindex" class="text-base font-bold text-white tabular-nums sm:text-lg">1,653.90</span>
-          <span id="macro-vnindex-chg" class="text-xs font-semibold text-emerald-400 tabular-nums">+1.49%</span>
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
+          <span id="macro-asx200" class="text-base font-bold text-white tabular-nums sm:text-lg">—</span>
+          <span id="macro-asx200-chg" class="text-xs font-mono font-semibold text-emerald-400 tabular-nums">—</span>
         </div>
       </div>
-      <div class="rounded-xl border border-borderSubtle bg-panel p-3.5 hover:border-slate-700 transition">
-        <div class="flex items-center justify-between text-xs text-slate-400">
-          <span>RBA Cash Rate</span>
-          <span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300">Next 8 Dec</span>
+      <div class="glass-panel rounded-xl p-3.5 hover:border-amber-500/40 transition">
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <span>Gold Spot (oz)</span>
+          <span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-mono text-amber-300">XAU</span>
         </div>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span class="text-base font-bold text-white tabular-nums sm:text-lg">4.85%</span>
-          <span class="text-xs font-semibold text-amber-400 tabular-nums">+25 bps Nov</span>
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
+          <span id="macro-gold" class="text-base font-bold text-white tabular-nums sm:text-lg">—</span>
+          <span id="macro-gold-chg" class="text-xs font-mono font-semibold text-emerald-400 tabular-nums">—</span>
         </div>
       </div>
-      <div class="rounded-xl border border-borderSubtle bg-panel p-3.5 hover:border-slate-700 transition">
-        <div class="flex items-center justify-between text-xs text-slate-400">
+      <div class="glass-panel rounded-xl p-3.5 hover:border-cyan-500/40 transition">
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <span>AUD / USD FX</span>
+          <span class="rounded bg-cyan-500/15 px-1.5 py-0.5 text-[9px] font-mono text-cyan-300">FX</span>
+        </div>
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
+          <span id="macro-audusd" class="text-base font-bold text-white tabular-nums sm:text-lg">—</span>
+          <span id="macro-audusd-chg" class="text-xs font-mono font-semibold text-sky-300 tabular-nums">—</span>
+        </div>
+      </div>
+      <div class="glass-panel rounded-xl p-3.5 hover:border-rose-500/40 transition">
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span>US 10Y Yield</span>
-          <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px]">BONDS</span>
+          <span class="rounded bg-slate-800/90 px-1.5 py-0.5 text-[9px] font-mono text-slate-300">RBA 4.85%</span>
         </div>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span class="text-base font-bold text-white tabular-nums sm:text-lg">4.84%</span>
-          <span class="text-xs font-semibold text-sky-400 tabular-nums">-10 bps</span>
+        <div class="mt-1.5 flex items-baseline justify-between gap-1">
+          <span id="macro-us10y" class="text-base font-bold text-white tabular-nums sm:text-lg">—</span>
+          <span id="macro-us10y-chg" class="text-xs font-mono font-semibold text-sky-400 tabular-nums">—</span>
         </div>
       </div>
     </section>
@@ -194,132 +246,95 @@
     <!-- Primary 12-Col Grid -->
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
 
-      <!-- Left Column (7 cols): Top 20 Stocks/ETFs + Crypto -->
+      <!-- Left Column (7 cols): Crypto & BTC Terminal + Top 20 Stocks/ETFs -->
       <div class="space-y-5 lg:col-span-7">
 
-        <!-- Stocks & ETFs Panel -->
-        <section class="rounded-2xl border border-borderSubtle bg-panel p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-3.5">
+        <!-- Crypto & BTC Live Command Panel -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 border-amber-500/20">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
             <div>
-              <h2 class="text-base font-semibold text-white flex items-center gap-2">
-                <i data-lucide="candlestick-chart" class="h-4 w-4 text-sky-400"></i>
-                Top 20 Equities &amp; ETFs Monitor (US • AU • VN)
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="bitcoin" class="h-4 w-4 text-amber-400"></i>
+                Bitcoin &amp; Live Crypto Terminal
               </h2>
-              <p id="equity-sync-status" class="text-xs text-slate-400 mt-0.5">Top 20 per market • Live tick stream on Nov 2026 baseline</p>
+              <p id="crypto-source-label" class="text-xs text-slate-400 mt-0.5">Syncing live CoinGecko &amp; Coinbase spot prices...</p>
             </div>
-            <div class="relative">
-              <i data-lucide="search" class="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400"></i>
-              <input id="equity-search" type="text" placeholder="Filter ticker or name..." class="w-44 rounded-lg border border-borderSubtle bg-canvas pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-sky-500 focus:outline-none sm:w-52" />
-            </div>
+            <span id="crypto-status-pill" class="rounded-full bg-amber-500/15 border border-amber-500/35 px-2.5 py-1 text-[11px] font-mono font-medium text-amber-300">Live Sync</span>
           </div>
 
-          <!-- Market Tabs (5 Tabs) -->
-          <div class="mt-3 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-1 sm:pb-0" id="equity-tabs">
-            <button data-tab="us_stocks" class="equity-tab shrink-0 rounded-lg px-3 py-2 sm:py-1.5 text-xs font-medium transition bg-sky-500/20 text-sky-300 border border-sky-500/30">US Stocks (20)</button>
-            <button data-tab="us_etfs" class="equity-tab shrink-0 rounded-lg px-3 py-2 sm:py-1.5 text-xs font-medium transition text-slate-400 hover:text-white border border-transparent">US ETFs (20)</button>
-            <button data-tab="au_stocks" class="equity-tab shrink-0 rounded-lg px-3 py-2 sm:py-1.5 text-xs font-medium transition text-slate-400 hover:text-white border border-transparent">AU Stocks (20)</button>
-            <button data-tab="au_etfs" class="equity-tab shrink-0 rounded-lg px-3 py-2 sm:py-1.5 text-xs font-medium transition text-slate-400 hover:text-white border border-transparent">AU ETFs (20)</button>
-            <button data-tab="vn_stocks" class="equity-tab shrink-0 rounded-lg px-3 py-2 sm:py-1.5 text-xs font-medium transition text-slate-400 hover:text-white border border-transparent">VN-Index &amp; VN Stocks (20)</button>
-          </div>
-
-          <!-- Selected Ticker Chart -->
-          <div class="mt-4 rounded-xl border border-borderSubtle bg-canvas/70 p-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span id="chart-ticker-symbol" class="text-sm font-bold text-white">NVDA</span>
-                  <span id="chart-ticker-name" class="text-xs text-slate-400">NVIDIA Corp</span>
-                </div>
-                <div class="flex items-baseline gap-2 mt-0.5">
-                  <span id="chart-ticker-price" class="text-xl font-bold text-white tabular-nums">$150.49</span>
-                  <span id="chart-ticker-chg" class="text-xs font-semibold text-emerald-400 tabular-nums">+0.80%</span>
-                </div>
-              </div>
-              <span class="rounded-md bg-slate-800/80 px-2 py-1 text-[11px] text-slate-300">Click any row below to inspect trend</span>
-            </div>
-            <div class="relative h-48 w-full">
-              <canvas id="equityChart"></canvas>
-            </div>
-          </div>
-
-          <!-- Equities Table (Scrollable for 20 rows) -->
-          <div class="mt-4 max-h-[420px] overflow-y-auto overflow-x-auto pr-1">
-            <table class="w-full text-left text-xs">
-              <thead class="sticky top-0 bg-panel z-10">
-                <tr class="border-b border-borderSubtle text-slate-400">
-                  <th class="pb-2 font-medium">#</th>
-                  <th class="pb-2 font-medium">Ticker</th>
-                  <th class="pb-2 font-medium">Name / Focus</th>
-                  <th class="pb-2 font-medium text-right">Price / Metric</th>
-                  <th class="pb-2 font-medium text-right">Change / Return</th>
-                  <th class="pb-2 font-medium text-right">Watch</th>
-                </tr>
-              </thead>
-              <tbody id="equity-table-body" class="divide-y divide-borderSubtle/60"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Crypto Market Panel -->
-        <section class="rounded-2xl border border-borderSubtle bg-panel p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-3.5">
-            <div>
-              <h2 class="text-base font-semibold text-white flex items-center gap-2">
-                <i data-lucide="coins" class="h-4 w-4 text-amber-400"></i>
-                Crypto Market — BTC, ETH &amp; Top 10 Altcoins
-              </h2>
-              <p id="crypto-source-label" class="text-xs text-slate-400 mt-0.5">Connecting to CoinGecko live API...</p>
-            </div>
-            <span id="crypto-status-pill" class="rounded-full bg-sky-500/15 px-2.5 py-1 text-[11px] font-medium text-sky-300">Live Feed</span>
-          </div>
-
-          <!-- BTC & ETH Hero Cards + Dominance Chart -->
+          <!-- BTC & ETH Hero Cards + Global Market Pulse -->
           <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div class="rounded-xl border border-borderSubtle bg-canvas/70 p-3.5 flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-amber-400">BTC • Bitcoin</span>
-                <span id="btc-chg" class="text-xs font-semibold text-emerald-400 tabular-nums">+0.37%</span>
+            <div class="rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/12 via-slate-950/85 to-slate-950 p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <img id="btc-icon" src="https://coin-images.coingecko.com/coins/images/1/small/bitcoin.png" alt="BTC" class="w-6 h-6 rounded-full" onerror="this.style.display='none'" />
+                  <div>
+                    <div class="text-xs font-bold text-amber-300">BTC • Bitcoin</div>
+                    <div id="btc-7d" class="text-[10px] font-mono text-slate-400">7d: —</div>
+                  </div>
+                </div>
+                <span id="btc-chg" class="rounded-md px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/15 tabular-nums">—</span>
               </div>
-              <div class="mt-2">
-                <div id="btc-price" class="text-xl font-bold text-white tabular-nums">$61,565.78</div>
-                <div id="btc-mcap" class="text-[11px] text-slate-400 mt-0.5">MCap: $1.239T</div>
-              </div>
-            </div>
-
-            <div class="rounded-xl border border-borderSubtle bg-canvas/70 p-3.5 flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-indigo-400">ETH • Ethereum</span>
-                <span id="eth-chg" class="text-xs font-semibold text-rose-400 tabular-nums">-0.64%</span>
-              </div>
-              <div class="mt-2">
-                <div id="eth-price" class="text-xl font-bold text-white tabular-nums">$1,720.38</div>
-                <div id="eth-mcap" class="text-[11px] text-slate-400 mt-0.5">MCap: $210.33B</div>
+              <div class="mt-3 flex items-end justify-between gap-2">
+                <div>
+                  <div id="btc-price" class="text-xl font-extrabold text-white tabular-nums">—</div>
+                  <div id="btc-mcap" class="text-[10px] font-mono text-slate-400 mt-0.5">MCap: —</div>
+                </div>
+                <div id="btc-spark" class="w-20 h-8"></div>
               </div>
             </div>
 
-            <div class="rounded-xl border border-borderSubtle bg-canvas/70 p-2.5 flex items-center justify-center">
-              <div class="relative h-24 w-full">
+            <div class="rounded-xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/12 via-slate-950/85 to-slate-950 p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <img id="eth-icon" src="https://coin-images.coingecko.com/coins/images/279/small/ethereum.png" alt="ETH" class="w-6 h-6 rounded-full" onerror="this.style.display='none'" />
+                  <div>
+                    <div class="text-xs font-bold text-indigo-300">ETH • Ethereum</div>
+                    <div id="eth-7d" class="text-[10px] font-mono text-slate-400">7d: —</div>
+                  </div>
+                </div>
+                <span id="eth-chg" class="rounded-md px-1.5 py-0.5 text-xs font-mono font-bold text-emerald-400 bg-emerald-500/15 tabular-nums">—</span>
+              </div>
+              <div class="mt-3 flex items-end justify-between gap-2">
+                <div>
+                  <div id="eth-price" class="text-xl font-extrabold text-white tabular-nums">—</div>
+                  <div id="eth-mcap" class="text-[10px] font-mono text-slate-400 mt-0.5">MCap: —</div>
+                </div>
+                <div id="eth-spark" class="w-20 h-8"></div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-950/75 p-3 flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-mono text-slate-400">GLOBAL CRYPTO</span>
+                <span id="crypto-sentiment-pill" class="rounded px-1.5 py-0.5 text-[10px] font-mono font-bold bg-sky-500/15 text-sky-300">NEUTRAL</span>
+              </div>
+              <div class="mt-1 flex items-baseline justify-between">
+                <span id="global-crypto-mcap" class="text-sm font-bold text-white font-mono">—</span>
+                <span id="global-crypto-chg" class="text-[11px] font-mono text-slate-400">—</span>
+              </div>
+              <div class="relative h-16 w-full mt-1">
                 <canvas id="cryptoDominanceChart"></canvas>
               </div>
             </div>
           </div>
 
-          <!-- TradingView Live BTC / Crypto Chart -->
-          <div class="mt-4 rounded-xl border border-borderSubtle bg-canvas/80 p-3 sm:p-3.5">
+          <!-- TradingView Live BTC / Crypto Chart (Coinbase Exchange Primary + Binance Fallback) -->
+          <div class="mt-4 rounded-xl border border-slate-800/90 bg-slate-950/85 p-3 sm:p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div class="flex items-center gap-2">
                 <i data-lucide="bar-chart-2" class="h-4 w-4 text-amber-400"></i>
-                <span class="text-xs font-semibold text-white sm:text-sm">BTC Chart • TradingView Engine</span>
-                <span id="tv-feed-badge" class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400">Candles</span>
+                <span class="text-xs font-semibold text-white sm:text-sm">Live Crypto Candlesticks</span>
+                <span id="tv-feed-badge" class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-mono font-medium text-emerald-400">Candles</span>
               </div>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <select id="tv-symbol-select" aria-label="Crypto Chart Pair" class="rounded-lg border border-borderSubtle bg-panel px-2 py-1.5 text-slate-200 focus:border-sky-500 focus:outline-none cursor-pointer">
-                  <option value="BTCUSDT" selected>BTC/USDT</option>
-                  <option value="ETHUSDT">ETH/USDT</option>
-                  <option value="SOLUSDT">SOL/USDT</option>
-                  <option value="XRPUSDT">XRP/USDT</option>
+                <select id="tv-symbol-select" aria-label="Crypto Chart Pair" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-slate-200 focus:border-sky-500 focus:outline-none cursor-pointer font-mono">
+                  <option value="BTC-USD" selected>BTC/USD</option>
+                  <option value="ETH-USD">ETH/USD</option>
+                  <option value="SOL-USD">SOL/USD</option>
+                  <option value="XRP-USD">XRP/USD</option>
                 </select>
-                <select id="tv-style-select" aria-label="Chart Type" class="rounded-lg border border-borderSubtle bg-panel px-2 py-1.5 text-amber-300 font-medium focus:border-sky-500 focus:outline-none cursor-pointer">
+                <select id="tv-style-select" aria-label="Chart Type" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-amber-300 font-medium focus:border-sky-500 focus:outline-none cursor-pointer">
                   <option value="candles" selected>Candles</option>
                   <option value="heikin">Heikin Ashi</option>
                   <option value="hollow">Hollow Candles</option>
@@ -327,221 +342,260 @@
                   <option value="line">Line</option>
                   <option value="area">Area</option>
                 </select>
-                <select id="tv-interval-select" aria-label="Chart Interval" class="rounded-lg border border-borderSubtle bg-panel px-2 py-1.5 text-slate-200 focus:border-sky-500 focus:outline-none cursor-pointer">
-                  <option value="15m">15m</option>
-                  <option value="1h">1H</option>
-                  <option value="4h">4H</option>
-                  <option value="1d" selected>1D</option>
-                  <option value="1w">1W</option>
-                  <option value="1M">1M</option>
+                <select id="tv-interval-select" aria-label="Chart Interval" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-slate-200 focus:border-sky-500 focus:outline-none cursor-pointer font-mono">
+                  <option value="900">15m</option>
+                  <option value="3600">1H</option>
+                  <option value="21600">6H</option>
+                  <option value="86400" selected>1D</option>
                 </select>
-                <a id="tv-external-link" href="https://www.tradingview.com/chart/?symbol=BINANCE%3ABTCUSDT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-borderSubtle bg-panel px-2 py-1.5 text-sky-300 hover:bg-panelHover transition">
+                <a id="tv-external-link" href="https://www.tradingview.com/chart/?symbol=COINBASE%3ABTCUSD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-sky-300 hover:bg-slate-800 transition">
                   <span>TradingView</span>
                   <i data-lucide="external-link" class="h-3 w-3"></i>
                 </a>
               </div>
             </div>
-            <!-- Quick Timeline Range Presets (Unlimited History Pan Left) -->
             <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1" id="tv-range-buttons">
-                <button data-range="1M" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">1M</button>
-                <button data-range="6M" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">6M</button>
-                <button data-range="1Y" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-medium bg-amber-500/20 text-amber-300 transition">1Y</button>
-                <button data-range="3Y" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">3Y</button>
-                <button data-range="ALL" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">ALL (2017+)</button>
+                <button data-range="1M" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-mono text-slate-400 hover:bg-slate-800 hover:text-white transition">1M</button>
+                <button data-range="3M" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-mono text-slate-400 hover:bg-slate-800 hover:text-white transition">3M</button>
+                <button data-range="6M" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-mono text-slate-400 hover:bg-slate-800 hover:text-white transition">6M</button>
+                <button data-range="1Y" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-mono bg-amber-500/20 text-amber-300 transition">1Y</button>
+                <button data-range="ALL" class="tv-range-btn rounded px-2 py-0.5 text-[11px] font-mono text-slate-400 hover:bg-slate-800 hover:text-white transition">MAX</button>
               </div>
-              <span class="text-[10px] text-slate-400">Drag left / pinch to load unlimited history</span>
+              <span class="text-[10px] text-slate-400">Drag left to backfill older real exchange candles</span>
             </div>
-            <!-- Live OHLC Readout Bar -->
-            <div id="tv-ohlc-legend" class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400 tabular-nums">
-              <span class="font-semibold text-white" id="tv-legend-sym">BTC/USDT</span>
+            <div id="tv-ohlc-legend" class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-400 tabular-nums">
+              <span class="font-bold text-white" id="tv-legend-sym">BTC/USD</span>
               <span>O: <strong id="tv-o" class="text-slate-200">—</strong></span>
               <span>H: <strong id="tv-h" class="text-emerald-400">—</strong></span>
               <span>L: <strong id="tv-l" class="text-rose-400">—</strong></span>
               <span>C: <strong id="tv-c" class="text-white">—</strong></span>
-              <span id="tv-source-note" class="ml-auto text-[10px] text-slate-500">Loading OHLC...</span>
+              <span id="tv-source-note" class="ml-auto text-[10px] text-emerald-400/90">Connecting live exchange...</span>
             </div>
-            <!-- TradingView Lightweight Charts Native Container -->
-            <div id="tv-chart-container" class="relative w-full h-[320px] sm:h-[380px] rounded-lg border border-borderSubtle/70 bg-[#0D1321] overflow-hidden"></div>
+            <div id="tv-chart-container" class="relative w-full h-[310px] sm:h-[360px] rounded-lg border border-slate-800/80 bg-[#080D1A] overflow-hidden"></div>
           </div>
 
-          <!-- Top 10 Altcoins Table -->
+          <!-- Top 10 Altcoins Table (With Icons + 7D Sparklines) -->
           <div class="mt-4 overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead>
-                <tr class="border-b border-borderSubtle text-slate-400">
+                <tr class="border-b border-slate-800 text-[11px] font-mono text-slate-400">
                   <th class="pb-2 font-medium">#</th>
                   <th class="pb-2 font-medium">Asset</th>
                   <th class="pb-2 font-medium text-right">Price</th>
-                  <th class="pb-2 font-medium text-right">24h / 7d</th>
-                  <th class="pb-2 font-medium text-right hidden sm:table-cell">Market Cap</th>
-                  <th class="pb-2 font-medium text-right">Watch</th>
+                  <th class="pb-2 font-medium text-right">24h</th>
+                  <th class="pb-2 font-medium text-right hidden sm:table-cell">7d Trend</th>
+                  <th class="pb-2 font-medium text-right hidden md:table-cell">MCap</th>
+                  <th class="pb-2 pr-1 font-medium text-right">Watch</th>
                 </tr>
               </thead>
-              <tbody id="crypto-table-body" class="divide-y divide-borderSubtle/60"></tbody>
+              <tbody id="crypto-table-body" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Stocks & ETFs Command Center -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="candlestick-chart" class="h-4 w-4 text-sky-400"></i>
+                Top 20 Equities &amp; ETFs Monitor (US • AU • VN)
+              </h2>
+              <p id="equity-sync-status" class="text-xs text-slate-400 mt-0.5">Syncing 100 real Yahoo Finance quotes &amp; 14-day price trends...</p>
+            </div>
+            <div class="relative">
+              <i data-lucide="search" class="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400"></i>
+              <input id="equity-search" type="text" placeholder="Filter ticker or name..." class="w-44 rounded-xl border border-slate-700/80 bg-slate-950/90 pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-sky-500 focus:outline-none sm:w-52" />
+            </div>
+          </div>
+
+          <!-- Market Tabs (5 Tabs) -->
+          <div class="mt-3 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 pb-1 sm:pb-0" id="equity-tabs">
+            <button data-tab="us_stocks" class="equity-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition bg-sky-500/20 text-sky-300 border border-sky-500/40">US Stocks (20)</button>
+            <button data-tab="us_etfs" class="equity-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition text-slate-400 hover:text-white border border-slate-800">US ETFs (20)</button>
+            <button data-tab="au_stocks" class="equity-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition text-slate-400 hover:text-white border border-slate-800">AU Stocks (20)</button>
+            <button data-tab="au_etfs" class="equity-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition text-slate-400 hover:text-white border border-slate-800">AU ETFs (20)</button>
+            <button data-tab="vn_stocks" class="equity-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition text-slate-400 hover:text-white border border-slate-800">VN Stocks (20)</button>
+          </div>
+
+          <!-- Top Gainers & Losers Quick Movers Strip -->
+          <div id="equity-movers-bar" class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-mono"></div>
+
+          <!-- Selected Ticker Real 14-Day Trend Chart -->
+          <div class="mt-3.5 rounded-xl border border-slate-800/90 bg-slate-950/80 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="chart-ticker-symbol" class="text-sm font-bold font-mono text-white">NVDA</span>
+                  <span id="chart-ticker-name" class="text-xs text-slate-400">NVIDIA Corp</span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-0.5">
+                  <span id="chart-ticker-price" class="text-xl font-extrabold text-white tabular-nums">—</span>
+                  <span id="chart-ticker-chg" class="text-xs font-mono font-semibold text-emerald-400 tabular-nums">—</span>
+                </div>
+              </div>
+              <div id="chart-range-pills" class="flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+                <span class="rounded-md bg-slate-900 border border-slate-800 px-2 py-1">14-Day Real Close Trend</span>
+              </div>
+            </div>
+            <div class="relative h-48 w-full">
+              <canvas id="equityChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Equities Table (With Inline SVG Sparklines) -->
+          <div class="mt-4 max-h-[450px] overflow-y-auto overflow-x-auto pr-1">
+            <table class="w-full text-left text-xs">
+              <thead class="sticky top-0 bg-panel z-10">
+                <tr class="border-b border-slate-800 text-[11px] font-mono text-slate-400">
+                  <th class="pb-2 font-medium">#</th>
+                  <th class="pb-2 font-medium">Ticker</th>
+                  <th class="pb-2 font-medium">Name / Focus</th>
+                  <th class="pb-2 font-medium text-right hidden sm:table-cell">14D Trend</th>
+                  <th class="pb-2 font-medium text-right">Price</th>
+                  <th class="pb-2 font-medium text-right">1D Chg</th>
+                  <th class="pb-2 pr-1 font-medium text-right">Watch</th>
+                </tr>
+              </thead>
+              <tbody id="equity-table-body" class="divide-y divide-slate-800/60"></tbody>
             </table>
           </div>
         </section>
 
       </div>
 
-      <!-- Right Column (5 cols): Global Financial News + Sydney/AU Housing + Expanded Recommendations -->
+      <!-- Right Column (5 cols): Editorial Photo Newsrooms (Financial + Crypto + Sydney/AU Housing) -->
       <div class="space-y-5 lg:col-span-5">
 
-        <!-- Global Financial Investment News (Hourly Refresh) -->
-        <section class="rounded-2xl border border-borderSubtle bg-panel p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3.5">
+        <!-- Global Financial Investment News (Visual Edition) -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3.5">
             <div>
-              <h2 class="text-base font-semibold text-white flex items-center gap-2">
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
                 <i data-lucide="globe" class="h-4 w-4 text-sky-400"></i>
-                Global Financial News Wire
+                Global Financial Newsroom
               </h2>
-              <p id="news-last-updated" class="text-xs text-slate-400 mt-0.5">FT, Bloomberg, Fed, RBA, CNBC, Guardian &amp; more • 1h auto-refresh</p>
+              <p id="news-last-updated" class="text-xs text-slate-400 mt-0.5">SMH, Guardian, CNBC, BBC, NYT • Auto-refreshing</p>
             </div>
-            <span id="news-count-badge" class="rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-medium text-sky-300">16 Stories</span>
+            <span id="news-count-badge" class="rounded-full bg-sky-500/15 border border-sky-500/30 px-2 py-0.5 text-[11px] font-mono font-medium text-sky-300">—</span>
           </div>
 
           <!-- Category Filter Pills -->
           <div class="mt-3 flex flex-wrap gap-1.5" id="news-filters">
-            <button data-cat="all" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30">All</button>
-            <button data-cat="ai" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">AI &amp; Tech</button>
-            <button data-cat="rates" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Interest Rates</button>
-            <button data-cat="politics" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Politics &amp; Tariffs</button>
-            <button data-cat="global" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Global &amp; Asia</button>
+            <button data-cat="all" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40">All</button>
+            <button data-cat="ai" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">AI &amp; Tech</button>
+            <button data-cat="rates" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">Rates &amp; Macro</button>
+            <button data-cat="politics" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">Policy &amp; Trade</button>
+            <button data-cat="global" class="news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">Markets &amp; Global</button>
           </div>
 
-          <div id="news-feed-list" class="mt-3.5 space-y-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
+          <div id="news-feed-list" class="mt-3.5 space-y-2.5 max-h-[620px] overflow-y-auto pr-1"></div>
         </section>
 
-        <!-- Dedicated Top 10 Global Crypto News Panel -->
-        <section class="rounded-2xl border border-amber-500/25 bg-panel p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3.5">
+        <!-- Global Crypto Newsroom (Visual Edition) -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 border-amber-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3.5">
             <div>
-              <h2 class="text-base font-semibold text-white flex items-center gap-2">
-                <i data-lucide="bitcoin" class="h-4 w-4 text-amber-400"></i>
-                Global Crypto News Wire (Top 10 Outlets)
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="flame" class="h-4 w-4 text-amber-400"></i>
+                Crypto &amp; Bitcoin Newsroom
               </h2>
-              <p class="text-xs text-slate-400 mt-0.5">CoinDesk, The Block, Bitcoin Mag, BeInCrypto, CryptoSlate, Forbes, Blockworks &amp; more</p>
+              <p class="text-xs text-slate-400 mt-0.5">Cointelegraph, CryptoSlate, Decrypt &amp; Bitcoin Magazine</p>
             </div>
-            <span id="crypto-news-count-badge" class="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">12 Stories</span>
+            <span id="crypto-news-count-badge" class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-mono font-medium text-amber-300">—</span>
           </div>
 
           <div class="mt-3 flex flex-wrap gap-1.5" id="crypto-news-filters">
-            <button data-ccat="all" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30">All</button>
-            <button data-ccat="btc" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Bitcoin</button>
-            <button data-ccat="eth" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">ETH &amp; DeFi</button>
-            <button data-ccat="etf" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">ETFs &amp; Macro</button>
-            <button data-ccat="reg" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Regulation</button>
+            <button data-ccat="all" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">All</button>
+            <button data-ccat="btc" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">Bitcoin</button>
+            <button data-ccat="eth" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">ETH &amp; DeFi</button>
+            <button data-ccat="etf" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">ETFs &amp; Macro</button>
+            <button data-ccat="reg" class="crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800">Regulation</button>
           </div>
 
-          <div id="crypto-news-feed-list" class="mt-3.5 space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          <div id="crypto-news-feed-list" class="mt-3.5 space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
         </section>
 
-        <!-- Sydney & Australia Housing Market -->
-        <section class="rounded-2xl border border-borderSubtle bg-panel p-4 sm:p-5">
-          <div class="flex items-center justify-between border-b border-borderSubtle pb-3.5">
+        <!-- Sydney & Australia Housing Market (Visual Property News) -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 border-emerald-500/20">
+          <div class="flex items-center justify-between border-b border-slate-800/80 pb-3.5">
             <div>
-              <h2 class="text-base font-semibold text-white flex items-center gap-2">
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
                 <i data-lucide="home" class="h-4 w-4 text-emerald-400"></i>
-                Sydney &amp; Australia Housing Market
+                Sydney &amp; Australia Property Wire
               </h2>
-              <p class="text-xs text-slate-400 mt-0.5">Rates, price outlook &amp; regional divergence</p>
+              <p class="text-xs text-slate-400 mt-0.5">SMH Property, The Age, 7NEWS &amp; Guardian AU Housing</p>
             </div>
-            <span class="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">RBA 4.85%</span>
+            <span class="rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-mono font-medium text-amber-300">RBA 4.85%</span>
           </div>
 
           <!-- Housing Snapshot Grid -->
           <div class="mt-3.5 grid grid-cols-2 gap-2.5">
-            <div class="rounded-xl border border-borderSubtle bg-canvas/70 p-3">
-              <div class="text-[11px] text-slate-400">Combined Capitals Forecast</div>
-              <div class="mt-1 text-sm font-bold text-rose-400">~-10% peak-to-trough</div>
-              <div class="text-[11px] text-slate-500">~-1% expected in 2027</div>
-            </div>
-            <div class="rounded-xl border border-borderSubtle bg-canvas/70 p-3">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
               <div class="text-[11px] text-slate-400">Sydney &amp; Melbourne</div>
-              <div class="mt-1 text-sm font-bold text-emerald-400">Stabilising H1 2027</div>
-              <div class="text-[11px] text-slate-500">Constrained listings floor</div>
+              <div class="mt-1 text-xs sm:text-sm font-bold text-emerald-400">Stabilising Outlook</div>
+              <div class="text-[10px] text-slate-500">Tight listing volumes</div>
             </div>
-            <div class="rounded-xl border border-borderSubtle bg-canvas/70 p-3">
-              <div class="text-[11px] text-slate-400">Brisbane, Perth &amp; Adelaide</div>
-              <div class="mt-1 text-sm font-bold text-amber-400">Deeper Correction</div>
-              <div class="text-[11px] text-slate-500">Demand softening vs supply</div>
-            </div>
-            <div class="rounded-xl border border-borderSubtle bg-canvas/70 p-3">
-              <div class="text-[11px] text-slate-400">RBA Dec 8 Cut Odds</div>
-              <div class="mt-1 text-sm font-bold text-sky-400">3% Implied</div>
-              <div class="text-[11px] text-slate-500">ASX 30-day futures</div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+              <div class="text-[11px] text-slate-400">RBA Cash Rate</div>
+              <div class="mt-1 text-xs sm:text-sm font-bold text-amber-300 font-mono">4.85%</div>
+              <div class="text-[10px] text-slate-500">Next decision: Dec</div>
             </div>
           </div>
 
-          <!-- Housing News List -->
-          <div id="housing-news-list" class="mt-3.5 space-y-2.5"></div>
-        </section>
-
-        <!-- Expanded Recommended Features Roadmap -->
-        <section class="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-panel to-indigo-950/30 p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-500/20 pb-3">
-            <div>
-              <h2 class="text-sm font-semibold text-white flex items-center gap-2">
-                <i data-lucide="sparkles" class="h-4 w-4 text-indigo-400"></i>
-                Recommended Features Roadmap (12 Ideas)
-              </h2>
-              <p class="text-[11px] text-indigo-300/80 mt-0.5">Filter by category to plan your next upgrade</p>
-            </div>
-          </div>
-
-          <div class="mt-3 flex flex-wrap gap-1.5" id="rec-filters">
-            <button data-rec="all" class="rec-filter rounded-full px-2.5 py-0.5 text-[11px] font-medium bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">All (12)</button>
-            <button data-rec="portfolio" class="rec-filter rounded-full px-2.5 py-0.5 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Portfolio &amp; FX</button>
-            <button data-rec="alerts" class="rec-filter rounded-full px-2.5 py-0.5 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Alerts &amp; AI</button>
-            <button data-rec="housing" class="rec-filter rounded-full px-2.5 py-0.5 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">AU Property</button>
-            <button data-rec="macro" class="rec-filter rounded-full px-2.5 py-0.5 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle">Macro &amp; VN</button>
-          </div>
-
-          <div id="rec-features-list" class="mt-3 space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
+          <!-- Visual Housing News List -->
+          <div id="housing-news-list" class="mt-3.5 space-y-2.5 max-h-[440px] overflow-y-auto pr-1"></div>
         </section>
 
       </div>
     </div>
   </main>
 
+  <footer class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 border-t border-slate-800/70 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
+    <div>MarketPulse Live • Real Yahoo Finance Quotes, CoinGecko Spot, Coinbase Candlesticks &amp; Visual Financial Newsrooms.</div>
+    <div id="footer-sync-meta" class="font-mono text-[11px] text-slate-400">Auto-refreshes live in browser &amp; every 30 min via GitHub Actions.</div>
+  </footer>
+
   <!-- Watchlist Slide-Over Drawer -->
-  <div id="watchlist-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
-    <div class="w-full max-w-sm bg-panel border-l border-borderSubtle h-full flex flex-col p-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-borderSubtle pb-3">
+  <div id="watchlist-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-slate-950 border-l border-slate-800 h-full flex flex-col p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
         <div class="flex items-center gap-2">
           <i data-lucide="star" class="h-4 w-4 text-amber-400"></i>
-          <h3 class="text-sm font-semibold text-white">Your Watchlist</h3>
+          <h3 class="text-sm font-bold text-white">Your Watchlist</h3>
         </div>
         <button id="btn-close-watchlist" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
       <div id="watchlist-items" class="mt-4 flex-1 overflow-y-auto space-y-2.5"></div>
-      <div class="border-t border-borderSubtle pt-3 text-[11px] text-slate-400">
-        Star any US, AU, or VN stock, ETF, or cryptocurrency to pin it here. Saved locally in your browser.
+      <div class="border-t border-slate-800 pt-3 text-[11px] text-slate-400">
+        Star any US, AU, or VN stock, ETF, or cryptocurrency to track it here. Saved locally in your browser.
       </div>
     </div>
   </div>
 
   <script>
-    // ==============================
-    // 1. STATE & GROUNDED DATA
-    // ==============================
-    const AUD_PER_USD = 1.53;
+    // =========================================================================
+    // 1. STATE & METADATA
+    // =========================================================================
+    let audPerUsd = 1.50;
     let currency = 'USD';
     let activeEquityTab = 'us_stocks';
     let activeNewsCat = 'all';
     let activeCryptoNewsCat = 'all';
-    let activeRecCat = 'all';
     let selectedSymbol = 'NVDA';
     let marketIntervalSec = 60;
     let marketCountdownSec = 60;
-    let newsCountdownSec = 3600;
+    let newsCountdownSec = 900; // 15 min browser auto-poll
     let marketTimerId = null;
     let newsTimerId = null;
     let equityChartInstance = null;
     let cryptoChartInstance = null;
+    let lastVisibleSyncMs = Date.now();
+    let macroState = {};
+    let globalCryptoState = null;
 
     let watchlist = [];
     try {
@@ -549,7 +603,6 @@
       if (saved) watchlist = JSON.parse(saved);
     } catch (e) { watchlist = []; }
 
-    // Top 20 US Stocks, Top 20 US ETFs, Top 20 AU Stocks, Top 20 AU ETFs, Top 20 VN Stocks
     const equitiesData = {
       us_stocks: [
         { symbol: 'AAPL', name: 'Apple Inc.', focus: 'Consumer Tech (#1 MCap)', price: 358.54, chg: 0.83, cur: 'USD' },
@@ -570,33 +623,33 @@
         { symbol: 'WMT', name: 'Walmart Inc.', focus: 'Retail & Consumer Staples', price: 118.57, chg: 0.45, cur: 'USD' },
         { symbol: 'DELL', name: 'Dell Technologies', focus: 'AI Servers & Infra', price: 316.96, chg: 6.70, cur: 'USD' },
         { symbol: 'INTC', name: 'Intel Corp', focus: 'Semiconductors & Foundry', price: 57.40, chg: 5.38, cur: 'USD' },
-        { symbol: 'SPCX', name: 'SpaceX', focus: 'Aerospace & Starlink', price: 133.59, chg: 4.83, cur: 'USD' },
-        { symbol: 'ANT', name: 'Anthropic (Class A)', focus: 'Frontier AI Models', price: 91.88, chg: 10.98, cur: 'USD' }
+        { symbol: 'NFLX', name: 'Netflix Inc.', focus: 'Global Streaming Leader', price: 120.00, chg: 1.15, cur: 'USD' },
+        { symbol: 'PLTR', name: 'Palantir Technologies', focus: 'Enterprise & Defense AI', price: 145.00, chg: 2.40, cur: 'USD' }
       ],
       us_etfs: [
-        { symbol: 'VOO', name: 'Vanguard S&P 500 ETF', focus: 'S&P 500 • ER 0.03% • $1.00T AUM', price: 669.79, chg: 1.66, cur: 'USD' },
+        { symbol: 'VOO', name: 'Vanguard S&P 500 ETF', focus: 'S&P 500 • ER 0.03%', price: 669.79, chg: 1.66, cur: 'USD' },
         { symbol: 'SPY', name: 'SPDR S&P 500 ETF Trust', focus: 'S&P 500 Benchmark', price: 731.30, chg: 0.41, cur: 'USD' },
         { symbol: 'IVV', name: 'iShares Core S&P 500 ETF', focus: 'S&P 500 Core Equity', price: 731.90, chg: 0.42, cur: 'USD' },
         { symbol: 'QQQ', name: 'Invesco QQQ Trust', focus: 'Nasdaq-100 • ER 0.18%', price: 650.62, chg: -0.06, cur: 'USD' },
-        { symbol: 'VTI', name: 'Vanguard Total Stock Market', focus: 'Total US • ER 0.03% • $689B', price: 359.40, chg: 1.75, cur: 'USD' },
-        { symbol: 'VUG', name: 'Vanguard Growth ETF', focus: 'US Large Growth • ER 0.03%', price: 80.73, chg: 2.06, cur: 'USD' },
-        { symbol: 'IJR', name: 'iShares Core S&P Small-Cap', focus: 'US Small Cap • ER 0.06%', price: 138.51, chg: 1.55, cur: 'USD' },
-        { symbol: 'SCHD', name: 'Schwab US Dividend Equity', focus: '2.96% Yield • ER 0.06%', price: 35.67, chg: 1.08, cur: 'USD' },
-        { symbol: 'IXUS', name: 'iShares Core MSCI Total Intl', focus: 'Ex-US Intl • Yield 3.15%', price: 89.10, chg: 2.00, cur: 'USD' },
-        { symbol: 'XLF', name: 'Financial Select Sector SPDR', focus: 'US Financials Sector', price: null, metricLabel: 'Vol 25.1%', chg: -2.00, cur: 'USD' },
-        { symbol: 'IVE', name: 'iShares S&P 500 Value ETF', focus: 'US Large-Cap Value', price: null, metricLabel: 'Vol 21.1%', chg: -0.20, cur: 'USD' },
-        { symbol: 'IUSV', name: 'iShares Core U.S. Value ETF', focus: 'Core Value Equities', price: null, metricLabel: 'Vol 21.1%', chg: -0.30, cur: 'USD' },
-        { symbol: 'IWD', name: 'iShares Russell 1000 Value', focus: 'Russell 1000 Value', price: null, metricLabel: 'Vol 20.8%', chg: -0.70, cur: 'USD' },
-        { symbol: 'SPYV', name: 'SPDR Portfolio S&P 500 Value', focus: 'Low-Cost S&P Value', price: null, metricLabel: 'Vol 21.1%', chg: -0.20, cur: 'USD' },
-        { symbol: 'TFLO', name: 'iShares Treasury Floating Rate', focus: 'US Treasury Floaters', price: null, metricLabel: 'Rank 131.0', chg: 0.12, cur: 'USD' },
-        { symbol: 'HDV', name: 'iShares Core High Dividend', focus: 'US High Dividend', price: null, metricLabel: 'Rank 130.0', chg: 0.35, cur: 'USD' },
-        { symbol: 'USFR', name: 'WisdomTree Floating Rate', focus: 'Short Treasury Yield', price: null, metricLabel: 'Rank 130.0', chg: 0.10, cur: 'USD' },
-        { symbol: 'PAPI', name: 'Parametric Equity Premium', focus: 'Options Income Equity', price: null, metricLabel: 'Rank 130.3', chg: 0.28, cur: 'USD' },
-        { symbol: 'SFY', name: 'SoFi Select 500 ETF', focus: 'Growth-Tilted 500', price: null, metricLabel: 'US Large Cap', chg: 0.55, cur: 'USD' },
-        { symbol: 'AVUS', name: 'Avantis U.S. Equity ETF', focus: 'Factor-Tilted US Market', price: null, metricLabel: 'US Broad', chg: 0.62, cur: 'USD' }
+        { symbol: 'VTI', name: 'Vanguard Total Stock Market', focus: 'Total US Market', price: 359.40, chg: 1.75, cur: 'USD' },
+        { symbol: 'VUG', name: 'Vanguard Growth ETF', focus: 'US Large Growth', price: 80.73, chg: 2.06, cur: 'USD' },
+        { symbol: 'IJR', name: 'iShares Core S&P Small-Cap', focus: 'US Small Cap', price: 138.51, chg: 1.55, cur: 'USD' },
+        { symbol: 'SCHD', name: 'Schwab US Dividend Equity', focus: 'US Dividend Growth', price: 35.67, chg: 1.08, cur: 'USD' },
+        { symbol: 'IXUS', name: 'iShares Core MSCI Total Intl', focus: 'Ex-US International', price: 89.10, chg: 2.00, cur: 'USD' },
+        { symbol: 'XLF', name: 'Financial Select Sector SPDR', focus: 'US Financials Sector', price: 57.16, chg: 0.50, cur: 'USD' },
+        { symbol: 'IVE', name: 'iShares S&P 500 Value ETF', focus: 'US Large-Cap Value', price: 210.00, chg: 0.20, cur: 'USD' },
+        { symbol: 'IUSV', name: 'iShares Core U.S. Value ETF', focus: 'Core Value Equities', price: 98.00, chg: 0.15, cur: 'USD' },
+        { symbol: 'IWD', name: 'iShares Russell 1000 Value', focus: 'Russell 1000 Value', price: 196.00, chg: 0.10, cur: 'USD' },
+        { symbol: 'SPYV', name: 'SPDR Portfolio S&P 500 Value', focus: 'Low-Cost S&P Value', price: 56.00, chg: 0.25, cur: 'USD' },
+        { symbol: 'TFLO', name: 'iShares Treasury Floating Rate', focus: 'US Treasury Floaters', price: 50.50, chg: 0.02, cur: 'USD' },
+        { symbol: 'HDV', name: 'iShares Core High Dividend', focus: 'US High Dividend', price: 120.00, chg: 0.35, cur: 'USD' },
+        { symbol: 'USFR', name: 'WisdomTree Floating Rate', focus: 'Short Treasury Yield', price: 50.40, chg: 0.02, cur: 'USD' },
+        { symbol: 'XLK', name: 'Technology Select Sector SPDR', focus: 'US Mega-Cap Tech', price: 240.00, chg: 1.15, cur: 'USD' },
+        { symbol: 'SOXX', name: 'iShares Semiconductor ETF', focus: 'AI & Chips Sector', price: 235.00, chg: 1.85, cur: 'USD' },
+        { symbol: 'GLD', name: 'SPDR Gold Shares', focus: 'Physical Gold Bullion', price: 340.00, chg: 0.45, cur: 'USD' }
       ],
       au_stocks: [
-        { symbol: 'CBA.AX', name: 'Commonwealth Bank', focus: 'Big 4 Banking Leader', price: 169.99, chg: 1.10, cur: 'AUD' },
+        { symbol: 'CBA.AX', name: 'Commonwealth Bank', focus: 'Big 4 Banking Leader', price: 169.29, chg: 1.10, cur: 'AUD' },
         { symbol: 'BHP.AX', name: 'BHP Group Ltd', focus: 'Iron Ore & Copper', price: 56.42, chg: -0.56, cur: 'AUD' },
         { symbol: 'CSL.AX', name: 'CSL Limited', focus: 'Biotech & Plasma', price: 207.73, chg: 0.93, cur: 'AUD' },
         { symbol: 'MQG.AX', name: 'Macquarie Group', focus: 'Infra & Asset Mgmt', price: 254.26, chg: 1.17, cur: 'AUD' },
@@ -618,29 +671,28 @@
         { symbol: 'TLS.AX', name: 'Telstra Group Ltd', focus: 'Telecom & Infra', price: 5.01, chg: 1.21, cur: 'AUD' }
       ],
       au_etfs: [
-        { symbol: 'VAS.AX', name: 'Vanguard Australian Shares', focus: 'ASX 300 • Fee 0.07% • $26.7B', price: 107.73, chg: 0.41, cur: 'AUD' },
-        { symbol: 'VGS.AX', name: 'Vanguard MSCI Intl Shares', focus: 'Global Developed • $162.42', price: 162.42, chg: 0.64, cur: 'AUD' },
-        { symbol: 'A200.AX', name: 'Betashares Australia 200', focus: 'ASX 200 • Fee 0.04% • $11.1B', price: 148.01, chg: 0.83, cur: 'AUD' },
-        { symbol: 'VHY.AX', name: 'Vanguard AU High Yield', focus: 'High Dividend • Fee 0.25% • $8.2B', price: 84.48, chg: 0.81, cur: 'AUD' },
-        { symbol: 'STW.AX', name: 'SPDR S&P/ASX 200 Fund', focus: 'ASX 200 • Fee 0.05% • $6.5B', price: 77.92, chg: 0.50, cur: 'AUD' },
-        { symbol: 'IOZ.AX', name: 'iShares Core S&P/ASX 200', focus: 'ASX 200 • Fee 0.05% • $9.7B', price: 35.46, chg: 0.80, cur: 'AUD' },
-        { symbol: 'DHHF.AX', name: 'Betashares Diversified All Growth', focus: 'All-in-One 100% Eq • Fee 0.19%', price: null, metricLabel: '5Y +9.2% p.a.', chg: 0.65, cur: 'AUD' },
-        { symbol: 'VDHG.AX', name: 'Vanguard Diversified High Growth', focus: '90/10 Growth • Fee 0.27%', price: null, metricLabel: '5Y +7.7% p.a.', chg: 0.52, cur: 'AUD' },
-        { symbol: 'IVV.AX', name: 'iShares S&P 500 (ASX)', focus: 'US S&P 500 in AUD', price: null, metricLabel: 'US Large Cap', chg: 0.45, cur: 'AUD' },
-        { symbol: 'NDQ.AX', name: 'Betashares Nasdaq 100 (ASX)', focus: 'US Tech Leaders in AUD', price: null, metricLabel: 'US Tech', chg: 0.92, cur: 'AUD' },
-        { symbol: 'BGBL.AX', name: 'Betashares Global Shares', focus: 'Low-Cost Global Eq', price: null, metricLabel: 'Global Dev', chg: 0.60, cur: 'AUD' },
-        { symbol: 'HACK.AX', name: 'Betashares Global Cybersecurity', focus: 'Top 3Y Return ETF', price: null, metricLabel: 'Cyber Theme', chg: 1.12, cur: 'AUD' },
-        { symbol: 'IHOO.AX', name: 'iShares Global 100 AUD Hedged', focus: 'Mega-Cap AUD Hedged', price: null, metricLabel: 'Global 100', chg: 0.48, cur: 'AUD' },
-        { symbol: 'BUGG.AX', name: 'Global X Cybersecurity ETF', focus: 'Global Cybersecurity', price: null, metricLabel: 'Cyber Theme', chg: 0.95, cur: 'AUD' },
-        { symbol: 'EMKT.AX', name: 'VanEck MSCI Multifactor EM', focus: 'Emerging Markets Factor', price: null, metricLabel: 'EM Equities', chg: 0.72, cur: 'AUD' },
-        { symbol: 'AAA.AX', name: 'Betashares High Interest Cash', focus: 'AUD Cash Yield ETF', price: null, metricLabel: 'Cash Yield', chg: 0.02, cur: 'AUD' },
-        { symbol: 'VDAL.AX', name: 'Vanguard Diversified All Growth', focus: 'All-in-One Global Eq', price: null, metricLabel: 'All-Growth', chg: 0.58, cur: 'AUD' },
-        { symbol: 'VDGR.AX', name: 'Vanguard Diversified Growth', focus: '70/30 Growth • Fee 0.27%', price: null, metricLabel: '70% Eq / 30% FI', chg: 0.40, cur: 'AUD' },
-        { symbol: 'HVST.AX', name: 'Betashares AU Dividend Harvester', focus: 'Monthly Income AU', price: null, metricLabel: 'Income Focus', chg: 0.30, cur: 'AUD' },
-        { symbol: 'SYI.AX', name: 'SPDR MSCI AU Select High Div', focus: 'Australian Dividends', price: null, metricLabel: 'High Yield', chg: 0.36, cur: 'AUD' }
+        { symbol: 'VAS.AX', name: 'Vanguard Australian Shares', focus: 'ASX 300 • Fee 0.07%', price: 107.73, chg: 0.41, cur: 'AUD' },
+        { symbol: 'VGS.AX', name: 'Vanguard MSCI Intl Shares', focus: 'Global Developed', price: 162.42, chg: 0.64, cur: 'AUD' },
+        { symbol: 'A200.AX', name: 'Betashares Australia 200', focus: 'ASX 200 • Fee 0.04%', price: 148.01, chg: 0.83, cur: 'AUD' },
+        { symbol: 'VHY.AX', name: 'Vanguard AU High Yield', focus: 'High Dividend AU', price: 84.48, chg: 0.81, cur: 'AUD' },
+        { symbol: 'STW.AX', name: 'SPDR S&P/ASX 200 Fund', focus: 'ASX 200 Benchmark', price: 77.92, chg: 0.50, cur: 'AUD' },
+        { symbol: 'IOZ.AX', name: 'iShares Core S&P/ASX 200', focus: 'ASX 200 Core', price: 35.46, chg: 0.80, cur: 'AUD' },
+        { symbol: 'DHHF.AX', name: 'Betashares Diversified All Growth', focus: 'All-in-One 100% Eq', price: 41.63, chg: 0.65, cur: 'AUD' },
+        { symbol: 'VDHG.AX', name: 'Vanguard Diversified High Growth', focus: '90/10 Growth Fund', price: 71.00, chg: 0.52, cur: 'AUD' },
+        { symbol: 'IVV.AX', name: 'iShares S&P 500 (ASX)', focus: 'US S&P 500 in AUD', price: 65.00, chg: 0.45, cur: 'AUD' },
+        { symbol: 'NDQ.AX', name: 'Betashares Nasdaq 100 (ASX)', focus: 'US Tech Leaders in AUD', price: 54.00, chg: 0.92, cur: 'AUD' },
+        { symbol: 'BGBL.AX', name: 'Betashares Global Shares', focus: 'Low-Cost Global Eq', price: 75.00, chg: 0.60, cur: 'AUD' },
+        { symbol: 'HACK.AX', name: 'Betashares Global Cybersecurity', focus: 'Cybersecurity Theme', price: 15.00, chg: 1.12, cur: 'AUD' },
+        { symbol: 'IHOO.AX', name: 'iShares Global 100 AUD Hedged', focus: 'Mega-Cap AUD Hedged', price: 170.00, chg: 0.48, cur: 'AUD' },
+        { symbol: 'BUGG.AX', name: 'Global X Cybersecurity ETF', focus: 'Global Cybersecurity', price: 14.00, chg: 0.95, cur: 'AUD' },
+        { symbol: 'EMKT.AX', name: 'VanEck MSCI Multifactor EM', focus: 'Emerging Markets', price: 28.00, chg: 0.72, cur: 'AUD' },
+        { symbol: 'AAA.AX', name: 'Betashares High Interest Cash', focus: 'AUD Cash Yield ETF', price: 50.10, chg: 0.02, cur: 'AUD' },
+        { symbol: 'VDGR.AX', name: 'Vanguard Diversified Growth', focus: '70% Eq / 30% Bonds', price: 64.00, chg: 0.40, cur: 'AUD' },
+        { symbol: 'HVST.AX', name: 'Betashares AU Dividend Harvester', focus: 'Monthly Income AU', price: 13.00, chg: 0.30, cur: 'AUD' },
+        { symbol: 'SYI.AX', name: 'SPDR MSCI AU Select High Div', focus: 'Australian Dividends', price: 30.00, chg: 0.36, cur: 'AUD' },
+        { symbol: 'GOLD.AX', name: 'Global X Physical Gold (ASX)', focus: 'Physical Gold in AUD', price: 48.00, chg: 0.50, cur: 'AUD' }
       ],
       vn_stocks: [
-        { symbol: 'VN-INDEX', name: 'VN-Index (HOSE Benchmark)', focus: 'Vietnam Main Stock Index', price: 1653.90, chg: 1.49, cur: 'PTS', series: [1688.79, 1697.14, 1692.10, 1687.45, 1629.68, 1653.90] },
         { symbol: 'VIC.VN', name: 'Vingroup JSC', focus: 'Conglomerate & Real Estate', price: 235000, chg: 2.17, cur: 'VND' },
         { symbol: 'MCH.VN', name: 'Masan Consumer Corp', focus: 'Consumer Staples', price: 133000, chg: 0.85, cur: 'VND' },
         { symbol: 'GAS.VN', name: 'Petrovietnam Gas JSC', focus: 'Energy & Gas Utility', price: 69700, chg: -0.14, cur: 'VND' },
@@ -656,313 +708,88 @@
         { symbol: 'HPG.VN', name: 'Hoa Phat Group', focus: 'Steel & Manufacturing', price: 19900, chg: 1.53, cur: 'VND' },
         { symbol: 'MBB.VN', name: 'Military Bank (MB)', focus: 'Digital & Retail Bank', price: 18200, chg: 2.82, cur: 'VND' },
         { symbol: 'PNJ.VN', name: 'Phu Nhuan Jewelry', focus: 'Consumer Retail', price: 12100, chg: 0.00, cur: 'VND' },
-        { symbol: 'MWG.VN', name: 'Mobile World Investment', focus: 'Electronics & Grocery', price: null, metricLabel: 'VN30 Retail', chg: 0.80, cur: 'VND' },
-        { symbol: 'SSI.VN', name: 'SSI Securities Corp', focus: 'Brokerage & Capital Mkts', price: null, metricLabel: 'VN30 Finance', chg: 1.65, cur: 'VND' },
-        { symbol: 'STB.VN', name: 'Sacombank', focus: 'Commercial Banking', price: null, metricLabel: 'VN30 Bank', chg: -0.42, cur: 'VND' },
-        { symbol: 'ACB.VN', name: 'Asia Commercial Bank', focus: 'Retail Banking', price: null, metricLabel: 'VN30 Bank', chg: 0.70, cur: 'VND' },
-        { symbol: 'VNM.VN', name: 'Vinamilk', focus: 'Dairy & Staples', price: null, metricLabel: 'VN30 Staples', chg: 0.35, cur: 'VND' }
+        { symbol: 'MWG.VN', name: 'Mobile World Investment', focus: 'Electronics & Grocery', price: 68800, chg: 0.80, cur: 'VND' },
+        { symbol: 'SSI.VN', name: 'SSI Securities Corp', focus: 'Brokerage & Capital Mkts', price: 28500, chg: 1.65, cur: 'VND' },
+        { symbol: 'STB.VN', name: 'Sacombank', focus: 'Commercial Banking', price: 34000, chg: -0.42, cur: 'VND' },
+        { symbol: 'ACB.VN', name: 'Asia Commercial Bank', focus: 'Retail Banking', price: 25500, chg: 0.70, cur: 'VND' },
+        { symbol: 'VNM.VN', name: 'Vinamilk', focus: 'Dairy & Staples', price: 65000, chg: 0.35, cur: 'VND' }
       ]
     };
 
-    // Build smooth 6-point series for any item that doesn't have one
-    Object.values(equitiesData).flat().forEach(item => {
-      if (!item.series) {
-        const base = item.price || 100;
-        const step = (item.chg / 100) * base;
-        item.series = [
-          +(base - step * 1.4).toFixed(2),
-          +(base - step * 0.9).toFixed(2),
-          +(base - step * 1.1).toFixed(2),
-          +(base - step * 0.4).toFixed(2),
-          +(base - step).toFixed(2),
-          +base.toFixed(2)
-        ];
-      }
-    });
-
-    // Fallback Crypto Baseline (Forbes Nov 27, 2026)
     let cryptoData = [
-      { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', price: 61565.78, change24h: 0.37, mcap: 1239000000000 },
-      { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', price: 1720.38, change24h: -0.64, mcap: 210330000000 },
-      { id: 'binancecoin', symbol: 'BNB', name: 'BNB', price: 563.30, change24h: -0.56, mcap: 74080000000 },
-      { id: 'ripple', symbol: 'XRP', name: 'XRP', price: 0.93, change24h: 3.20, mcap: 61930000000 },
-      { id: 'solana', symbol: 'SOL', name: 'Solana', price: 96.40, change24h: 3.05, mcap: 43310000000 },
-      { id: 'tron', symbol: 'TRX', name: 'TRON', price: 0.33, change24h: -0.62, mcap: 28920000000 },
-      { id: 'hyperliquid', symbol: 'HYPE', name: 'Hyperliquid', price: 16.57, change24h: 3.93, mcap: 16570000000 },
-      { id: 'zcash', symbol: 'ZEC', name: 'Zcash', price: 78.40, change24h: -7.20, mcap: 12860000000 },
-      { id: 'leo-token', symbol: 'LEO', name: 'UNUS SED LEO', price: 8.95, change24h: -1.71, mcap: 8330000000 },
-      { id: 'monero', symbol: 'XMR', name: 'Monero', price: 448.20, change24h: -4.94, mcap: 8270000000 },
-      { id: 'cardano', symbol: 'ADA', name: 'Cardano', price: 0.42, change24h: 1.15, mcap: 14800000000 },
-      { id: 'dogecoin', symbol: 'DOGE', name: 'Dogecoin', price: 0.14, change24h: 1.85, mcap: 20500000000 }
+      { id: 'bitcoin', symbol: 'BTC', name: 'Bitcoin', image: 'https://coin-images.coingecko.com/coins/images/1/small/bitcoin.png', price: 58541, change24h: -0.42, change7d: -2.10, mcap: 1170000000000, sparkline: [] },
+      { id: 'ethereum', symbol: 'ETH', name: 'Ethereum', image: 'https://coin-images.coingecko.com/coins/images/279/small/ethereum.png', price: 1720, change24h: -0.64, change7d: -1.40, mcap: 207000000000, sparkline: [] }
     ];
 
-    // 16 Highlighted Financial News Items from Top Global Sites
-    const newsItems = [
-      {
-        cat: 'politics', catLabel: 'Politics & Tech', impact: 'Watch', impactColor: 'amber',
-        title: "Trump's Nvidia intervention has a cost for US stocks",
-        summary: 'Interventionist policy moves and AI market swings raise governance questions for mega-cap tech.',
-        source: 'Financial Times', date: 'Nov 28, 2026',
-        url: 'https://www.ft.com/content/3318a827-bf20-4826-947d-9327381c3c10?syn-25a6b1a6=1'
-      },
-      {
-        cat: 'global', catLabel: 'Europe & Bonds', impact: 'Bearish', impactColor: 'rose',
-        title: 'S&P cuts France outlook to negative as economy shrinks 0.2% in Q3',
-        summary: 'Turbulent bond conditions and budget deficit pressures trigger negative sovereign rating outlook.',
-        source: 'Financial Times', date: 'Nov 28, 2026',
-        url: 'https://www.ft.com/content/4e16110a-9604-4455-8557-4edece5df01a?syn-25a6b1a6=1'
-      },
-      {
-        cat: 'rates', catLabel: 'Interest Rates', impact: 'Bearish', impactColor: 'rose',
-        title: 'Hawkish Fed poised to raise rates despite stock market turmoil',
-        summary: 'Inflation remains top concern for US central bank officials even amid tech-led volatility.',
-        source: 'Financial Times', date: 'Nov 27, 2026',
-        url: 'https://www.ft.com/content/3890f725-66dd-4613-8a60-d9e3ea38d25a?syn-25a6b1a6=1'
-      },
-      {
-        cat: 'ai', catLabel: 'AI & Tech', impact: 'Bullish', impactColor: 'emerald',
-        title: 'US tech stocks rise in latest market swing; global equities climb',
-        summary: 'Dip buyers stepped back into major tech names after November volatility over AI capex.',
-        source: 'Financial Times', date: 'Nov 27, 2026',
-        url: 'https://www.ft.com/content/b80e6259-dca8-4da3-962d-402106a3cd81?syn-25a6b1a6=1'
-      },
-      {
-        cat: 'global', catLabel: 'China & Asia', impact: 'Bullish', impactColor: 'emerald',
-        title: 'Chinese shares soar after Beijing signals stronger capital market support',
-        summary: 'China’s State Council reaffirmed capital markets as crucial to overall economic development.',
-        source: 'Financial Times', date: 'Nov 27, 2026',
-        url: 'https://www.ft.com/content/fedc6392-ad25-43e4-9d9f-20216cbf331e?syn-25a6b1a6=1'
-      },
-      {
-        cat: 'rates', catLabel: 'Interest Rates', impact: 'Bearish', impactColor: 'rose',
-        title: 'RBA lifts cash rate to 4.85%; ASX futures imply just 3% chance of Dec 8 cut',
-        summary: 'Following November’s 25 bps hike, interbank futures price restrictive rates into early 2027.',
-        source: 'RBA / ASX Rate Tracker', date: 'Nov 26, 2026',
-        url: 'https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker'
-      },
-      {
-        cat: 'rates', catLabel: 'US Fed', impact: 'Watch', impactColor: 'amber',
-        title: 'FOMC Minutes & Chair Warsh highlight AI valuation risks as 10Y yield holds 4.84%',
-        summary: 'Fed officials flagged potential AI asset revaluation spillovers alongside sticky inflation.',
-        source: 'Federal Reserve / Kalkine', date: 'Nov 26, 2026',
-        url: 'https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm'
-      },
-      {
-        cat: 'politics', catLabel: 'Politics & Tariffs', impact: 'Bearish', impactColor: 'rose',
-        title: 'US proposes new tariffs up to 35% on imports from 12–14 trading partners',
-        summary: 'Trade policy uncertainty weighed on global manufacturing and Asian export equities.',
-        source: 'The Guardian / Moomoo', date: 'Nov 25, 2026',
-        url: 'https://www.theguardian.com/business/live/2026/nov/25/rise-energy-bills-britain-2166-impossible-high-millions-households-stocks-tumble-as-ai-rally-fizzles-live-updates'
-      },
-      {
-        cat: 'ai', catLabel: 'AI & Infra', impact: 'Bullish', impactColor: 'emerald',
-        title: 'Bloomberg Intelligence: Generative AI market poised to reach $2.3T by 2032',
-        summary: 'Hyperscaler capex approaches $750B in 2026 as agentic AI systems scale in enterprises.',
-        source: 'Bloomberg', date: 'Nov 2026',
-        url: 'https://www.bloomberg.com/company/press/generative-ai-market-poised-to-reach-2-3-trillion-by-2032-as-agentic-systems-proliferate-and-infrastructure-demand-surges-according-to-bloomberg-intelligence/'
-      },
-      {
-        cat: 'ai', catLabel: 'AI & Markets', impact: 'Watch', impactColor: 'amber',
-        title: 'Five charts for November: AI financing debt, global rates & Hong Kong stocks',
-        summary: 'Bloomberg analysis tracks surging AI infrastructure debt issuance and central bank paths.',
-        source: 'Bloomberg Professional', date: 'Nov 5, 2026',
-        url: 'https://www.bloomberg.com/professional/insights/markets/five-charts-for-the-month-ahead-ai-financing-global-rates-hong-kong-stocks-and-more/'
-      },
-      {
-        cat: 'global', catLabel: 'AU Markets', impact: 'Bullish', impactColor: 'emerald',
-        title: 'ASX 200 rebounds 2.80% for the week to 8,833.6 as resources heavyweights lead',
-        summary: 'BHP, Rio Tinto and gold miners (+10.75%) lifted Australian equities off recent lows.',
-        source: 'SmallCaps / ASX', date: 'Nov 27, 2026',
-        url: 'https://smallcaps.com.au/article/weekly-wrap-2026-11-27-99d1d520-fdfe-49b7-88fb-49376942ae5c'
-      },
-      {
-        cat: 'global', catLabel: 'Vietnam', impact: 'Bullish', impactColor: 'emerald',
-        title: 'VN-Index rebounds +1.49% to 1,653.90 on Nov 27 led by FPT, MBB & VIC',
-        summary: 'Ho Chi Minh Stock Exchange recovers from mid-week dip as tech and banking heavyweights rally.',
-        source: 'TradingEconomics / Vietstock', date: 'Nov 27, 2026',
-        url: 'https://tradingeconomics.com/vietnam/stock-market'
-      },
-      {
-        cat: 'rates', catLabel: 'AU Macro', impact: 'Watch', impactColor: 'amber',
-        title: 'RBA November Bulletin warns higher rates & input costs squeeze business margins',
-        summary: 'Australia’s 4.9% inflation backdrop keeps RBA policy restrictive heading into December.',
-        source: 'Reserve Bank of Australia', date: 'Nov 26, 2026',
-        url: 'https://www.rba.gov.au/publications/bulletin/2026/nov/'
-      },
-      {
-        cat: 'ai', catLabel: 'US Equities', impact: 'Watch', impactColor: 'amber',
-        title: 'Morningstar US Outlook: Expect heightened volatility until 2027 AI capex clarity',
-        summary: 'Recommends barbell positioning across value and growth while US equities trade at 10% discount.',
-        source: 'Morningstar', date: 'Nov 4, 2026',
-        url: 'https://www.morningstar.com.au/markets/november-us-stock-market-outlook-how-position-your-portfolio-remainder-2026'
-      },
-      {
-        cat: 'ai', catLabel: 'AI Valuation', impact: 'Watch', impactColor: 'amber',
-        title: 'GMO Research: Valuing AI — Extreme Bubble, New Golden Era, or Both?',
-        summary: 'Examines hyperscaler capex at 1.6% of US GDP alongside rising DRAM, copper, and power costs.',
-        source: 'GMO Research', date: '2026',
-        url: 'https://www.gmo.com/americas/research-library/valuing-ai-extreme-bubble-new-golden-era-or-both_viewpoints/'
-      },
-      {
-        cat: 'global', catLabel: 'AU ETFs', impact: 'Watch', impactColor: 'amber',
-        title: 'Australian ETF market hits $389.5B FUM; fixed interest inflows surge',
-        summary: 'Bell Potter report shows investors rotating cautiously toward fixed income ($1.3B inflows).',
-        source: 'Firstlinks / Bell Potter', date: 'Nov 20, 2026',
-        url: 'https://www.firstlinks.com.au/uploads/2026/reports/Bell_Potter_ETF_Report_Oct_2026.pdf'
-      }
-    ];
+    let newsItems = [];
+    let cryptoNewsItems = [];
+    let housingNews = [];
 
-    const cryptoNewsItems = [
-      {
-        cat: 'btc', catLabel: 'Bitcoin', impact: 'Watch', impactColor: 'amber',
-        title: 'CryptoQuant says Bitcoin price recovery needs USDT supply growth',
-        summary: 'USDT supply across Ethereum and Tron saw its largest 60-day decline since 2022, dropping $8.1B.',
-        source: 'The Block', date: 'Nov 27, 2026',
-        url: 'https://www.theblock.co/news/markets/2026-11-27-cryptoquant-bitcoin-price-recovery-usdt-supply-growth-447560'
-      },
-      {
-        cat: 'etf', catLabel: 'ETFs & Macro', impact: 'Watch', impactColor: 'amber',
-        title: "JPMorgan says Bitcoin 'capitulation' signaled by Strategy's record-low 0.88x mNAV",
-        summary: 'Analysts led by Nikolaos Panigirtzoglou note the valuation multiple hit a new trough.',
-        source: 'The Block', date: 'Nov 26, 2026',
-        url: 'https://www.theblock.co/news/markets/2026-11-26-jpmorgan-bitcoin-capitulation-strategy-low-nav-multiple-447007'
-      },
-      {
-        cat: 'etf', catLabel: 'Spot ETFs', impact: 'Bearish', impactColor: 'rose',
-        title: 'Spot Bitcoin ETFs on track for worst month on record as November outflows hit $4.71B',
-        summary: 'Institutional outflows accelerated alongside the broader Wall Street AI/tech selloff.',
-        source: 'The Block', date: 'Nov 26, 2026',
-        url: 'https://www.theblock.co/news/markets/2026-11-26-spot-bitcoin-etfs-worst-month-november-446814'
-      },
-      {
-        cat: 'btc', catLabel: 'Bitcoin', impact: 'Watch', impactColor: 'amber',
-        title: 'Bitcoin on pace to end 7-week losing streak after $200M hourly liquidations dip',
-        summary: 'Large holders continue accumulating despite reduced profit cushions and ECB skepticism.',
-        source: 'CoinDesk', date: 'Nov 27, 2026',
-        url: 'https://www.coindesk.com/price/bitcoin'
-      },
-      {
-        cat: 'eth', catLabel: 'Ethereum', impact: 'Bullish', impactColor: 'emerald',
-        title: "Ethereum's Glamsterdam upgrade cleared for mid-December Hoodi testnet rollout",
-        summary: 'Core developers locked in the December testnet milestone targeting scalability improvements.',
-        source: 'CoinDesk', date: 'Nov 27, 2026',
-        url: 'https://www.coindesk.com/price/ethereum'
-      },
-      {
-        cat: 'reg', catLabel: 'Exchange & Reg', impact: 'Bullish', impactColor: 'emerald',
-        title: 'Binance fully lifts withdrawal suspension after Oct 29 hack; BTC rebounds near $61,300',
-        summary: 'Withdrawal recovery completed while Russia’s VTB opens qualified investor BTC trading.',
-        source: 'Bitcoin Magazine', date: 'Nov 27, 2026',
-        url: 'https://bitcoinmagazine.com/home'
-      },
-      {
-        cat: 'btc', catLabel: 'Technicals', impact: 'Watch', impactColor: 'amber',
-        title: 'How low can Bitcoin, Ethereum and XRP fall? 4 critical price levels to watch',
-        summary: 'Key technical support zones mapped after Wednesday’s macro-driven wave of selling.',
-        source: 'BeInCrypto', date: 'Nov 28, 2026',
-        url: 'https://beincrypto.com/critical-price-levels-for-bitcoin-ethereum-xrp/'
-      },
-      {
-        cat: 'eth', catLabel: 'ETH & Treasuries', impact: 'Bearish', impactColor: 'rose',
-        title: 'Crypto market faces 3 critical risks heading into December 2026',
-        summary: 'Nasdaq-listed ETH treasury firm BTCS disclosed sales alongside $567M in weekly token unlocks.',
-        source: 'BeInCrypto', date: 'Nov 27, 2026',
-        url: 'https://beincrypto.com/crypto-market-outlook-december-2026-three-risks/'
-      },
-      {
-        cat: 'eth', catLabel: 'Prediction Mkts', impact: 'Watch', impactColor: 'amber',
-        title: 'Ethereum November 2026 price targets & prediction market positioning',
-        summary: 'Traders reprice year-end ETH odds as spot price hovers near $1,720.',
-        source: 'CryptoSlate', date: 'Nov 2026',
-        url: 'https://cryptoslate.com/predictions/market/what-price-will-ethereum-hit-in-november-2026/'
-      },
-      {
-        cat: 'etf', catLabel: 'Macro & Risk', impact: 'Bearish', impactColor: 'rose',
-        title: 'Bitcoin plunges below $60,000 as risk-off trading and Nvidia turmoil hit crypto',
-        summary: 'Correlation with US semiconductor equities remained elevated through late November.',
-        source: 'Forbes Digital Assets', date: 'Nov 2026',
-        url: 'https://www.forbes.com/digital-assets/news/'
-      },
-      {
-        cat: 'reg', catLabel: 'Institutions', impact: 'Bullish', impactColor: 'emerald',
-        title: 'BlackRock, JPMorgan & Franklin Templeton expand RWAs, onchain settlement & HYPE ETFs',
-        summary: 'Institutional infrastructure continues maturing with tokenized treasuries and multi-asset ETFs.',
-        source: 'Blockworks', date: 'Nov 2026',
-        url: 'https://blockworks.com/event/digital-asset-summit-london'
-      },
-      {
-        cat: 'btc', catLabel: 'Market Wrap', impact: 'Watch', impactColor: 'amber',
-        title: 'Late-November crypto market snapshot: BTC, ETH, USDT and XRP levels in focus',
-        summary: 'Bitcoin and Ethereum hold ~71% combined market share heading into December FOMC.',
-        source: 'Fortune', date: 'Nov 24, 2026',
-        url: 'https://fortune.com/article/price-of-ethereum-11-23-2026/'
-      }
-    ];
+    // =========================================================================
+    // 2. HELPERS (ESCAPING, TIME-AGO, SPARKLINES, FORMATTERS)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-    const housingNews = [
-      {
-        title: 'Property Market Outlook: Sydney & Melbourne tipped to stabilise in H1 2027 ahead of Brisbane & Perth',
-        source: 'realestate.com.au', date: 'Nov 27, 2026',
-        url: 'https://www.realestate.com.au/insights/realestate-com-au-property-market-outlook-november-2026/'
-      },
-      {
-        title: 'Monthly Housing Chart Pack — November 2026: Affordability & rate pressure across capitals',
-        source: 'Cotality (CoreLogic)', date: 'Nov 11, 2026',
-        url: 'https://www.cotality.com/au/insights/articles/monthly-housing-chart-pack-november'
-      },
-      {
-        title: 'Housing downturn broadens as Brisbane and Perth lead the late-2026 decline',
-        source: 'Cotality (CoreLogic)', date: 'Nov 2, 2026',
-        url: 'https://www.cotality.com/au/insights/articles/housing-downturn-broadens-as-brisbane-and-perth-lead-the-decline'
-      },
-      {
-        title: 'State of Australia’s Property Markets in 20 Charts — November 2026',
-        source: 'PropertyUpdate', date: 'Nov 12, 2026',
-        url: 'https://propertyupdate.com.au/everything-you-need-to-know-about-the-state-of-australias-property-markets-in-charts/'
-      }
-    ];
-
-    const recommendedFeatures = [
-      { cat: 'macro', priority: 'High', icon: 'calendar-clock', color: 'sky', title: 'Central Bank & CPI Economic Calendar', desc: 'Live countdowns & impact ratings for RBA (8 Dec), FOMC, AU/US CPI, and SBV policy meetings.' },
-      { cat: 'portfolio', priority: 'High', icon: 'arrow-left-right', color: 'emerald', title: 'Multi-Currency Portfolio & FX Hedging (USD/AUD/VND)', desc: 'Track unhedged US ETFs (VOO/QQQ) vs ASX & VN holdings with real-time FX conversion P&L.' },
-      { cat: 'housing', priority: 'High', icon: 'map-pin', color: 'amber', title: 'Sydney Suburb Auction & Median Price Tracker', desc: 'Weekly Domain/CoreLogic clearance rates, suburb-level house/unit medians, and days-on-market.' },
-      { cat: 'alerts', priority: 'High', icon: 'bell-ring', color: 'rose', title: 'Custom Price & Keyword Alert Engine', desc: 'Trigger desktop/audio alerts when BTC, NVDA, ASX 200, or VN-Index cross target levels or news keywords.' },
-      { cat: 'alerts', priority: 'Medium', icon: 'brain-circuit', color: 'indigo', title: 'AI News Sentiment & Market Fear/Greed Gauge', desc: 'Aggregate bullish/bearish score across FT, Bloomberg, and social feeds plus Crypto Fear & Greed Index.' },
-      { cat: 'housing', priority: 'Medium', icon: 'calculator', color: 'emerald', title: 'RBA Rate Hike Mortgage Stress Simulator', desc: 'Interactive slider showing monthly repayment impact at 4.85% vs +/- 50 bps rate scenarios.' },
-      { cat: 'portfolio', priority: 'Medium', icon: 'pie-chart', color: 'sky', title: 'ETF Overlap & Sector Exposure X-Ray', desc: 'Detect hidden tech concentration when holding VOO + QQQ + VGS + NDQ simultaneously.' },
-      { cat: 'macro', priority: 'Medium', icon: 'globe-2', color: 'amber', title: 'Foreign Investor Flow Tracker (VN & ASX)', desc: 'Monitor daily foreign net buying/selling on HOSE (VN30) and ASX institutional block trades.' },
-      { cat: 'portfolio', priority: 'Medium', icon: 'receipt', color: 'indigo', title: 'AU Tax-Loss Harvesting & Franking Credit Estimator', desc: 'Estimate grossed-up dividend yields on ASX banks/miners (CBA, BHP) and CGT discount eligibility.' },
-      { cat: 'alerts', priority: 'Low', icon: 'calendar-days', color: 'sky', title: 'Earnings & Ex-Dividend Calendar', desc: 'Upcoming ex-dividend dates for VAS, VHY, SCHD and earnings dates for Mag-7 & ASX 20.' },
-      { cat: 'macro', priority: 'Low', icon: 'flame', color: 'rose', title: 'Commodities & Bond Yield Curve Strip', desc: 'Live Gold, Copper, Iron Ore, Brent Crude, and 2Y/10Y Treasury spread recession indicator.' },
-      { cat: 'portfolio', priority: 'Low', icon: 'download', color: 'emerald', title: 'CSV / JSON Portfolio Import & Snapshot Export', desc: 'Import CommSec, Stake, or SSI holdings and export daily market snapshots for offline analysis.' }
-    ];
-
-    // ==============================
-    // 2. FORMATTING & HELPERS
-    // ==============================
     function showToast(msg) {
       const bar = document.getElementById('toast-bar');
       const txt = document.getElementById('toast-msg');
       txt.textContent = msg;
       bar.classList.remove('hidden');
-      setTimeout(() => bar.classList.add('hidden'), 2600);
+      clearTimeout(bar._t);
+      bar._t = setTimeout(() => bar.classList.add('hidden'), 2600);
+    }
+
+    function getSydneyTzLabel(d = new Date()) {
+      return new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', timeZoneName: 'short' })
+        .formatToParts(d).find(p => p.type === 'timeZoneName')?.value || 'AEDT';
+    }
+
+    function currentSydneyHHMM() {
+      const d = new Date();
+      return new Intl.DateTimeFormat('en-AU', {
+        timeZone: 'Australia/Sydney', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(d) + ' ' + getSydneyTzLabel(d);
+    }
+
+    function formatRelativeAge(isoStr) {
+      if (!isoStr) return '';
+      const ms = new Date(isoStr).getTime();
+      if (isNaN(ms)) return '';
+      const mins = Math.floor((Date.now() - ms) / 60000);
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return days === 1 ? 'Yesterday' : `${days}d ago`;
+    }
+
+    function isFresh(isoStr) {
+      if (!isoStr) return false;
+      const ms = new Date(isoStr).getTime();
+      if (isNaN(ms)) return false;
+      const mins = (Date.now() - ms) / 60000;
+      return mins >= -10 && mins <= 240;
     }
 
     function formatPrice(val, itemCurrency = 'USD') {
-      if (val === null || val === undefined) return '—';
-      if (itemCurrency === 'PTS') {
-        return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' pts';
-      }
-      if (itemCurrency === 'VND') {
-        return '₫' + Math.round(val).toLocaleString('en-US');
-      }
-      let displayVal = val;
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      if (itemCurrency === 'VND') return Number(val).toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' ₫';
+      if (itemCurrency === 'PTS') return Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      let displayVal = Number(val);
       let prefix = '$';
-      if (itemCurrency === 'AUD') {
+      if (currency === 'AUD') {
         prefix = 'A$';
-      } else if (currency === 'AUD' && itemCurrency === 'USD') {
-        displayVal = val * AUD_PER_USD;
-        prefix = 'A$';
+        if (itemCurrency === 'USD') displayVal = displayVal * audPerUsd;
+      } else {
+        prefix = '$';
+        if (itemCurrency === 'AUD') displayVal = displayVal / audPerUsd;
       }
       if (displayVal >= 1000) return prefix + displayVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (displayVal >= 1) return prefix + displayVal.toFixed(2);
@@ -970,11 +797,35 @@
     }
 
     function formatMcap(val) {
-      const v = currency === 'AUD' ? val * AUD_PER_USD : val;
+      if (!val || isNaN(val)) return '—';
+      const v = currency === 'AUD' ? val * audPerUsd : val;
       const prefix = currency === 'AUD' ? 'A$' : '$';
-      if (v >= 1e12) return prefix + (v / 1e12).toFixed(3) + 'T';
+      if (v >= 1e12) return prefix + (v / 1e12).toFixed(2) + 'T';
       if (v >= 1e9) return prefix + (v / 1e9).toFixed(2) + 'B';
       return prefix + (v / 1e6).toFixed(1) + 'M';
+    }
+
+    function buildSparklineSvg(points = [], isPositive = true, width = 74, height = 24) {
+      if (!Array.isArray(points) || points.length < 2) {
+        return `<span class="text-[10px] font-mono text-slate-600">—</span>`;
+      }
+      const nums = points.map(Number).filter(n => !isNaN(n));
+      if (nums.length < 2) return '';
+      const min = Math.min(...nums);
+      const max = Math.max(...nums);
+      const span = (max - min) || 1;
+      const pad = 2;
+      const coords = nums.map((v, i) => {
+        const x = pad + (i / (nums.length - 1)) * (width - pad * 2);
+        const y = height - pad - ((v - min) / span) * (height - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+      const color = isPositive ? '#10B981' : '#F43F5E';
+      return `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+          <polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" />
+        </svg>
+      `;
     }
 
     function isWatched(symbol) {
@@ -992,37 +843,259 @@
       }
       try { localStorage.setItem('mp_watchlist', JSON.stringify(watchlist)); } catch (e) {}
       renderWatchlistCount();
+      renderWatchlistDrawer();
       renderEquitiesTable();
       renderCryptoSection();
-      renderWatchlistDrawer();
     }
 
     function renderWatchlistCount() {
-      document.getElementById('watchlist-count').textContent = String(watchlist.length);
+      document.getElementById('watchlist-count').textContent = watchlist.length;
     }
 
-    // ==============================
-    // 3. RENDER EQUITIES & CHART
-    // ==============================
     function getAllEquities() {
-      return [
-        ...equitiesData.us_stocks,
-        ...equitiesData.us_etfs,
-        ...equitiesData.au_stocks,
-        ...equitiesData.au_etfs,
-        ...equitiesData.vn_stocks
-      ];
+      return Object.values(equitiesData).flat();
+    }
+
+    // =========================================================================
+    // 3. LIVE FEED HYDRATION (marketpulse/data/live-market.json + COINGECKO)
+    // =========================================================================
+    async function hydrateLiveMarketJson(showNotice = false) {
+      try {
+        const res = await fetch('./data/live-market.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return false;
+        const live = await res.json();
+
+        if (typeof live.audPerUsd === 'number' && live.audPerUsd > 0.5) {
+          audPerUsd = live.audPerUsd;
+        }
+        if (live.macro) {
+          macroState = live.macro;
+          renderMacroStrip();
+        }
+        if (live.quotes) {
+          getAllEquities().forEach(item => {
+            const q = live.quotes[item.symbol];
+            if (q && typeof q.price === 'number') {
+              item.price = q.price;
+              item.chg = typeof q.chg === 'number' ? q.chg : item.chg;
+              if (Array.isArray(q.series) && q.series.length >= 2) item.series = q.series;
+              if (Array.isArray(q.labels) && q.labels.length >= 2) item.labels = q.labels;
+              item.dayHigh = q.dayHigh;
+              item.dayLow = q.dayLow;
+            }
+          });
+        }
+        if (live.crypto) {
+          if (Array.isArray(live.crypto.coins) && live.crypto.coins.length) {
+            cryptoData = live.crypto.coins;
+          }
+          if (live.crypto.global) globalCryptoState = live.crypto.global;
+        }
+        if (live.news) {
+          if (Array.isArray(live.news.financial) && live.news.financial.length) newsItems = live.news.financial;
+          if (Array.isArray(live.news.crypto) && live.news.crypto.length) cryptoNewsItems = live.news.crypto;
+          if (Array.isArray(live.news.housing) && live.news.housing.length) housingNews = live.news.housing;
+        }
+
+        const age = formatRelativeAge(live.updatedAtIso);
+        const eqStatus = document.getElementById('equity-sync-status');
+        if (eqStatus) {
+          eqStatus.textContent = `100 live Yahoo Finance quotes • Synced ${live.updatedAtAedt || currentSydneyHHMM()}${age ? ` (${age})` : ''}`;
+        }
+        const nStatus = document.getElementById('news-last-updated');
+        if (nStatus) {
+          nStatus.textContent = `Live Photo Feed • ${live.updatedAtAedt || currentSydneyHHMM()}${age ? ` (${age})` : ''}`;
+        }
+        const fMeta = document.getElementById('footer-sync-meta');
+        if (fMeta) fMeta.textContent = `Feed snapshot: ${live.updatedAtAedt || currentSydneyHHMM()} • Live CoinGecko & Coinbase active`;
+
+        renderTickerTape();
+        selectEquity(selectedSymbol);
+        renderCryptoSection();
+        renderNews();
+        renderCryptoNews();
+        renderHousingNews();
+        if (showNotice) showToast('Live market quotes & photo news synced');
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchLiveCrypto() {
+      const statusPill = document.getElementById('crypto-status-pill');
+      const srcLabel = document.getElementById('crypto-source-label');
+      try {
+        const [mRes, gRes] = await Promise.all([
+          fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=true&price_change_percentage=24h,7d', { cache: 'no-store' }),
+          fetch('https://api.coingecko.com/api/v3/global', { cache: 'no-store' })
+        ]);
+        if (mRes.ok) {
+          const json = await mRes.json();
+          if (Array.isArray(json) && json.length >= 10) {
+            cryptoData = json.map(c => ({
+              id: c.id,
+              symbol: (c.symbol || '').toUpperCase(),
+              name: c.name,
+              image: c.image || '',
+              price: Number(c.current_price) || 0,
+              change24h: Number(c.price_change_percentage_24h) || 0,
+              change7d: Number(c.price_change_percentage_7d_in_currency) || 0,
+              mcap: Number(c.market_cap) || 0,
+              sparkline: (c.sparkline_in_7d?.price || []).filter((_, i) => i % 6 === 0).slice(-24)
+            }));
+            statusPill.textContent = 'CoinGecko Live';
+            statusPill.className = 'rounded-full bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-1 text-[11px] font-mono font-medium text-emerald-300';
+            srcLabel.textContent = `Real-time CoinGecko Spot + Coinbase Candles • Updated ${currentSydneyHHMM()}`;
+          }
+        }
+        if (gRes.ok) {
+          const g = (await gRes.json())?.data;
+          if (g) {
+            globalCryptoState = {
+              totalMcapUsd: g.total_market_cap?.usd || null,
+              mcapChange24h: g.market_cap_change_percentage_24h_usd ?? null,
+              btcDominance: g.market_cap_percentage?.btc ?? null,
+              ethDominance: g.market_cap_percentage?.eth ?? null
+            };
+          }
+        }
+      } catch (err) {
+        statusPill.textContent = 'Cached Feed';
+        statusPill.className = 'rounded-full bg-amber-500/15 border border-amber-500/35 px-2.5 py-1 text-[11px] font-mono font-medium text-amber-300';
+      }
+      renderCryptoSection();
+      renderTickerTape();
+    }
+
+    // =========================================================================
+    // 4. MACRO STRIP, LIVE TICKER TAPE & EQUITIES RENDERER
+    // =========================================================================
+    function setMacroCard(valId, chgId, quote, fmtFn) {
+      if (!quote) return;
+      const vEl = document.getElementById(valId);
+      const cEl = document.getElementById(chgId);
+      if (vEl) vEl.textContent = fmtFn(quote.price);
+      if (cEl && typeof quote.chg === 'number') {
+        const up = quote.chg >= 0;
+        cEl.textContent = `${up ? '+' : ''}${quote.chg.toFixed(2)}%`;
+        cEl.className = `text-xs font-mono font-semibold tabular-nums ${up ? 'text-emerald-400' : 'text-rose-400'}`;
+      }
+    }
+
+    function renderMacroStrip() {
+      const fmtNum = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      setMacroCard('macro-sp500', 'macro-sp500-chg', macroState.sp500, fmtNum);
+      setMacroCard('macro-nasdaq', 'macro-nasdaq-chg', macroState.nasdaq, fmtNum);
+      setMacroCard('macro-asx200', 'macro-asx200-chg', macroState.asx200, fmtNum);
+      setMacroCard('macro-gold', 'macro-gold-chg', macroState.gold, v => '$' + fmtNum(v));
+      if (macroState.audusd) {
+        document.getElementById('macro-audusd').textContent = Number(macroState.audusd.price).toFixed(4);
+        const c = document.getElementById('macro-audusd-chg');
+        c.textContent = `A$${audPerUsd.toFixed(2)}/$`;
+        c.className = 'text-[11px] font-mono font-semibold text-cyan-300 tabular-nums';
+      }
+      if (macroState.us10y) {
+        document.getElementById('macro-us10y').textContent = Number(macroState.us10y.price).toFixed(2) + '%';
+        const up = macroState.us10y.chg >= 0;
+        const c = document.getElementById('macro-us10y-chg');
+        c.textContent = `${up ? '+' : ''}${macroState.us10y.chg.toFixed(2)}%`;
+        c.className = `text-xs font-mono font-semibold tabular-nums ${up ? 'text-amber-400' : 'text-sky-400'}`;
+      }
+    }
+
+    function renderTickerTape() {
+      const track = document.getElementById('live-ticker-track');
+      if (!track) return;
+      const items = [];
+      if (macroState.sp500) items.push({ label: 'S&P 500', price: macroState.sp500.price.toLocaleString('en-US', { minimumFractionDigits: 2 }), chg: macroState.sp500.chg });
+      if (macroState.nasdaq) items.push({ label: 'NASDAQ', price: macroState.nasdaq.price.toLocaleString('en-US', { minimumFractionDigits: 2 }), chg: macroState.nasdaq.chg });
+      if (macroState.asx200) items.push({ label: 'ASX 200', price: macroState.asx200.price.toLocaleString('en-US', { minimumFractionDigits: 2 }), chg: macroState.asx200.chg });
+      if (macroState.gold) items.push({ label: 'GOLD', price: '$' + macroState.gold.price.toLocaleString('en-US', { minimumFractionDigits: 2 }), chg: macroState.gold.chg });
+      if (macroState.audusd) items.push({ label: 'AUD/USD', price: macroState.audusd.price.toFixed(4), chg: macroState.audusd.chg });
+
+      ['BTC', 'ETH', 'SOL', 'XRP'].forEach(sym => {
+        const c = cryptoData.find(x => x.symbol === sym);
+        if (c) items.push({ label: sym, price: formatPrice(c.price, 'USD'), chg: c.change24h, cryptoSym: sym });
+      });
+
+      ['NVDA', 'AAPL', 'TSLA', 'MSFT', 'CBA.AX', 'BHP.AX', 'FPT.VN'].forEach(sym => {
+        const eq = getAllEquities().find(x => x.symbol === sym);
+        if (eq && eq.price) items.push({ label: sym, price: formatPrice(eq.price, eq.cur), chg: eq.chg, equitySym: sym });
+      });
+
+      const makeHtml = () => items.map(it => {
+        const up = (it.chg || 0) >= 0;
+        const cls = up ? 'text-emerald-400' : 'text-rose-400';
+        const arrow = up ? '▲' : '▼';
+        return `
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <strong class="text-slate-200">${escapeHtml(it.label)}</strong>
+            <span class="text-white tabular-nums">${escapeHtml(it.price)}</span>
+            <span class="${cls} tabular-nums">${arrow}${Math.abs(it.chg || 0).toFixed(2)}%</span>
+          </span>
+        `;
+      }).join('<span class="text-slate-700">•</span>');
+
+      const single = makeHtml();
+      track.innerHTML = single + '<span class="text-slate-700">•</span>' + single;
+    }
+
+    function renderMoversRibbon() {
+      const bar = document.getElementById('equity-movers-bar');
+      if (!bar) return;
+      const list = (equitiesData[activeEquityTab] || []).filter(i => typeof i.chg === 'number');
+      const sorted = [...list].sort((a, b) => b.chg - a.chg);
+      const gainers = sorted.slice(0, 3);
+      const losers = sorted.slice(-2).reverse();
+
+      bar.innerHTML = `
+        <span class="text-[10px] uppercase tracking-wider text-slate-500 mr-1">Movers:</span>
+        ${gainers.map(g => `
+          <button type="button" data-pick-eq="${escapeHtml(g.symbol)}" class="mover-pill inline-flex items-center gap-1 rounded-lg bg-emerald-500/12 border border-emerald-500/30 px-2 py-0.5 text-emerald-300 hover:bg-emerald-500/25 transition">
+            <strong>${escapeHtml(g.symbol)}</strong>
+            <span>+${g.chg.toFixed(2)}%</span>
+          </button>
+        `).join('')}
+        ${losers.map(l => `
+          <button type="button" data-pick-eq="${escapeHtml(l.symbol)}" class="mover-pill inline-flex items-center gap-1 rounded-lg bg-rose-500/12 border border-rose-500/30 px-2 py-0.5 text-rose-300 hover:bg-rose-500/25 transition">
+            <strong>${escapeHtml(l.symbol)}</strong>
+            <span>${l.chg >= 0 ? '+' : ''}${l.chg.toFixed(2)}%</span>
+          </button>
+        `).join('')}
+      `;
+
+      bar.querySelectorAll('.mover-pill').forEach(btn => {
+        btn.addEventListener('click', () => selectEquity(btn.dataset.pickEq));
+      });
     }
 
     function selectEquity(symbol) {
       selectedSymbol = symbol;
       const item = getAllEquities().find(i => i.symbol === symbol) || equitiesData.us_stocks[0];
       document.getElementById('chart-ticker-symbol').textContent = item.symbol;
-      document.getElementById('chart-ticker-name').textContent = item.name;
-      document.getElementById('chart-ticker-price').textContent = item.price !== null ? formatPrice(item.price, item.cur) : (item.metricLabel || 'Index ETF');
+      document.getElementById('chart-ticker-name').textContent = `${item.name} • ${item.focus}`;
+      document.getElementById('chart-ticker-price').textContent = formatPrice(item.price, item.cur);
       const chgEl = document.getElementById('chart-ticker-chg');
-      chgEl.textContent = (item.chg >= 0 ? '+' : '') + item.chg.toFixed(2) + '%';
-      chgEl.className = `text-xs font-semibold tabular-nums ${item.chg >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      chgEl.textContent = (item.chg >= 0 ? '+' : '') + Number(item.chg).toFixed(2) + '%';
+      chgEl.className = `text-xs font-mono font-semibold tabular-nums ${item.chg >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      const series = (Array.isArray(item.series) && item.series.length >= 2)
+        ? item.series
+        : [item.price * 0.98, item.price * 0.99, item.price];
+      const labels = (Array.isArray(item.labels) && item.labels.length === series.length)
+        ? item.labels
+        : series.map((_, i) => i === series.length - 1 ? 'Latest' : `D-${series.length - 1 - i}`);
+
+      const minV = Math.min(...series);
+      const maxV = Math.max(...series);
+      const rangePills = document.getElementById('chart-range-pills');
+      if (rangePills) {
+        rangePills.innerHTML = `
+          <span class="rounded-md bg-slate-900 border border-slate-800 px-2 py-1 text-emerald-300">14D H: ${formatPrice(maxV, item.cur)}</span>
+          <span class="rounded-md bg-slate-900 border border-slate-800 px-2 py-1 text-rose-300">14D L: ${formatPrice(minV, item.cur)}</span>
+        `;
+      }
 
       const ctx = document.getElementById('equityChart').getContext('2d');
       const isUp = item.chg >= 0;
@@ -1033,16 +1106,17 @@
       equityChartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: ['5D Ago', '4D Ago', '3D Ago', '2D Ago', 'Prev Close', 'Latest'],
+          labels,
           datasets: [{
             label: item.symbol,
-            data: item.series,
+            data: series,
             borderColor: lineColor,
             backgroundColor: fillColor,
             borderWidth: 2,
             fill: true,
-            tension: 0.35,
-            pointRadius: 3,
+            tension: 0.3,
+            pointRadius: 2.5,
+            pointHoverRadius: 5,
             pointBackgroundColor: lineColor
           }]
         },
@@ -1051,17 +1125,19 @@
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94A3B8', font: { size: 10 } } },
-            y: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94A3B8', font: { size: 10 } } }
+            x: { grid: { color: 'rgba(148,163,184,0.06)' }, ticks: { color: '#64748B', font: { size: 10 }, maxTicksLimit: 7 } },
+            y: { grid: { color: 'rgba(148,163,184,0.06)' }, ticks: { color: '#94A3B8', font: { size: 10 } } }
           }
         }
       });
+      renderMoversRibbon();
       renderEquitiesTable();
     }
 
     function renderEquitiesTable() {
       const q = document.getElementById('equity-search').value.trim().toLowerCase();
       const list = (equitiesData[activeEquityTab] || []).filter(item =>
+        !q ||
         item.symbol.toLowerCase().includes(q) ||
         item.name.toLowerCase().includes(q) ||
         item.focus.toLowerCase().includes(q)
@@ -1069,31 +1145,40 @@
 
       const tbody = document.getElementById('equity-table-body');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400">No matching tickers in this category.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No tickers match "${escapeHtml(q)}"</td></tr>`;
         return;
       }
 
       tbody.innerHTML = list.map((item, idx) => {
         const isSel = item.symbol === selectedSymbol;
-        const chgClass = item.chg >= 0 ? 'text-emerald-400 bg-emerald-500/10' : 'text-rose-400 bg-rose-500/10';
+        const up = item.chg >= 0;
+        const chgClass = up ? 'text-emerald-400 bg-emerald-500/12' : 'text-rose-400 bg-rose-500/12';
         const starred = isWatched(item.symbol);
-        const priceDisplay = item.price !== null ? formatPrice(item.price, item.cur) : `<span class="text-slate-300 font-normal">${item.metricLabel || '—'}</span>`;
+        const tickerBadge = item.symbol.replace(/\.(AX|VN)$/i, '').replace(/[^A-Z0-9]/gi, '').slice(0, 4);
         return `
-          <tr data-symbol="${item.symbol}" class="equity-row cursor-pointer transition hover:bg-panelHover ${isSel ? 'bg-sky-500/10' : ''}">
-            <td class="py-2 text-slate-500 tabular-nums">${idx + 1}</td>
-            <td class="py-2 font-semibold text-white">${item.symbol}</td>
-            <td class="py-2">
-              <div class="text-slate-200 font-medium">${item.name}</div>
-              <div class="text-[11px] text-slate-400">${item.focus}</div>
+          <tr data-symbol="${escapeHtml(item.symbol)}" class="cursor-pointer transition ${isSel ? 'bg-sky-500/12' : 'hover:bg-panelHover'}">
+            <td class="py-2 pr-1 text-slate-500 font-mono tabular-nums">${idx + 1}</td>
+            <td class="py-2 pr-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-6 rounded-md bg-slate-900 border border-slate-700/80 text-[9px] font-mono font-bold text-sky-300 inline-flex items-center justify-center shrink-0">${escapeHtml(tickerBadge)}</span>
+                <span class="font-bold font-mono text-white whitespace-nowrap">${escapeHtml(item.symbol)}</span>
+              </div>
             </td>
-            <td class="py-2 text-right font-semibold text-white tabular-nums">${priceDisplay}</td>
-            <td class="py-2 text-right">
-              <span class="inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${chgClass}">
-                ${item.chg >= 0 ? '+' : ''}${item.chg.toFixed(2)}%
+            <td class="py-2 pr-2">
+              <div class="text-slate-100 font-medium leading-tight">${escapeHtml(item.name)}</div>
+              <div class="text-[10px] text-slate-400 leading-tight mt-0.5">${escapeHtml(item.focus)}</div>
+            </td>
+            <td class="py-2 pr-2 text-right hidden sm:table-cell">
+              <div class="inline-block w-[74px] h-[22px] align-middle">${buildSparklineSvg(item.series, up, 74, 22)}</div>
+            </td>
+            <td class="py-2 pr-2 text-right font-bold font-mono text-white tabular-nums whitespace-nowrap">${formatPrice(item.price, item.cur)}</td>
+            <td class="py-2 pr-2 text-right">
+              <span class="inline-block rounded-md px-1.5 py-0.5 text-[11px] font-mono font-semibold tabular-nums ${chgClass}">
+                ${up ? '+' : ''}${Number(item.chg).toFixed(2)}%
               </span>
             </td>
             <td class="py-2 text-right">
-              <button data-watch="${item.symbol}" class="btn-watch-eq rounded p-1 hover:bg-slate-800 transition ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}" title="Toggle Watchlist">
+              <button data-watch="${escapeHtml(item.symbol)}" class="btn-watch rounded p-1 hover:bg-slate-800 transition ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}" title="Toggle Watchlist">
                 <i data-lucide="star" class="h-3.5 w-3.5 ${starred ? 'fill-amber-400' : ''}"></i>
               </button>
             </td>
@@ -1101,14 +1186,16 @@
         `;
       }).join('');
 
-      tbody.querySelectorAll('.equity-row').forEach(row => {
+      tbody.querySelectorAll('tr[data-symbol]').forEach(row => {
         row.addEventListener('click', (e) => {
-          if (e.target.closest('.btn-watch-eq')) return;
+          if (e.target.closest('.btn-watch')) return;
           selectEquity(row.dataset.symbol);
         });
       });
-      tbody.querySelectorAll('.btn-watch-eq').forEach(btn => {
-        btn.addEventListener('click', () => {
+
+      tbody.querySelectorAll('.btn-watch').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const sym = btn.dataset.watch;
           const item = getAllEquities().find(i => i.symbol === sym);
           if (item) toggleWatch(item.symbol, item.name, item.price, item.chg, item.cur);
@@ -1117,76 +1204,93 @@
       lucide.createIcons();
     }
 
-    // ==============================
-    // 4. CRYPTO LIVE API + RENDER
-    // ==============================
-    async function fetchLiveCrypto() {
-      const statusPill = document.getElementById('crypto-status-pill');
-      const srcLabel = document.getElementById('crypto-source-label');
-      try {
-        const res = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=false&price_change_percentage=24h');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-        if (Array.isArray(json) && json.length >= 10) {
-          cryptoData = json.map(c => ({
-            id: c.id,
-            symbol: (c.symbol || '').toUpperCase(),
-            name: c.name,
-            price: Number(c.current_price) || 0,
-            change24h: Number(c.price_change_percentage_24h) || 0,
-            mcap: Number(c.market_cap) || 0
-          }));
-          statusPill.textContent = 'CoinGecko Live';
-          statusPill.className = 'rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-400';
-          srcLabel.textContent = 'Real-time CoinGecko API • Updated ' + new Date().toLocaleTimeString('en-AU');
-        }
-      } catch (err) {
-        statusPill.textContent = 'Baseline Feed';
-        statusPill.className = 'rounded-full bg-amber-500/15 px-2.5 py-1 text-[11px] font-medium text-amber-300';
-        srcLabel.textContent = 'Verified Nov 27, 2026 baseline (live API rate-limited/offline)';
-      }
-      renderCryptoSection();
-    }
-
+    // =========================================================================
+    // 5. CRYPTO RENDERER (ICONS, SPARKLINES, DOMINANCE & SENTIMENT)
+    // =========================================================================
     function renderCryptoSection() {
       const btc = cryptoData.find(c => c.symbol === 'BTC') || cryptoData[0];
       const eth = cryptoData.find(c => c.symbol === 'ETH') || cryptoData[1];
+
       if (btc) {
         document.getElementById('btc-price').textContent = formatPrice(btc.price, 'USD');
         document.getElementById('btc-mcap').textContent = 'MCap: ' + formatMcap(btc.mcap);
+        if (btc.image) document.getElementById('btc-icon').src = btc.image;
         const el = document.getElementById('btc-chg');
-        el.textContent = (btc.change24h >= 0 ? '+' : '') + btc.change24h.toFixed(2) + '%';
-        el.className = `text-xs font-semibold tabular-nums ${btc.change24h >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        const up = btc.change24h >= 0;
+        el.textContent = `${up ? '+' : ''}${btc.change24h.toFixed(2)}%`;
+        el.className = `rounded-md px-1.5 py-0.5 text-xs font-mono font-bold tabular-nums ${up ? 'text-emerald-400 bg-emerald-500/15' : 'text-rose-400 bg-rose-500/15'}`;
+        const el7 = document.getElementById('btc-7d');
+        if (el7 && typeof btc.change7d === 'number') {
+          el7.textContent = `7d: ${btc.change7d >= 0 ? '+' : ''}${btc.change7d.toFixed(1)}%`;
+        }
+        const sp = document.getElementById('btc-spark');
+        if (sp) sp.innerHTML = buildSparklineSvg(btc.sparkline, (btc.change7d ?? btc.change24h) >= 0, 80, 30);
       }
       if (eth) {
         document.getElementById('eth-price').textContent = formatPrice(eth.price, 'USD');
         document.getElementById('eth-mcap').textContent = 'MCap: ' + formatMcap(eth.mcap);
+        if (eth.image) document.getElementById('eth-icon').src = eth.image;
         const el = document.getElementById('eth-chg');
-        el.textContent = (eth.change24h >= 0 ? '+' : '') + eth.change24h.toFixed(2) + '%';
-        el.className = `text-xs font-semibold tabular-nums ${eth.change24h >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        const up = eth.change24h >= 0;
+        el.textContent = `${up ? '+' : ''}${eth.change24h.toFixed(2)}%`;
+        el.className = `rounded-md px-1.5 py-0.5 text-xs font-mono font-bold tabular-nums ${up ? 'text-emerald-400 bg-emerald-500/15' : 'text-rose-400 bg-rose-500/15'}`;
+        const el7 = document.getElementById('eth-7d');
+        if (el7 && typeof eth.change7d === 'number') {
+          el7.textContent = `7d: ${eth.change7d >= 0 ? '+' : ''}${eth.change7d.toFixed(1)}%`;
+        }
+        const sp = document.getElementById('eth-spark');
+        if (sp) sp.innerHTML = buildSparklineSvg(eth.sparkline, (eth.change7d ?? eth.change24h) >= 0, 80, 30);
+      }
+
+      // Global Crypto Market Cap & Momentum Sentiment
+      const totalMcap = globalCryptoState?.totalMcapUsd || cryptoData.reduce((s, c) => s + (c.mcap || 0), 0);
+      const mcapChg = globalCryptoState?.mcapChange24h ?? (btc ? btc.change24h : 0);
+      document.getElementById('global-crypto-mcap').textContent = formatMcap(totalMcap);
+      const gChg = document.getElementById('global-crypto-chg');
+      gChg.textContent = `${mcapChg >= 0 ? '+' : ''}${Number(mcapChg).toFixed(2)}% 24h`;
+      gChg.className = `text-[11px] font-mono font-semibold ${mcapChg >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      const sentPill = document.getElementById('crypto-sentiment-pill');
+      if (mcapChg >= 2) {
+        sentPill.textContent = 'GREED / BULL';
+        sentPill.className = 'rounded px-1.5 py-0.5 text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300';
+      } else if (mcapChg <= -2) {
+        sentPill.textContent = 'FEAR / DIP';
+        sentPill.className = 'rounded px-1.5 py-0.5 text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300';
+      } else {
+        sentPill.textContent = 'NEUTRAL';
+        sentPill.className = 'rounded px-1.5 py-0.5 text-[10px] font-mono font-bold bg-sky-500/20 text-sky-300';
       }
 
       const alts = cryptoData.filter(c => c.symbol !== 'BTC' && c.symbol !== 'ETH').slice(0, 10);
       const tbody = document.getElementById('crypto-table-body');
       tbody.innerHTML = alts.map((coin, idx) => {
-        const chgClass = coin.change24h >= 0 ? 'text-emerald-400 bg-emerald-500/10' : 'text-rose-400 bg-rose-500/10';
+        const up = coin.change24h >= 0;
+        const chgClass = up ? 'text-emerald-400 bg-emerald-500/12' : 'text-rose-400 bg-rose-500/12';
         const starred = isWatched(coin.symbol);
         return `
           <tr class="hover:bg-panelHover transition">
-            <td class="py-2 text-slate-500 tabular-nums">${idx + 1}</td>
+            <td class="py-2 text-slate-500 font-mono tabular-nums">${idx + 1}</td>
             <td class="py-2">
-              <span class="font-semibold text-white">${coin.symbol}</span>
-              <span class="text-slate-400 ml-1">${coin.name}</span>
+              <div class="flex items-center gap-2">
+                ${coin.image ? `<img src="${escapeHtml(coin.image)}" alt="" class="w-5 h-5 rounded-full shrink-0" loading="lazy" onerror="this.style.display='none'" />` : ''}
+                <div>
+                  <span class="font-bold font-mono text-white">${escapeHtml(coin.symbol)}</span>
+                  <span class="text-slate-400 ml-1 hidden sm:inline">${escapeHtml(coin.name)}</span>
+                </div>
+              </div>
             </td>
-            <td class="py-2 text-right font-semibold text-white tabular-nums">${formatPrice(coin.price, 'USD')}</td>
+            <td class="py-2 text-right font-bold font-mono text-white tabular-nums">${formatPrice(coin.price, 'USD')}</td>
             <td class="py-2 text-right">
-              <span class="inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${chgClass}">
-                ${coin.change24h >= 0 ? '+' : ''}${coin.change24h.toFixed(2)}%
+              <span class="inline-block rounded-md px-1.5 py-0.5 text-[11px] font-mono font-semibold tabular-nums ${chgClass}">
+                ${up ? '+' : ''}${coin.change24h.toFixed(2)}%
               </span>
             </td>
-            <td class="py-2 text-right text-slate-400 tabular-nums hidden sm:table-cell">${formatMcap(coin.mcap)}</td>
+            <td class="py-2 text-right hidden sm:table-cell">
+              <div class="inline-block w-[68px] h-[20px] align-middle">${buildSparklineSvg(coin.sparkline, (coin.change7d ?? coin.change24h) >= 0, 68, 20)}</div>
+            </td>
+            <td class="py-2 text-right text-slate-400 font-mono tabular-nums hidden md:table-cell">${formatMcap(coin.mcap)}</td>
             <td class="py-2 text-right">
-              <button data-watch-crypto="${coin.symbol}" class="btn-watch-crypto rounded p-1 hover:bg-slate-800 transition ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}" title="Toggle Watchlist">
+              <button data-watch-crypto="${escapeHtml(coin.symbol)}" class="btn-watch-crypto rounded p-1 hover:bg-slate-800 transition ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}" title="Toggle Watchlist">
                 <i data-lucide="star" class="h-3.5 w-3.5 ${starred ? 'fill-amber-400' : ''}"></i>
               </button>
             </td>
@@ -1196,25 +1300,23 @@
 
       tbody.querySelectorAll('.btn-watch-crypto').forEach(btn => {
         btn.addEventListener('click', () => {
-          const sym = btn.dataset.watchCrypto;
-          const coin = cryptoData.find(c => c.symbol === sym);
+          const coin = cryptoData.find(c => c.symbol === btn.dataset.watchCrypto);
           if (coin) toggleWatch(coin.symbol, coin.name, coin.price, coin.change24h, 'USD');
         });
       });
 
-      const totalMcap = cryptoData.reduce((s, c) => s + (c.mcap || 0), 0) || 1;
-      const btcShare = ((btc ? btc.mcap : 0) / totalMcap) * 100;
-      const ethShare = ((eth ? eth.mcap : 0) / totalMcap) * 100;
-      const altShare = Math.max(0, 100 - btcShare - ethShare);
+      const btcDom = globalCryptoState?.btcDominance ?? ((btc?.mcap || 0) / (totalMcap || 1) * 100);
+      const ethDom = globalCryptoState?.ethDominance ?? ((eth?.mcap || 0) / (totalMcap || 1) * 100);
+      const altDom = Math.max(0, 100 - btcDom - ethDom);
 
       const cCtx = document.getElementById('cryptoDominanceChart').getContext('2d');
       if (cryptoChartInstance) cryptoChartInstance.destroy();
       cryptoChartInstance = new Chart(cCtx, {
         type: 'doughnut',
         data: {
-          labels: ['BTC', 'ETH', 'Alts'],
+          labels: [`BTC ${btcDom.toFixed(0)}%`, `ETH ${ethDom.toFixed(0)}%`, `Alts ${altDom.toFixed(0)}%`],
           datasets: [{
-            data: [btcShare.toFixed(1), ethShare.toFixed(1), altShare.toFixed(1)],
+            data: [btcDom.toFixed(1), ethDom.toFixed(1), altDom.toFixed(1)],
             backgroundColor: ['#F59E0B', '#6366F1', '#38BDF8'],
             borderWidth: 0
           }]
@@ -1222,110 +1324,152 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: '64%',
-          plugins: {
-            legend: { position: 'right', labels: { color: '#CBD5E1', boxWidth: 10, font: { size: 10 } } }
-          }
+          cutout: '62%',
+          plugins: { legend: { position: 'right', labels: { color: '#CBD5E1', boxWidth: 8, padding: 6, font: { size: 10, family: 'JetBrains Mono' } } } }
         }
       });
       lucide.createIcons();
     }
 
-    // ==============================
-    // 5. NEWS, HOUSING & RECOMMENDATIONS
-    // ==============================
-    function renderNews() {
-      const container = document.getElementById('news-feed-list');
-      const filtered = activeNewsCat === 'all' ? newsItems : newsItems.filter(n => n.cat === activeNewsCat);
-      document.getElementById('news-count-badge').textContent = `${filtered.length} Stories`;
-      container.innerHTML = filtered.map(n => `
-        <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-borderSubtle bg-canvas/60 p-3 hover:border-sky-500/40 hover:bg-panelHover transition group">
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="rounded bg-slate-800 px-2 py-0.5 font-medium text-sky-300">${n.catLabel}</span>
-            <span class="rounded bg-${n.impactColor}-500/15 px-2 py-0.5 font-medium text-${n.impactColor}-300">${n.impact}</span>
-          </div>
-          <h3 class="mt-1.5 text-xs font-semibold text-slate-100 group-hover:text-sky-300 transition leading-snug">${n.title}</h3>
-          <p class="mt-1 text-[11px] text-slate-400 leading-relaxed">${n.summary}</p>
-          <div class="mt-2 flex items-center justify-between text-[10px] text-slate-500">
-            <span>${n.source} • ${n.date}</span>
-            <span class="inline-flex items-center gap-1 text-sky-400">Read <i data-lucide="external-link" class="h-3 w-3"></i></span>
+    // =========================================================================
+    // 6. EDITORIAL PHOTO NEWSROOMS (FINANCIAL, CRYPTO & SYDNEY/AU HOUSING)
+    // =========================================================================
+    function renderEditorialNewsList(containerId, items, accentTheme = 'sky') {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (!items.length) {
+        container.innerHTML = `<div class="rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">No stories in this category right now.</div>`;
+        return;
+      }
+
+      const accentBadge = accentTheme === 'amber'
+        ? 'bg-amber-500/85 text-slate-950'
+        : accentTheme === 'emerald'
+          ? 'bg-emerald-500/85 text-slate-950'
+          : 'bg-sky-500/85 text-slate-950';
+      const hoverBorder = accentTheme === 'amber'
+        ? 'hover:border-amber-400/50'
+        : accentTheme === 'emerald'
+          ? 'hover:border-emerald-400/50'
+          : 'hover:border-sky-400/50';
+      const hoverTitle = accentTheme === 'amber'
+        ? 'group-hover:text-amber-200'
+        : accentTheme === 'emerald'
+          ? 'group-hover:text-emerald-200'
+          : 'group-hover:text-sky-200';
+
+      const leadIdx = items.findIndex(x => x.image);
+      const lead = leadIdx >= 0 ? items[leadIdx] : items[0];
+      const rest = items.filter((_, i) => i !== (leadIdx >= 0 ? leadIdx : 0));
+
+      const leadAge = formatRelativeAge(lead.publishedAt) || lead.date;
+      const leadFresh = isFresh(lead.publishedAt);
+
+      const leadHtml = `
+        <a href="${escapeHtml(lead.url)}" target="_blank" rel="noopener noreferrer"
+           class="group relative block rounded-2xl overflow-hidden border border-slate-800 ${hoverBorder} bg-slate-950 min-h-[200px] shadow-xl transition">
+          ${lead.image ? `
+            <img src="${escapeHtml(lead.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'"
+                 class="absolute inset-0 w-full h-full object-cover news-img-zoom" />
+          ` : ''}
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/15"></div>
+          <div class="relative z-10 p-4 flex flex-col justify-between min-h-[200px] gap-8">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase ${accentBadge}">
+                  ${escapeHtml(lead.source)}
+                </span>
+                ${leadFresh ? '<span class="px-1.5 py-0.5 rounded-md text-[9px] font-mono font-bold uppercase bg-emerald-400 text-slate-950">NEW</span>' : ''}
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-950/80 text-slate-200 border border-white/10">
+                ${escapeHtml(lead.catLabel || 'Featured')}
+              </span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white ${hoverTitle} leading-snug line-clamp-2 transition">
+                ${escapeHtml(lead.title)}
+              </h3>
+              ${lead.summary ? `<p class="mt-1 text-[11px] text-slate-300/90 line-clamp-2 leading-relaxed">${escapeHtml(lead.summary)}</p>` : ''}
+              <div class="mt-2 flex items-center justify-between text-[10px] font-mono text-slate-300">
+                <span>${escapeHtml(leadAge)}</span>
+                <span class="inline-flex items-center gap-1 text-sky-300">Read Story <i data-lucide="arrow-up-right" class="w-3 h-3"></i></span>
+              </div>
+            </div>
           </div>
         </a>
-      `).join('');
+      `;
+
+      const rowsHtml = rest.map(n => {
+        const age = formatRelativeAge(n.publishedAt) || n.date;
+        const fresh = isFresh(n.publishedAt);
+        const initials = escapeHtml((n.source || 'MP').slice(0, 2).toUpperCase());
+        return `
+          <a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer"
+             class="group flex items-start gap-3 rounded-xl border border-slate-800/85 bg-slate-950/65 p-2.5 ${hoverBorder} hover:bg-panelHover transition">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 text-[10px] font-mono">
+                <span class="text-slate-300 font-semibold truncate">${escapeHtml(n.source)}</span>
+                <span class="text-slate-600">•</span>
+                <span class="text-slate-400 shrink-0">${fresh ? '<span class="text-emerald-400 font-bold mr-1">NEW</span>' : ''}${escapeHtml(age)}</span>
+              </div>
+              <h4 class="mt-1 text-xs font-semibold text-slate-100 ${hoverTitle} leading-snug line-clamp-2 transition">
+                ${escapeHtml(n.title)}
+              </h4>
+              ${n.summary ? `<p class="mt-1 text-[11px] text-slate-400 line-clamp-2 leading-snug">${escapeHtml(n.summary)}</p>` : ''}
+            </div>
+            <div class="w-20 h-16 rounded-lg overflow-hidden bg-slate-900 border border-slate-800 shrink-0 relative">
+              ${n.image ? `
+                <img src="${escapeHtml(n.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"
+                     onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');"
+                     class="w-full h-full object-cover news-img-zoom" />
+                <div class="hidden absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center text-[11px] font-mono font-bold text-slate-400">${initials}</div>
+              ` : `
+                <div class="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-950 flex items-center justify-center text-[11px] font-mono font-bold text-slate-400">${initials}</div>
+              `}
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      container.innerHTML = leadHtml + rowsHtml;
       lucide.createIcons();
+    }
+
+    function renderNews() {
+      const filtered = activeNewsCat === 'all' ? newsItems : newsItems.filter(n => n.cat === activeNewsCat);
+      document.getElementById('news-count-badge').textContent = `${filtered.length} Stories`;
+      renderEditorialNewsList('news-feed-list', filtered, 'sky');
     }
 
     function renderCryptoNews() {
-      const container = document.getElementById('crypto-news-feed-list');
       const filtered = activeCryptoNewsCat === 'all' ? cryptoNewsItems : cryptoNewsItems.filter(n => n.cat === activeCryptoNewsCat);
       document.getElementById('crypto-news-count-badge').textContent = `${filtered.length} Stories`;
-      container.innerHTML = filtered.map(n => `
-        <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="block rounded-xl border border-borderSubtle bg-canvas/60 p-3 hover:border-amber-500/40 hover:bg-panelHover transition group">
-          <div class="flex items-center justify-between gap-2 text-[11px]">
-            <span class="rounded bg-slate-800 px-2 py-0.5 font-medium text-amber-300">${n.catLabel}</span>
-            <span class="rounded bg-${n.impactColor}-500/15 px-2 py-0.5 font-medium text-${n.impactColor}-300">${n.impact}</span>
-          </div>
-          <h3 class="mt-1.5 text-xs font-semibold text-slate-100 group-hover:text-amber-300 transition leading-snug">${n.title}</h3>
-          <p class="mt-1 text-[11px] text-slate-400 leading-relaxed">${n.summary}</p>
-          <div class="mt-2 flex items-center justify-between text-[10px] text-slate-500">
-            <span>${n.source} • ${n.date}</span>
-            <span class="inline-flex items-center gap-1 text-amber-400">Read <i data-lucide="external-link" class="h-3 w-3"></i></span>
-          </div>
-        </a>
-      `).join('');
-      lucide.createIcons();
+      renderEditorialNewsList('crypto-news-feed-list', filtered, 'amber');
     }
 
     function renderHousingNews() {
-      const container = document.getElementById('housing-news-list');
-      container.innerHTML = housingNews.map(h => `
-        <a href="${h.url}" target="_blank" rel="noopener noreferrer" class="flex items-start justify-between gap-2 rounded-xl border border-borderSubtle bg-canvas/60 p-2.5 hover:border-emerald-500/40 hover:bg-panelHover transition group">
-          <div>
-            <div class="text-xs font-medium text-slate-200 group-hover:text-emerald-300 transition leading-snug">${h.title}</div>
-            <div class="mt-1 text-[10px] text-slate-500">${h.source} • ${h.date}</div>
-          </div>
-          <i data-lucide="external-link" class="h-3.5 w-3.5 text-slate-500 group-hover:text-emerald-400 shrink-0 mt-0.5"></i>
-        </a>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    function renderRecommendedFeatures() {
-      const container = document.getElementById('rec-features-list');
-      const filtered = activeRecCat === 'all' ? recommendedFeatures : recommendedFeatures.filter(r => r.cat === activeRecCat);
-      container.innerHTML = filtered.map(r => `
-        <div class="rounded-xl border border-borderSubtle bg-canvas/60 p-2.5 flex items-start gap-2.5">
-          <i data-lucide="${r.icon}" class="h-4 w-4 text-${r.color}-400 mt-0.5 shrink-0"></i>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-slate-100">${r.title}</span>
-              <span class="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-medium text-indigo-300 shrink-0">${r.priority}</span>
-            </div>
-            <p class="mt-0.5 text-[11px] text-slate-400 leading-snug">${r.desc}</p>
-          </div>
-        </div>
-      `).join('');
-      lucide.createIcons();
+      renderEditorialNewsList('housing-news-list', housingNews, 'emerald');
     }
 
     function renderWatchlistDrawer() {
       const container = document.getElementById('watchlist-items');
       if (watchlist.length === 0) {
-        container.innerHTML = `<div class="rounded-xl border border-dashed border-borderSubtle p-6 text-center text-xs text-slate-400">No assets starred yet. Click the star icon next to any stock, ETF, or crypto.</div>`;
+        container.innerHTML = `<div class="rounded-xl border border-dashed border-slate-800 p-6 text-center text-xs text-slate-400">No assets starred yet. Click the star icon next to any stock, ETF, or cryptocurrency.</div>`;
         return;
       }
       container.innerHTML = watchlist.map(w => `
-        <div class="flex items-center justify-between rounded-xl border border-borderSubtle bg-canvas/70 p-3">
+        <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 p-3">
           <div>
-            <div class="text-xs font-semibold text-white">${w.symbol}</div>
-            <div class="text-[11px] text-slate-400">${w.name}</div>
+            <div class="text-xs font-bold font-mono text-white">${escapeHtml(w.symbol)}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(w.name)}</div>
           </div>
           <div class="flex items-center gap-3">
-            <div class="text-right">
-              <div class="text-xs font-semibold text-white tabular-nums">${w.price !== null ? formatPrice(w.price, w.cur) : 'Tracked'}</div>
+            <div class="text-right font-mono">
+              <div class="text-xs font-bold text-white tabular-nums">${formatPrice(w.price, w.cur)}</div>
               <div class="text-[11px] tabular-nums ${w.chg >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${w.chg >= 0 ? '+' : ''}${Number(w.chg).toFixed(2)}%</div>
             </div>
-            <button data-remove-watch="${w.symbol}" class="btn-remove-watch rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-rose-400">
+            <button data-remove-watch="${escapeHtml(w.symbol)}" class="btn-remove-watch rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-rose-400">
               <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
             </button>
           </div>
@@ -1334,204 +1478,22 @@
 
       container.querySelectorAll('.btn-remove-watch').forEach(btn => {
         btn.addEventListener('click', () => {
-          const sym = btn.dataset.removeWatch;
-          const item = watchlist.find(w => w.symbol === sym);
+          const item = watchlist.find(w => w.symbol === btn.dataset.removeWatch);
           if (item) toggleWatch(item.symbol, item.name, item.price, item.chg, item.cur);
         });
       });
       lucide.createIcons();
     }
 
-    // ==============================
-    // 6. AUTO-REFRESH & CLOCK ENGINE
-    // ==============================
-    function simulateEquityTick() {
-      getAllEquities().forEach(item => {
-        const deltaPct = (Math.random() - 0.49) * 0.14;
-        if (item.price !== null) {
-          item.price = item.cur === 'VND'
-            ? Math.max(100, Math.round(item.price * (1 + deltaPct / 100)))
-            : Math.max(0.01, +(item.price * (1 + deltaPct / 100)).toFixed(2));
-          item.series[item.series.length - 1] = item.price;
-        }
-        item.chg = +(item.chg + deltaPct).toFixed(2);
-      });
-      selectEquity(selectedSymbol);
-    }
-
-    async function refreshMarketsNow(manual = false) {
-      simulateEquityTick();
-      await fetchLiveCrypto();
-      document.getElementById('equity-sync-status').textContent =
-        `Last synced ${new Date().toLocaleTimeString('en-AU')} • US, ASX & VN live tick stream`;
-      if (manual) showToast('Markets & crypto synced');
-    }
-
-    function refreshNewsNow(manual = false) {
-      newsCountdownSec = 3600;
-      document.getElementById('news-last-updated').textContent =
-        `Last refreshed ${new Date().toLocaleTimeString('en-AU')} • 1h auto-refresh`;
-      renderNews();
-      renderCryptoNews();
-      renderHousingNews();
-      if (manual) showToast('Global financial & housing news refreshed');
-    }
-
-    function startTimers() {
-      if (marketTimerId) clearInterval(marketTimerId);
-      if (newsTimerId) clearInterval(newsTimerId);
-
-      marketTimerId = setInterval(() => {
-        if (marketIntervalSec === 0) {
-          document.getElementById('market-countdown').textContent = 'Paused';
-          return;
-        }
-        marketCountdownSec -= 1;
-        if (marketCountdownSec <= 0) {
-          marketCountdownSec = marketIntervalSec;
-          refreshMarketsNow(false);
-        }
-        document.getElementById('market-countdown').textContent = marketCountdownSec + 's';
-      }, 1000);
-
-      newsTimerId = setInterval(() => {
-        newsCountdownSec -= 1;
-        if (newsCountdownSec <= 0) {
-          refreshNewsNow(false);
-        }
-        const m = String(Math.floor(newsCountdownSec / 60)).padStart(2, '0');
-        const s = String(newsCountdownSec % 60).padStart(2, '0');
-        document.getElementById('news-countdown').textContent = `${m}:${s}`;
-      }, 1000);
-    }
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('aedt-clock').textContent =
-        'Sydney: ' + now.toLocaleString('en-AU', { timeZone: 'Australia/Sydney', dateStyle: 'medium', timeStyle: 'medium' });
-    }
-
-    // ==============================
-    // 7. EVENT LISTENERS & INIT
-    // ==============================
-    document.querySelectorAll('.equity-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeEquityTab = btn.dataset.tab;
-        document.querySelectorAll('.equity-tab').forEach(b => {
-          b.className = 'equity-tab rounded-lg px-3 py-1.5 text-xs font-medium transition text-slate-400 hover:text-white border border-transparent';
-        });
-        btn.className = 'equity-tab rounded-lg px-3 py-1.5 text-xs font-medium transition bg-sky-500/20 text-sky-300 border border-sky-500/30';
-        const first = (equitiesData[activeEquityTab] || [])[0];
-        if (first) selectEquity(first.symbol);
-      });
-    });
-
-    document.getElementById('equity-search').addEventListener('input', renderEquitiesTable);
-
-    document.querySelectorAll('.news-filter').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeNewsCat = btn.dataset.cat;
-        document.querySelectorAll('.news-filter').forEach(b => {
-          b.className = 'news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle';
-        });
-        btn.className = 'news-filter rounded-full px-2.5 py-1 text-[11px] font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30';
-        renderNews();
-      });
-    });
-
-    document.querySelectorAll('.rec-filter').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeRecCat = btn.dataset.rec;
-        document.querySelectorAll('.rec-filter').forEach(b => {
-          b.className = 'rec-filter rounded-full px-2.5 py-0.5 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle';
-        });
-        btn.className = 'rec-filter rounded-full px-2.5 py-0.5 text-[11px] font-medium bg-indigo-500/25 text-indigo-200 border border-indigo-400/30';
-        renderRecommendedFeatures();
-      });
-    });
-
-    document.getElementById('market-interval-select').addEventListener('change', (e) => {
-      marketIntervalSec = Number(e.target.value);
-      marketCountdownSec = marketIntervalSec;
-      document.getElementById('market-countdown').textContent = marketIntervalSec === 0 ? 'Paused' : marketCountdownSec + 's';
-    });
-
-    document.getElementById('btn-sync-markets').addEventListener('click', () => {
-      marketCountdownSec = marketIntervalSec || 60;
-      refreshMarketsNow(true);
-    });
-
-    document.getElementById('btn-sync-news').addEventListener('click', () => refreshNewsNow(true));
-
-    document.getElementById('btn-cur-usd').addEventListener('click', () => {
-      currency = 'USD';
-      document.getElementById('btn-cur-usd').className = 'rounded-md px-2.5 py-1 transition bg-sky-500/20 text-sky-300';
-      document.getElementById('btn-cur-aud').className = 'rounded-md px-2.5 py-1 transition text-slate-400 hover:text-white';
-      selectEquity(selectedSymbol);
-      renderCryptoSection();
-      renderWatchlistDrawer();
-    });
-
-    document.getElementById('btn-cur-aud').addEventListener('click', () => {
-      currency = 'AUD';
-      document.getElementById('btn-cur-aud').className = 'rounded-md px-2.5 py-1 transition bg-sky-500/20 text-sky-300';
-      document.getElementById('btn-cur-usd').className = 'rounded-md px-2.5 py-1 transition text-slate-400 hover:text-white';
-      selectEquity(selectedSymbol);
-      renderCryptoSection();
-      renderWatchlistDrawer();
-    });
-
-    document.getElementById('btn-open-watchlist').addEventListener('click', () => {
-      renderWatchlistDrawer();
-      document.getElementById('watchlist-drawer').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-watchlist').addEventListener('click', () => {
-      document.getElementById('watchlist-drawer').classList.add('hidden');
-    });
-
-    document.getElementById('watchlist-drawer').addEventListener('click', (e) => {
-      if (e.target.id === 'watchlist-drawer') {
-        document.getElementById('watchlist-drawer').classList.add('hidden');
-      }
-    });
-
-    // ==============================
-    // 6B. TRADINGVIEW LIGHTWEIGHT CHARTS (UNLIMITED TIMELINE + INFINITE BACKFILL)
-    // ==============================
+    // =========================================================================
+    // 7. TRADINGVIEW LIVE BTC CANDLESTICKS (COINBASE EXCHANGE PRIMARY + BACKFILL)
+    // =========================================================================
     let tvChart = null;
     let tvMainSeries = null;
     let tvVolSeries = null;
     let cachedOhlc = [];
     let isLoadingMoreHistory = false;
-    let reachedExchangeGenesis = false;
-    let usingLiveBinance = false;
-
-    const STEP_SEC_MAP = { '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400, '1w': 604800, '1M': 2592000 };
-
-    function generateFallbackBatch(symbol, interval, endTimeSec, endPrice, count = 600) {
-      const stepSec = STEP_SEC_MAP[interval] || 86400;
-      const candles = [];
-      let seed = symbol.split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) + (endTimeSec % 100000);
-      const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-      // Walk backward from endPrice so prepended batches join seamlessly
-      let nextOpen = endPrice;
-      const minFloor = symbol === 'BTCUSDT' ? 3200 : (symbol === 'ETHUSDT' ? 120 : 0.05);
-      for (let i = 0; i < count; i++) {
-        const t = endTimeSec - i * stepSec;
-        if (t < 1483228800) break; // Stop around 2017-01-01
-        const volPct = interval === '15m' ? 0.005 : interval === '1h' ? 0.011 : interval === '4h' ? 0.018 : interval === '1d' ? 0.032 : 0.065;
-        const close = nextOpen;
-        const pctMove = (rand() - 0.485) * volPct * 2;
-        const open = Math.max(minFloor, close / (1 + pctMove));
-        const high = Math.max(open, close) * (1 + rand() * volPct * 0.65);
-        const low = Math.max(minFloor * 0.8, Math.min(open, close) * (1 - rand() * volPct * 0.65));
-        const volume = Math.round((1200 + rand() * 4800) * (symbol === 'BTCUSDT' ? 1 : 6));
-        candles.push({ time: t, open: +open.toFixed(4), high: +high.toFixed(4), low: +low.toFixed(4), close: +close.toFixed(4), volume });
-        nextOpen = open;
-      }
-      return candles.reverse();
-    }
+    let reachedGenesis = false;
 
     function toHeikinAshi(data) {
       const res = [];
@@ -1549,7 +1511,7 @@
     function updateOhlcLegend(bar, symbol) {
       if (!bar) return;
       const fmt = v => v >= 100 ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : v.toFixed(4);
-      document.getElementById('tv-legend-sym').textContent = symbol.replace('USDT', '/USDT');
+      document.getElementById('tv-legend-sym').textContent = symbol.replace('-', '/');
       document.getElementById('tv-o').textContent = bar.open !== undefined ? '$' + fmt(bar.open) : '—';
       document.getElementById('tv-h').textContent = bar.high !== undefined ? '$' + fmt(bar.high) : '—';
       document.getElementById('tv-l').textContent = bar.low !== undefined ? '$' + fmt(bar.low) : '—';
@@ -1573,96 +1535,74 @@
       })));
     }
 
+    async function fetchCoinbaseCandles(pair, granSec, endSec = null) {
+      const span = granSec * 290;
+      const end = endSec || Math.floor(Date.now() / 1000);
+      const start = end - span;
+      const url = `https://api.exchange.coinbase.com/products/${encodeURIComponent(pair)}/candles?granularity=${granSec}&start=${new Date(start * 1000).toISOString()}&end=${new Date(end * 1000).toISOString()}`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('Coinbase HTTP ' + res.status);
+      const rows = await res.json();
+      if (!Array.isArray(rows) || !rows.length) return [];
+      // Coinbase row format: [time, low, high, open, close, volume]
+      return rows
+        .map(r => ({
+          time: Number(r[0]),
+          low: Number(r[1]),
+          high: Number(r[2]),
+          open: Number(r[3]),
+          close: Number(r[4]),
+          volume: Number(r[5])
+        }))
+        .sort((a, b) => a.time - b.time);
+    }
+
     async function loadOlderHistory() {
-      if (isLoadingMoreHistory || reachedExchangeGenesis || cachedOhlc.length === 0) return;
+      if (isLoadingMoreHistory || reachedGenesis || !cachedOhlc.length) return;
       isLoadingMoreHistory = true;
-      const symbol = document.getElementById('tv-symbol-select').value;
-      const interval = document.getElementById('tv-interval-select').value;
-      const earliestSec = cachedOhlc[0].time;
+      const pair = document.getElementById('tv-symbol-select').value;
+      const gran = Number(document.getElementById('tv-interval-select').value) || 86400;
+      const earliest = cachedOhlc[0].time;
       const noteEl = document.getElementById('tv-source-note');
-      const prevNote = noteEl.textContent;
-      noteEl.textContent = 'Loading older history...';
-
-      let older = [];
-      if (usingLiveBinance) {
-        try {
-          const endTimeMs = (earliestSec * 1000) - 1;
-          const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&limit=1000&endTime=${endTimeMs}`);
-          if (res.ok) {
-            const rows = await res.json();
-            if (Array.isArray(rows) && rows.length > 0) {
-              older = rows.map(r => ({
-                time: Math.floor(Number(r[0]) / 1000),
-                open: Number(r[1]),
-                high: Number(r[2]),
-                low: Number(r[3]),
-                close: Number(r[4]),
-                volume: Number(r[5])
-              })).filter(r => r.time < earliestSec);
-            } else {
-              reachedExchangeGenesis = true;
-            }
+      noteEl.textContent = 'Backfilling older Coinbase history...';
+      try {
+        const older = (await fetchCoinbaseCandles(pair, gran, earliest - gran)).filter(r => r.time < earliest);
+        if (older.length > 0) {
+          const prevRange = tvChart ? tvChart.timeScale().getVisibleLogicalRange() : null;
+          cachedOhlc = [...older, ...cachedOhlc];
+          applySeriesData(cachedOhlc);
+          if (prevRange && tvChart) {
+            tvChart.timeScale().setVisibleLogicalRange({ from: prevRange.from + older.length, to: prevRange.to + older.length });
           }
-        } catch (e) {
-          // Fall through to fallback batch
+          const firstYr = new Date(cachedOhlc[0].time * 1000).getFullYear();
+          noteEl.textContent = `Live Coinbase • ${cachedOhlc.length} bars (${firstYr}–Present)`;
+        } else {
+          reachedGenesis = true;
+          noteEl.textContent = `Live Coinbase • ${cachedOhlc.length} bars`;
         }
-      }
-
-      if (older.length === 0 && !reachedExchangeGenesis) {
-        const stepSec = STEP_SEC_MAP[interval] || 86400;
-        older = generateFallbackBatch(symbol, interval, earliestSec - stepSec, cachedOhlc[0].open, 600);
-        if (older.length < 10) reachedExchangeGenesis = true;
-      }
-
-      if (older.length > 0) {
-        const prevRange = tvChart ? tvChart.timeScale().getVisibleLogicalRange() : null;
-        cachedOhlc = [...older, ...cachedOhlc];
-        applySeriesData(cachedOhlc);
-        if (prevRange && tvChart) {
-          tvChart.timeScale().setVisibleLogicalRange({
-            from: prevRange.from + older.length,
-            to: prevRange.to + older.length
-          });
-        }
-        const firstYr = new Date(cachedOhlc[0].time * 1000).getFullYear();
-        noteEl.textContent = `${usingLiveBinance ? 'Live Binance' : 'Extended OHLC'} • ${cachedOhlc.length} bars (${firstYr}–Present)`;
-      } else {
-        noteEl.textContent = prevNote;
+      } catch (e) {
+        noteEl.textContent = `Live Coinbase • ${cachedOhlc.length} bars`;
       }
       isLoadingMoreHistory = false;
     }
 
-    function renderTvChart(ohlcData, fitAll = false) {
+    function renderTvChart(ohlcData, visibleBars = 180) {
       const container = document.getElementById('tv-chart-container');
-      const symbol = document.getElementById('tv-symbol-select').value;
+      const pair = document.getElementById('tv-symbol-select').value;
       const style = document.getElementById('tv-style-select').value;
-      const styleNames = { candles: 'Candles', heikin: 'Heikin Ashi', hollow: 'Hollow Candles', bars: 'OHLC Bars', line: 'Line', area: 'Area' };
+      const styleNames = { candles: 'Candles', heikin: 'Heikin Ashi', hollow: 'Hollow', bars: 'OHLC Bars', line: 'Line', area: 'Area' };
       document.getElementById('tv-feed-badge').textContent = styleNames[style] || 'Candles';
-      document.getElementById('tv-external-link').href = 'https://www.tradingview.com/chart/?symbol=BINANCE%3A' + encodeURIComponent(symbol);
+      document.getElementById('tv-external-link').href = 'https://www.tradingview.com/chart/?symbol=COINBASE%3A' + encodeURIComponent(pair.replace('-', ''));
 
-      if (typeof LightweightCharts === 'undefined') {
-        container.innerHTML = '<div class="flex h-full items-center justify-center text-xs text-slate-400">Chart library loading...</div>';
-        return;
-      }
-
-      if (tvChart) {
-        tvChart.remove();
-        tvChart = null;
-      }
+      if (typeof LightweightCharts === 'undefined') return;
+      if (tvChart) { tvChart.remove(); tvChart = null; }
       container.innerHTML = '';
 
       tvChart = LightweightCharts.createChart(container, {
         width: container.clientWidth || 600,
-        height: container.clientHeight || 360,
-        layout: {
-          background: { type: 'solid', color: '#0D1321' },
-          textColor: '#94A3B8',
-          fontFamily: 'Inter, system-ui, sans-serif'
-        },
-        grid: {
-          vertLines: { color: 'rgba(148, 163, 184, 0.08)' },
-          horzLines: { color: 'rgba(148, 163, 184, 0.08)' }
-        },
+        height: container.clientHeight || 340,
+        layout: { background: { type: 'solid', color: '#080D1A' }, textColor: '#94A3B8', fontFamily: 'Inter, system-ui, sans-serif' },
+        grid: { vertLines: { color: 'rgba(148, 163, 184, 0.07)' }, horzLines: { color: 'rgba(148, 163, 184, 0.07)' } },
         crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
         rightPriceScale: { borderColor: '#1E293B' },
         timeScale: { borderColor: '#1E293B', timeVisible: true, secondsVisible: false }
@@ -1686,144 +1626,231 @@
         tvMainSeries = tvChart.addLineSeries({ color: '#F59E0B', lineWidth: 2 });
       } else {
         tvMainSeries = tvChart.addAreaSeries({
-          lineColor: '#38BDF8',
-          topColor: 'rgba(56, 189, 248, 0.35)',
-          bottomColor: 'rgba(56, 189, 248, 0.02)',
-          lineWidth: 2
+          lineColor: '#38BDF8', topColor: 'rgba(56, 189, 248, 0.35)', bottomColor: 'rgba(56, 189, 248, 0.02)', lineWidth: 2
         });
       }
 
-      tvVolSeries = tvChart.addHistogramSeries({
-        priceFormat: { type: 'volume' },
-        priceScaleId: ''
-      });
+      tvVolSeries = tvChart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: '' });
       tvVolSeries.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
 
       applySeriesData(ohlcData);
-
-      if (fitAll) {
+      const len = ohlcData.length;
+      if (visibleBars >= len) {
         tvChart.timeScale().fitContent();
       } else {
-        const len = ohlcData.length;
-        tvChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, len - 180), to: len + 5 });
+        tvChart.timeScale().setVisibleLogicalRange({ from: Math.max(0, len - visibleBars), to: len + 4 });
       }
 
-      updateOhlcLegend(ohlcData[ohlcData.length - 1], symbol);
-
+      updateOhlcLegend(ohlcData[len - 1], pair);
       tvChart.subscribeCrosshairMove(param => {
-        if (!param || !param.time) {
-          updateOhlcLegend(cachedOhlc[cachedOhlc.length - 1], symbol);
-          return;
-        }
+        if (!param || !param.time) { updateOhlcLegend(cachedOhlc[cachedOhlc.length - 1], pair); return; }
         const bar = param.seriesData.get(tvMainSeries);
-        if (bar) updateOhlcLegend(bar, symbol);
+        if (bar) updateOhlcLegend(bar, pair);
       });
-
-      // Infinite scroll-left historical backfill
       tvChart.timeScale().subscribeVisibleLogicalRangeChange(range => {
-        if (range && range.from < 25) {
-          loadOlderHistory();
-        }
+        if (range && range.from < 20) loadOlderHistory();
       });
     }
 
-    async function updateTradingViewChart(fitAll = false) {
-      const symbol = document.getElementById('tv-symbol-select').value;
-      const interval = document.getElementById('tv-interval-select').value;
+    async function updateTradingViewChart(visibleBars = 180) {
+      const pair = document.getElementById('tv-symbol-select').value;
+      const gran = Number(document.getElementById('tv-interval-select').value) || 86400;
       const noteEl = document.getElementById('tv-source-note');
-      reachedExchangeGenesis = false;
-      usingLiveBinance = false;
-      noteEl.textContent = 'Syncing full history...';
-
+      reachedGenesis = false;
+      noteEl.textContent = 'Syncing live Coinbase candles...';
       try {
-        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&limit=1000`);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length > 10) {
-          usingLiveBinance = true;
-          cachedOhlc = rows.map(r => ({
-            time: Math.floor(Number(r[0]) / 1000),
-            open: Number(r[1]),
-            high: Number(r[2]),
-            low: Number(r[3]),
-            close: Number(r[4]),
-            volume: Number(r[5])
-          }));
-          const firstYr = new Date(cachedOhlc[0].time * 1000).getFullYear();
-          noteEl.textContent = `Live Binance • ${cachedOhlc.length} bars (${firstYr}–Present)`;
-          renderTvChart(cachedOhlc, fitAll);
+        const rows = await fetchCoinbaseCandles(pair, gran);
+        if (rows.length > 5) {
+          cachedOhlc = rows;
+          const firstYr = new Date(rows[0].time * 1000).getFullYear();
+          noteEl.textContent = `Live Coinbase • ${rows.length} bars (${firstYr}–Present)`;
+          renderTvChart(cachedOhlc, visibleBars);
           return;
         }
       } catch (e) {
-        // Fallback to multi-year OHLC
+        noteEl.textContent = 'Exchange chart unavailable offline';
       }
-
-      const baseMap = { BTCUSDT: 61565.78, ETHUSDT: 1720.38, SOLUSDT: 96.40, XRPUSDT: 0.93 };
-      const liveCoin = cryptoData.find(c => (c.symbol + 'USDT') === symbol);
-      const targetClose = (liveCoin && liveCoin.price > 0) ? liveCoin.price : (baseMap[symbol] || 61565.78);
-      cachedOhlc = generateFallbackBatch(symbol, interval, Math.floor(Date.now() / 1000), targetClose, 1000);
-      const firstYr = new Date(cachedOhlc[0].time * 1000).getFullYear();
-      noteEl.textContent = `Extended OHLC • ${cachedOhlc.length} bars (${firstYr}–Present)`;
-      renderTvChart(cachedOhlc, fitAll);
     }
 
-    document.getElementById('tv-symbol-select').addEventListener('change', () => updateTradingViewChart(false));
-    document.getElementById('tv-interval-select').addEventListener('change', () => updateTradingViewChart(false));
-    document.getElementById('tv-style-select').addEventListener('change', () => {
-      if (cachedOhlc.length > 0) renderTvChart(cachedOhlc, false);
-      else updateTradingViewChart(false);
-    });
+    // =========================================================================
+    // 8. LIVE CLOCK, TIMERS & INTERACTIONS
+    // =========================================================================
+    async function refreshMarketsNow(manual = false) {
+      const btn = document.getElementById('btn-sync-markets');
+      const icon = btn?.querySelector('svg, i');
+      if (icon) icon.classList.add('spin-anim');
+      await Promise.all([fetchLiveCrypto(), hydrateLiveMarketJson(false)]);
+      if (icon) icon.classList.remove('spin-anim');
+      if (manual) showToast('Live stocks, BTC & FX synced');
+    }
 
-    // Quick Range Presets (1M, 6M, 1Y, 3Y, ALL)
-    document.querySelectorAll('.tv-range-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const range = btn.dataset.range;
-        document.querySelectorAll('.tv-range-btn').forEach(b => {
-          b.className = 'tv-range-btn rounded px-2 py-0.5 text-[11px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition';
+    async function refreshNewsNow(manual = false) {
+      const btn = document.getElementById('btn-sync-news');
+      const icon = btn?.querySelector('svg, i');
+      if (icon) icon.classList.add('spin-anim');
+      newsCountdownSec = 900;
+      await hydrateLiveMarketJson(false);
+      if (icon) icon.classList.remove('spin-anim');
+      if (manual) showToast('Financial, crypto & property photo newsrooms refreshed');
+    }
+
+    function startTimers() {
+      if (marketTimerId) clearInterval(marketTimerId);
+      if (newsTimerId) clearInterval(newsTimerId);
+
+      marketTimerId = setInterval(() => {
+        if (marketIntervalSec === 0) {
+          document.getElementById('market-countdown').textContent = 'Paused';
+          return;
+        }
+        marketCountdownSec -= 1;
+        if (marketCountdownSec <= 0) {
+          marketCountdownSec = marketIntervalSec;
+          fetchLiveCrypto();
+        }
+        document.getElementById('market-countdown').textContent = marketCountdownSec + 's';
+      }, 1000);
+
+      newsTimerId = setInterval(() => {
+        newsCountdownSec -= 1;
+        if (newsCountdownSec <= 0) {
+          refreshNewsNow(false);
+        }
+        const m = String(Math.floor(newsCountdownSec / 60)).padStart(2, '0');
+        const s = String(newsCountdownSec % 60).padStart(2, '0');
+        document.getElementById('news-countdown').textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('aedt-clock').textContent =
+        `Sydney NSW • ${now.toLocaleString('en-AU', { timeZone: 'Australia/Sydney', dateStyle: 'medium', timeStyle: 'medium' })} ${getSydneyTzLabel(now)}`;
+    }
+
+    // Event listeners
+    document.querySelectorAll('.equity-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeEquityTab = btn.dataset.tab;
+        document.querySelectorAll('.equity-tab').forEach(b => {
+          b.className = 'equity-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition text-slate-400 hover:text-white border border-slate-800';
         });
-        btn.className = 'tv-range-btn rounded px-2 py-0.5 text-[11px] font-medium bg-amber-500/20 text-amber-300 transition';
-
-        const intervalSel = document.getElementById('tv-interval-select');
-        if (range === '1M') { intervalSel.value = '4h'; await updateTradingViewChart(false); }
-        else if (range === '6M') { intervalSel.value = '1d'; await updateTradingViewChart(false); }
-        else if (range === '1Y') { intervalSel.value = '1d'; await updateTradingViewChart(false); }
-        else if (range === '3Y') { intervalSel.value = '1w'; await updateTradingViewChart(true); }
-        else if (range === 'ALL') { intervalSel.value = '1w'; await updateTradingViewChart(true); }
+        btn.className = 'equity-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition bg-sky-500/20 text-sky-300 border border-sky-500/40';
+        const first = (equitiesData[activeEquityTab] || [])[0];
+        if (first) selectEquity(first.symbol);
       });
     });
 
-    // Crypto News Filter Listeners
+    document.getElementById('equity-search').addEventListener('input', renderEquitiesTable);
+
+    document.querySelectorAll('.news-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeNewsCat = btn.dataset.cat;
+        document.querySelectorAll('.news-filter').forEach(b => {
+          b.className = 'news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800';
+        });
+        btn.className = 'news-filter rounded-full px-2.5 py-1 text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40';
+        renderNews();
+      });
+    });
+
     document.querySelectorAll('.crypto-news-filter').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCryptoNewsCat = btn.dataset.ccat;
         document.querySelectorAll('.crypto-news-filter').forEach(b => {
-          b.className = 'crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-borderSubtle';
+          b.className = 'crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium text-slate-400 hover:text-white border border-slate-800';
         });
-        btn.className = 'crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        btn.className = 'crypto-news-filter rounded-full px-2.5 py-1 text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40';
         renderCryptoNews();
+      });
+    });
+
+    document.getElementById('market-interval-select').addEventListener('change', e => {
+      marketIntervalSec = Number(e.target.value);
+      marketCountdownSec = marketIntervalSec;
+      document.getElementById('market-countdown').textContent = marketIntervalSec === 0 ? 'Paused' : marketCountdownSec + 's';
+    });
+
+    document.getElementById('btn-sync-markets').addEventListener('click', () => {
+      marketCountdownSec = marketIntervalSec || 60;
+      refreshMarketsNow(true);
+    });
+    document.getElementById('btn-sync-news').addEventListener('click', () => refreshNewsNow(true));
+
+    document.getElementById('btn-cur-usd').addEventListener('click', () => {
+      currency = 'USD';
+      document.getElementById('btn-cur-usd').className = 'rounded-lg px-2.5 py-1 transition bg-sky-500/20 text-sky-300';
+      document.getElementById('btn-cur-aud').className = 'rounded-lg px-2.5 py-1 transition text-slate-400 hover:text-white';
+      selectEquity(selectedSymbol);
+      renderCryptoSection();
+      renderTickerTape();
+      renderWatchlistDrawer();
+    });
+    document.getElementById('btn-cur-aud').addEventListener('click', () => {
+      currency = 'AUD';
+      document.getElementById('btn-cur-aud').className = 'rounded-lg px-2.5 py-1 transition bg-sky-500/20 text-sky-300';
+      document.getElementById('btn-cur-usd').className = 'rounded-lg px-2.5 py-1 transition text-slate-400 hover:text-white';
+      selectEquity(selectedSymbol);
+      renderCryptoSection();
+      renderTickerTape();
+      renderWatchlistDrawer();
+    });
+
+    document.getElementById('btn-open-watchlist').addEventListener('click', () => {
+      renderWatchlistDrawer();
+      document.getElementById('watchlist-drawer').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-watchlist').addEventListener('click', () => {
+      document.getElementById('watchlist-drawer').classList.add('hidden');
+    });
+    document.getElementById('watchlist-drawer').addEventListener('click', e => {
+      if (e.target.id === 'watchlist-drawer') document.getElementById('watchlist-drawer').classList.add('hidden');
+    });
+
+    document.getElementById('tv-symbol-select').addEventListener('change', () => updateTradingViewChart(180));
+    document.getElementById('tv-interval-select').addEventListener('change', () => updateTradingViewChart(180));
+    document.getElementById('tv-style-select').addEventListener('change', () => {
+      if (cachedOhlc.length) renderTvChart(cachedOhlc, 180);
+      else updateTradingViewChart(180);
+    });
+
+    document.querySelectorAll('.tv-range-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const range = btn.dataset.range;
+        document.querySelectorAll('.tv-range-btn').forEach(b => {
+          b.className = 'tv-range-btn rounded px-2 py-0.5 text-[11px] font-mono text-slate-400 hover:bg-slate-800 hover:text-white transition';
+        });
+        btn.className = 'tv-range-btn rounded px-2 py-0.5 text-[11px] font-mono bg-amber-500/20 text-amber-300 transition';
+
+        const intSel = document.getElementById('tv-interval-select');
+        if (range === '1M') { intSel.value = '21600'; await updateTradingViewChart(120); }
+        else if (range === '3M') { intSel.value = '86400'; await updateTradingViewChart(90); }
+        else if (range === '6M') { intSel.value = '86400'; await updateTradingViewChart(180); }
+        else if (range === '1Y') { intSel.value = '86400'; await updateTradingViewChart(300); }
+        else { intSel.value = '86400'; await updateTradingViewChart(300); await loadOlderHistory(); }
       });
     });
 
     window.addEventListener('resize', () => {
       const container = document.getElementById('tv-chart-container');
-      if (tvChart && container) {
-        tvChart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
+      if (tvChart && container) tvChart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastVisibleSyncMs > 120000) {
+        lastVisibleSyncMs = Date.now();
+        refreshMarketsNow(false);
       }
     });
 
-    // Boot
     window.addEventListener('DOMContentLoaded', () => {
-      updateTradingViewChart();
       updateClock();
       setInterval(updateClock, 1000);
       renderWatchlistCount();
       selectEquity('NVDA');
       renderCryptoSection();
-      fetchLiveCrypto();
-      renderNews();
-      renderCryptoNews();
-      renderHousingNews();
-      renderRecommendedFeatures();
+      hydrateLiveMarketJson(false).then(() => fetchLiveCrypto());
+      updateTradingViewChart(180);
       startTimers();
       lucide.createIcons();
     });

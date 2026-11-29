@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nexus-command-v2';
+const CACHE_NAME = 'nexus-command-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -26,8 +26,8 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Always prefer network for live JSON feed and HTML
-  if (url.pathname.endsWith('live-feed.json') || req.mode === 'navigate') {
+  // Always prefer network for live JSON feeds and HTML
+  if (url.pathname.endsWith('live-feed.json') || url.pathname.endsWith('live-market.json') || req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then(res => {

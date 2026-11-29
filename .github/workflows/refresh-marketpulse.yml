@@ -1,0 +1,41 @@
+name: MarketPulse Live Market & News Refresh
+
+on:
+  schedule:
+    # Refresh live US/AU/VN stock quotes, FX, crypto & photo news every 30 minutes
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marketpulse-live-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh-marketpulse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch live stocks, macro, crypto & financial/housing photo news
+        run: node marketpulse/refresh-market.mjs
+
+      - name: Commit updated live-market.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketpulse/data/live-market.json
+          if git diff --cached --quiet; then
+            echo "No market feed changes to commit."
+          else
+            git commit -m "chore(marketpulse): refresh live quotes & photo news"
+            git push
+          fi
