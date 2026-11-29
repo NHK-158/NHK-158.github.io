@@ -1,7 +1,7 @@
 {
-  "name": "NEXUS // PULSE \u2014 Weather, News & Sports Hub",
-  "short_name": "NEXUS PULSE",
-  "description": "Futuristic Sydney/Austral weather & radar, Australian/World/Vietnamese/Sport news, European Football standings, and UFC & World Boxing Sydney AEDT calendar.",
+  "name": "NHK Command",
+  "short_name": "NHK Command",
+  "description": "NHK Command personal hub for NEXUS // PULSE, MarketPulse Live, and Daily Finance Log.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
