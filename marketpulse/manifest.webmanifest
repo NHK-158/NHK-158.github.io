@@ -1,9 +1,23 @@
 {
-  "name": "MarketPulse AU/US/VN",
+  "name": "MarketPulse Live",
   "short_name": "MarketPulse",
-  "description": "Live US, ASX & VN-Index markets, TradingView crypto candlesticks, global financial & crypto news, and Australian housing dashboard.",
+  "description": "Live US, ASX & VN-Index markets, Coinbase crypto candlesticks, Sydney property & global financial newsrooms.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#090E1A",
-  "theme_color": "#090E1A"
+  "background_color": "#050814",
+  "theme_color": "#050814",
+  "icons": [
+    {
+      "src": "../icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

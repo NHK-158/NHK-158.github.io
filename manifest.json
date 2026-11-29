@@ -1,7 +1,7 @@
 {
-  "name": "NHK Command",
-  "short_name": "NHK Command",
-  "description": "NHK Command personal hub for NEXUS // PULSE, MarketPulse Live, and Daily Finance Log.",
+  "name": "NHK Hub",
+  "short_name": "NHK Hub",
+  "description": "NHK Hub personal portal with live multi-location weather & radar, NHK Pulse, MarketPulse Live, and Daily Finance Log.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

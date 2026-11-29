@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NHK Hub" />
   <meta name="theme-color" content="#050814" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-  <title>NHK Command</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <title>NHK Hub — Personal Portal &amp; Live Weather</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -25,19 +29,25 @@
     };
   </script>
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     body {
       background-color: #050814;
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(6, 182, 212, 0.16), transparent 38%),
-        radial-gradient(circle at 80% 25%, rgba(139, 92, 246, 0.15), transparent 40%),
-        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.12), transparent 42%),
+        radial-gradient(circle at 18% 10%, rgba(6, 182, 212, 0.15), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.10), transparent 42%),
         linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       background-attachment: fixed;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.86) 0%, rgba(8, 13, 28, 0.94) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     .launcher-btn {
       position: relative;
@@ -59,60 +69,42 @@
       transition: opacity 0.25s ease;
       pointer-events: none;
     }
-    .launcher-btn:hover::before {
-      opacity: 1;
-    }
-    .launcher-btn:hover {
-      transform: translateY(-5px) scale(1.01);
-    }
-    .launcher-btn:active {
-      transform: scale(0.98);
-    }
-    .launcher-cyan:hover {
-      border-color: rgba(34, 211, 238, 0.65);
-      box-shadow: 0 22px 46px -14px rgba(6, 182, 212, 0.35), inset 0 1px 0 rgba(34, 211, 238, 0.2);
-    }
-    .launcher-violet:hover {
-      border-color: rgba(167, 139, 250, 0.65);
-      box-shadow: 0 22px 46px -14px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(167, 139, 250, 0.2);
-    }
-    .launcher-emerald:hover {
-      border-color: rgba(52, 211, 153, 0.65);
-      box-shadow: 0 22px 46px -14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(52, 211, 153, 0.2);
-    }
-    .pulse-dot {
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulseRing 2.2s infinite;
-    }
+    .launcher-btn:hover::before { opacity: 1; }
+    .launcher-btn:hover { transform: translateY(-4px) scale(1.01); }
+    .launcher-btn:active { transform: scale(0.985); }
+    .launcher-cyan:hover { border-color: rgba(34, 211, 238, 0.65); box-shadow: 0 20px 44px -14px rgba(6, 182, 212, 0.35), inset 0 1px 0 rgba(34, 211, 238, 0.2); }
+    .launcher-violet:hover { border-color: rgba(167, 139, 250, 0.65); box-shadow: 0 20px 44px -14px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(167, 139, 250, 0.2); }
+    .launcher-emerald:hover { border-color: rgba(52, 211, 153, 0.65); box-shadow: 0 20px 44px -14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(52, 211, 153, 0.2); }
+    .pulse-dot { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: pulseRing 2.2s infinite; }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
       70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .stagger-1 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .stagger-2 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both; }
-    .stagger-3 { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .spin-slow {
-      animation: spinSlow 2.4s linear infinite;
-    }
+    .stagger-1 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-2 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .stagger-3 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin-slow { animation: spinSlow 2.4s linear infinite; }
+    .spin-fast { animation: spinSlow 0.8s linear infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .leaflet-container { background: #060b18; font-family: 'Inter', system-ui, sans-serif; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0f172a; color: #f1f5f9; border: 1px solid rgba(34, 211, 238, 0.35); }
   </style>
 </head>
-<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-10 selection:bg-cyan-500/30">
+<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between px-4 sm:px-6 py-5 sm:py-8 selection:bg-cyan-500/30">
 
   <!-- Top Minimal Status Bar -->
-  <header class="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+  <header class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
       <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-      <span class="text-xs font-mono tracking-widest uppercase text-slate-300" id="sydneyClock">
-        Sydney NSW • AEDT
+      <span class="text-xs font-mono tracking-wider uppercase text-slate-300" id="sydneyClock">
+        Sydney NSW • Syncing...
       </span>
     </div>
     <div class="flex items-center gap-2">
@@ -135,133 +127,344 @@
     </div>
   </header>
 
-  <!-- Centerpiece: Title + 3 Slick Dashboard Buttons -->
-  <main class="max-w-5xl w-full mx-auto my-auto py-10 sm:py-14">
-    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-mono uppercase tracking-widest text-cyan-300 mb-4">
-        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-        <span id="greetingBadge">Personal Command Portal</span>
+  <main class="max-w-7xl w-full mx-auto py-7 sm:py-9 space-y-8 sm:space-y-10">
+
+    <!-- Hero Title + 3 Unified Workspace Launchers -->
+    <section aria-label="Workspaces">
+      <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-[11px] font-mono uppercase tracking-widest text-cyan-300 mb-3">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          <span id="greetingBadge">Personal Portal</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+          NHK <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">HUB</span>
+        </h1>
+        <p class="mt-2.5 text-xs sm:text-sm text-slate-400">
+          Your personal portal &amp; live weather centre — launch a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-violet-300">2</span>, <span class="font-mono text-emerald-300">3</span>).
+        </p>
       </div>
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-        NHK <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">COMMAND</span>
-      </h1>
-      <p class="mt-3 text-sm sm:text-base text-slate-400">
-        Select a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-violet-300">2</span>, <span class="font-mono text-emerald-300">3</span>) to launch with animated telemetry sync.
-      </p>
-    </div>
 
-    <!-- 3 Dashboard Buttons -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="dashboardGrid">
-      <!-- Button 1: NEXUS // PULSE -->
-      <a
-        id="btn-pulse"
-        data-key="pulse"
-        data-title="NEXUS // PULSE"
-        data-status="SYNCING RADAR, NEWS & SPORTS TELEMETRY..."
-        data-color="cyan"
-        href="https://nhk-158.github.io/Nexus-pulse/"
-        class="launcher-btn launcher-cyan stagger-1 rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer"
-      >
-        <div>
-          <div class="flex items-center justify-between">
-            <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 group-hover:scale-105 transition">
-              <i data-lucide="radar" class="w-6 h-6"></i>
+      <!-- 3 Dashboard Buttons -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5" id="dashboardGrid">
+        <!-- Button 1: NHK Pulse -->
+        <a
+          id="btn-pulse"
+          data-key="pulse"
+          data-title="NHK Pulse"
+          data-status="SYNCING LIVE NEWS, FOOTBALL & FIGHT CENTER..."
+          data-color="cyan"
+          href="https://nhk-158.github.io/Nexus-pulse/"
+          class="launcher-btn launcher-cyan stagger-1 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 group-hover:scale-105 transition">
+                <i data-lucide="newspaper" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+                  01 • News &amp; Sports
+                </span>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
-                01 • Live Hub
-              </span>
+            <h2 class="mt-4 text-xl font-bold text-white group-hover:text-cyan-200 transition">
+              NHK Pulse
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Live AU, World, VN &amp; Sport photo newsrooms, real-time European Football scores &amp; tables, plus UFC &amp; World Boxing fight posters.
+            </p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-cyan-300">
+            <span>Open NHK Pulse</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+          </div>
+        </a>
+
+        <!-- Button 2: MarketPulse Live -->
+        <a
+          id="btn-markets"
+          data-key="markets"
+          data-title="MarketPulse Live"
+          data-status="CONNECTING GLOBAL MARKETS & BTC TERMINAL..."
+          data-color="violet"
+          href="https://nhk-158.github.io/marketpulse/"
+          class="launcher-btn launcher-violet stagger-2 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-400/40 flex items-center justify-center text-violet-300 group-hover:scale-105 transition">
+                <i data-lucide="candlestick-chart" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/25">
+                  02 • Markets
+                </span>
+              </div>
+            </div>
+            <h2 class="mt-4 text-xl font-bold text-white group-hover:text-violet-200 transition">
+              MarketPulse Live
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Live US, ASX &amp; VN-Index stocks/ETFs with sparklines, real Coinbase BTC candlesticks, Sydney property &amp; global market newsrooms.
+            </p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-violet-300">
+            <span>Launch Terminal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+          </div>
+        </a>
+
+        <!-- Button 3: Daily Finance Log (Dave's Finance) -->
+        <a
+          id="btn-finance"
+          data-key="finance"
+          data-title="Daily Finance Log"
+          data-status="OPENING ENCRYPTED FINANCE VAULT..."
+          data-color="emerald"
+          href="https://nhk-158.github.io/daves-finance/"
+          class="launcher-btn launcher-emerald stagger-3 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 group-hover:scale-105 transition">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
+                <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                  03 • Encrypted Vault
+                </span>
+              </div>
+            </div>
+            <h2 class="mt-4 text-xl font-bold text-white group-hover:text-emerald-200 transition">
+              Daily Finance Log
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Dave's Finance — personal cashflow, budget vs actuals, Afterpay tracking &amp; AES-256-GCM encrypted transaction records.
+            </p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-emerald-300">
+            <span>Open Vault</span>
+            <i data-lucide="lock" class="w-4 h-4 group-hover:scale-110 transition"></i>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- LIVE MULTI-LOCATION WEATHER & INTERACTIVE RAIN RADAR                -->
+    <!-- =================================================================== -->
+    <section id="sec-weather" class="space-y-4">
+      <!-- Weather Header + Device GPS + Global City Search + Unit Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-6 rounded-full bg-gradient-to-b from-cyan-400 to-sky-600"></span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white">Live Weather &amp; Interactive Rain Radar</h2>
+            <p class="text-xs text-slate-400">Switch preset AU &amp; VN cities, detect your device GPS location, or search any city worldwide</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <!-- Device GPS Location Button -->
+          <button
+            id="detectGpsBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 text-xs font-mono text-cyan-200 transition shrink-0"
+            title="Detect weather for your current device location"
+          >
+            <i data-lucide="locate-fixed" class="w-3.5 h-3.5 text-cyan-300"></i>
+            <span id="gpsBtnLabel">My Location</span>
+          </button>
+
+          <!-- Live City Search with Dropdown -->
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="citySearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Search any city or suburb..."
+              aria-label="Search city for weather"
+              class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-900/90 border border-slate-700/80 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400/70 transition"
+            />
+            <div id="citySearchResults" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl bg-slate-950 border border-slate-700/90 shadow-2xl overflow-hidden divide-y divide-slate-800/80"></div>
+          </div>
+
+          <!-- °C / °F Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-900/90 border border-slate-700/80 p-0.5 text-xs font-mono shrink-0">
+            <button type="button" id="unitCBtn" class="px-2.5 py-1 rounded-lg transition bg-cyan-500/25 text-cyan-200 font-bold">°C</button>
+            <button type="button" id="unitFBtn" class="px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white">°F</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preset & Pinned Locations Switcher Strip -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="locationPillsBar"></div>
+
+      <!-- Weather Grid: Current Telemetry + 5-Day Forecast Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Current Conditions Card -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-cyan-300 truncate">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span id="weatherLocName">Austral, NSW</span>
+                </span>
+                <button id="pinCurrentLocBtn" type="button" class="hidden text-[10px] font-mono px-2 py-0.5 rounded-md bg-violet-500/20 border border-violet-400/40 text-violet-200 hover:bg-violet-500/30 transition">
+                  + Pin City
+                </button>
+              </div>
+              <div id="weatherLocLocalTime" class="text-[11px] font-mono text-slate-400 mt-0.5">Local time: —</div>
+              <div class="mt-2.5 flex items-baseline gap-2.5">
+                <span id="heroTemp" class="text-5xl font-bold tracking-tight text-white font-mono">--°C</span>
+                <span id="heroFeels" class="text-xs text-slate-400 font-mono">Feels --°C</span>
+              </div>
+              <p id="heroCondition" class="mt-1 text-sm text-sky-200 font-medium">Loading live weather...</p>
+              <p id="heroRange" class="text-xs text-slate-400 mt-0.5">Today: -- – --</p>
+            </div>
+            <div id="heroIconBox" class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 shrink-0">
+              <i data-lucide="cloud-sun" class="w-9 h-9"></i>
             </div>
           </div>
-          <h2 class="mt-6 text-xl font-bold text-white group-hover:text-cyan-200 transition">
-            NEXUS // PULSE
-          </h2>
-          <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Austral NSW weather & live rain radar, AU/World/VN/Sport news, European Football & UFC/Boxing in Sydney time.
-          </p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-cyan-300">
-          <span>Launch Portal</span>
-          <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
-        </div>
-      </a>
 
-      <!-- Button 2: MarketPulse Live -->
-      <a
-        id="btn-markets"
-        data-key="markets"
-        data-title="MarketPulse Live"
-        data-status="CONNECTING GLOBAL MARKETS & BTC TERMINAL..."
-        data-color="violet"
-        href="https://nhk-158.github.io/marketpulse/"
-        class="launcher-btn launcher-violet stagger-2 rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer"
-      >
-        <div>
-          <div class="flex items-center justify-between">
-            <div class="w-12 h-12 rounded-2xl bg-violet-500/15 border border-violet-400/40 flex items-center justify-center text-violet-300 group-hover:scale-105 transition">
-              <i data-lucide="candlestick-chart" class="w-6 h-6"></i>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-5">
+            <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">Humidity</div>
+              <div id="heroHumidity" class="text-sm font-bold text-white mt-0.5 font-mono">--%</div>
+              <div class="text-[10px] text-slate-500">Relative</div>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/25">
-                02 • Markets
-              </span>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">Wind</div>
+              <div id="heroWind" class="text-sm font-bold text-white mt-0.5 font-mono">-- km/h</div>
+              <div id="heroWindDir" class="text-[10px] text-slate-500">10m surface</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">Rain Chance</div>
+              <div id="heroRainProb" class="text-sm font-bold text-cyan-300 mt-0.5 font-mono">--%</div>
+              <div class="text-[10px] text-slate-500">Today peak</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">UV Index</div>
+              <div id="heroUv" class="text-sm font-bold text-rose-400 mt-0.5 font-mono">--</div>
+              <div class="text-[10px] text-slate-500">Daily max</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">Pressure</div>
+              <div id="heroPressure" class="text-sm font-bold text-white mt-0.5 font-mono">-- hPa</div>
+              <div class="text-[10px] text-slate-500">Mean sea lvl</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-mono">Sun Cycle</div>
+              <div id="heroSunCycle" class="text-xs font-bold text-amber-300 mt-1 font-mono">-- / --</div>
+              <div class="text-[10px] text-slate-500">Rise / Set</div>
             </div>
           </div>
-          <h2 class="mt-6 text-xl font-bold text-white group-hover:text-violet-200 transition">
-            MarketPulse Live
-          </h2>
-          <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            US, ASX & VN-Index top 20 stocks/ETFs, unlimited BTC candlestick chart, crypto news & Sydney housing.
-          </p>
-        </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-violet-300">
-          <span>Launch Terminal</span>
-          <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
-        </div>
-      </a>
 
-      <!-- Button 3: Daily Finance Log (Dave's Finance) -->
-      <a
-        id="btn-finance"
-        data-key="finance"
-        data-title="Daily Finance Log"
-        data-status="OPENING ENCRYPTED FINANCE VAULT..."
-        data-color="emerald"
-        href="https://nhk-158.github.io/daves-finance/"
-        class="launcher-btn launcher-emerald stagger-3 rounded-3xl p-6 sm:p-7 flex flex-col justify-between min-h-[235px] group cursor-pointer"
-      >
-        <div>
-          <div class="flex items-center justify-between">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 group-hover:scale-105 transition">
-              <i data-lucide="wallet" class="w-6 h-6"></i>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <span id="weatherObsStamp" class="font-mono">Syncing Open-Meteo...</span>
+            <button id="refreshWeatherBtn" type="button" class="text-cyan-400 hover:text-cyan-200 inline-flex items-center gap-1 font-mono">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i> Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- Atmospheric Forecast & Thermal Trajectory Card (Apple Weather / Windy Style) -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i>
+                Atmospheric Forecast &amp; Thermal Ribbon
+              </h3>
+              <p id="forecastRangeLabel" class="text-[11px] text-slate-400 mt-0.5">Live 5-Day Outlook</p>
             </div>
-            <div class="flex items-center gap-1.5">
-              <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
-              <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-                03 • Encrypted Vault
-              </span>
+            <div class="inline-flex rounded-xl bg-slate-900/90 border border-slate-700/80 p-0.5 text-[11px] font-mono" id="forecastModeToggle">
+              <button type="button" data-fmode="5day" class="fmode-btn px-2.5 py-1 rounded-lg bg-cyan-500/25 text-cyan-200 font-bold transition">5-Day</button>
+              <button type="button" data-fmode="24h" class="fmode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition">Next 24h</button>
             </div>
           </div>
-          <h2 class="mt-6 text-xl font-bold text-white group-hover:text-emerald-200 transition">
-            Daily Finance Log
-          </h2>
-          <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Dave's Finance — personal cashflow, budget vs actuals, Afterpay tracking & daily transaction records.
-          </p>
+
+          <!-- Custom Smooth Thermal Ribbon SVG Canvas -->
+          <div id="thermalRibbonBox" class="relative rounded-2xl bg-slate-950/65 border border-slate-800/80 px-2 pt-3 pb-2 overflow-hidden">
+            <div class="h-44 flex items-center justify-center text-xs font-mono text-slate-500">Syncing atmospheric curve...</div>
+          </div>
+
+          <!-- Apple Weather-Style Proportional Thermal Range List / Hourly Strip -->
+          <div id="forecastStrip" class="space-y-1.5"></div>
         </div>
-        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-emerald-300">
-          <span>Open Vault</span>
-          <i data-lucide="lock" class="w-4 h-4 group-hover:scale-110 transition"></i>
+      </div>
+
+      <!-- Interactive Live Precipitation Radar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border-cyan-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="p-2 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300">
+              <i data-lucide="radio" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-white">Live Global &amp; Local Rain Radar</h3>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">Auto-Follows Selected City</span>
+              </div>
+              <p id="radarSubLabel" class="text-[11px] text-slate-400">Animated RainViewer radar sweep centred on your chosen city</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="toggleRadarPlayBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200 hover:border-cyan-400/60 transition">
+              <i data-lucide="pause" class="w-3.5 h-3.5 text-cyan-300"></i>
+              <span id="radarPlayLabel">Pause Loop</span>
+            </button>
+            <button type="button" id="refreshRadarBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-xs font-mono text-cyan-200 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sync Radar
+            </button>
+          </div>
         </div>
-      </a>
-    </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5" id="radarZoomControls">
+            <button type="button" data-zoom="11" class="radar-zoom-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-[11px] font-mono text-cyan-200 font-bold transition">Local</button>
+            <button type="button" data-zoom="9" class="radar-zoom-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-300 hover:text-white transition">Metro</button>
+            <button type="button" data-zoom="7" class="radar-zoom-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-300 hover:text-white transition">Region</button>
+            <button type="button" data-zoom="5" class="radar-zoom-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-300 hover:text-white transition">Country</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5 text-[11px] font-mono" id="radarStyleToggle">
+              <button type="button" data-map-style="dark" class="radar-style-btn px-2 py-0.5 rounded-md bg-cyan-500/25 text-cyan-200 font-bold transition">Dark</button>
+              <button type="button" data-map-style="satellite" class="radar-style-btn px-2 py-0.5 rounded-md text-slate-400 hover:text-white transition">Satellite</button>
+            </div>
+            <span id="radarFrameBadge" class="font-mono text-cyan-300 hidden sm:inline">Loading live sweep...</span>
+          </div>
+        </div>
+
+        <div id="bomRadarMap" class="w-full h-[300px] sm:h-[360px] rounded-xl border border-slate-800 overflow-hidden z-10"></div>
+
+        <!-- Quick External Weather Portals -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] font-mono">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://www.bom.gov.au/places/nsw/austral/forecast" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:text-cyan-200 inline-flex items-center gap-1">BOM Australia <i data-lucide="external-link" class="w-3 h-3"></i></a>
+            <a href="https://www.weatherzone.com.au/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-200 inline-flex items-center gap-1">Weatherzone <i data-lucide="external-link" class="w-3 h-3"></i></a>
+            <a href="https://www.windy.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-200 inline-flex items-center gap-1">Windy.com <i data-lucide="external-link" class="w-3 h-3"></i></a>
+            <a href="https://www.willyweather.com.au/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-100 inline-flex items-center gap-1">WillyWeather <i data-lucide="external-link" class="w-3 h-3"></i></a>
+          </div>
+          <span id="radarLastSynced" class="text-slate-500">Syncing...</span>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-400/40 text-xs font-mono text-cyan-200 shadow-2xl backdrop-blur"></div>
+
   <!-- Minimal Footer -->
-  <footer class="max-w-5xl w-full mx-auto text-center text-[11px] font-mono text-slate-500">
-    NHK COMMAND • Ready for PC, Laptop, iPhone & iPad
+  <footer class="max-w-7xl w-full mx-auto pt-4 border-t border-slate-800/70 text-center text-[11px] font-mono text-slate-500">
+    NHK HUB • Unified Portal for NHK Pulse, MarketPulse Live, Daily Finance Log &amp; Live Weather
   </footer>
 
   <!-- Cyber Warp Transition Overlay -->
@@ -271,8 +474,8 @@
       <div class="absolute inset-3 rounded-full border border-violet-500/30 border-b-violet-400 spin-slow" style="animation-direction: reverse; animation-duration: 1.6s;"></div>
       <i data-lucide="radar" class="w-8 h-8 text-cyan-300"></i>
     </div>
-    <div id="warpTitle" class="text-xl sm:text-2xl font-bold text-white tracking-wide">NEXUS // PULSE</div>
-    <div id="warpStatus" class="mt-1.5 text-xs font-mono tracking-widest text-cyan-300">INITIALIZING TELEMETRY...</div>
+    <div id="warpTitle" class="text-xl sm:text-2xl font-bold text-white tracking-wide">NHK Pulse</div>
+    <div id="warpStatus" class="mt-1.5 text-xs font-mono tracking-widest text-cyan-300">INITIALIZING WORKSPACE...</div>
     <div class="mt-5 w-64 h-1.5 rounded-full bg-slate-800 overflow-hidden">
       <div id="warpBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 transition-all duration-500 ease-out"></div>
     </div>
@@ -282,14 +485,14 @@
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-sm font-bold text-white">Customize Dashboard Links</h3>
+        <h3 class="text-sm font-bold text-white">Customize NHK Hub Links</h3>
         <button id="closeSettingsBtn" type="button" aria-label="Close settings" class="text-slate-400 hover:text-white p-1">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label for="inputPulseUrl" class="block font-mono text-cyan-300 mb-1">NEXUS // PULSE URL</label>
+          <label for="inputPulseUrl" class="block font-mono text-cyan-300 mb-1">NHK Pulse URL</label>
           <input id="inputPulseUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" />
         </div>
         <div>
@@ -309,6 +512,9 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 1. LAUNCHER PORTAL LINKS & WARP TRANSITION
+    // =========================================================================
     const DEFAULT_LINKS = {
       pulse: 'https://nhk-158.github.io/Nexus-pulse/',
       markets: 'https://nhk-158.github.io/marketpulse/',
@@ -352,9 +558,10 @@
     }
 
     function launchWithWarp(anchorEl) {
+      if (!anchorEl) return;
       const url = anchorEl.getAttribute('href');
       const key = anchorEl.dataset.key;
-      const title = anchorEl.dataset.title || 'Dashboard';
+      const title = anchorEl.dataset.title || 'Workspace';
       const status = anchorEl.dataset.status || 'LOADING WORKSPACE...';
 
       try { localStorage.setItem('nexus_command_last_v1', key); } catch (e) {}
@@ -367,13 +574,8 @@
 
       bar.style.width = '0%';
       overlay.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        bar.style.width = '100%';
-      });
-
-      setTimeout(() => {
-        window.location.href = url;
-      }, 360);
+      requestAnimationFrame(() => { bar.style.width = '100%'; });
+      setTimeout(() => { window.location.href = url; }, 340);
     }
 
     window.addEventListener('pageshow', () => {
@@ -383,6 +585,685 @@
       if (bar) bar.style.width = '0%';
     });
 
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 2. MULTI-LOCATION WEATHER + DEVICE GPS + LIVE RADAR ENGINE
+    // =========================================================================
+    const PRESET_LOCATIONS = [
+      { id: 'austral', name: 'Austral, NSW', short: 'Austral', lat: -33.9268, lon: 150.8083, tz: 'Australia/Sydney', region: 'NSW, Australia' },
+      { id: 'bankstown', name: 'Bankstown, NSW', short: 'Bankstown', lat: -33.9181, lon: 151.0352, tz: 'Australia/Sydney', region: 'NSW, Australia' },
+      { id: 'sydney', name: 'Sydney, NSW', short: 'Sydney', lat: -33.8688, lon: 151.2093, tz: 'Australia/Sydney', region: 'NSW, Australia' },
+      { id: 'melbourne', name: 'Melbourne, VIC', short: 'Melbourne', lat: -37.8136, lon: 144.9631, tz: 'Australia/Melbourne', region: 'VIC, Australia' },
+      { id: 'brisbane', name: 'Brisbane, QLD', short: 'Brisbane', lat: -27.4698, lon: 153.0251, tz: 'Australia/Brisbane', region: 'QLD, Australia' },
+      { id: 'canberra', name: 'Canberra, ACT', short: 'Canberra', lat: -35.2809, lon: 149.1300, tz: 'Australia/Sydney', region: 'ACT, Australia' },
+      { id: 'hcmc', name: 'Ho Chi Minh City', short: 'HCMC', lat: 10.8231, lon: 106.6297, tz: 'Asia/Ho_Chi_Minh', region: 'Vietnam' },
+      { id: 'quangngai', name: 'Quảng Ngãi', short: 'Quang Ngai', lat: 15.1205, lon: 108.7923, tz: 'Asia/Ho_Chi_Minh', region: 'Vietnam' }
+    ];
+
+    const WMO_LABELS = {
+      0: ['Clear Sky', 'sun'], 1: ['Mostly Clear', 'sun'], 2: ['Partly Cloudy', 'cloud-sun'], 3: ['Overcast', 'cloud'],
+      45: ['Fog', 'cloud-fog'], 48: ['Rime Fog', 'cloud-fog'],
+      51: ['Light Drizzle', 'cloud-drizzle'], 53: ['Drizzle', 'cloud-drizzle'], 55: ['Heavy Drizzle', 'cloud-drizzle'],
+      61: ['Light Rain', 'cloud-rain'], 63: ['Moderate Rain', 'cloud-rain'], 65: ['Heavy Rain', 'cloud-rain'],
+      80: ['Showers', 'cloud-rain'], 81: ['Heavy Showers', 'cloud-rain'], 82: ['Violent Showers', 'cloud-lightning'],
+      95: ['Thunderstorm', 'cloud-lightning'], 96: ['Storm + Hail', 'cloud-lightning'], 99: ['Severe Storm', 'cloud-lightning']
+    };
+
+    let customLocations = [];
+    try {
+      const saved = localStorage.getItem('nhk_hub_custom_locs_v1');
+      if (saved) customLocations = JSON.parse(saved);
+    } catch (e) {}
+
+    let activeLocation = PRESET_LOCATIONS[0];
+    try {
+      const lastLoc = localStorage.getItem('nhk_hub_active_loc_v1');
+      if (lastLoc) {
+        const parsed = JSON.parse(lastLoc);
+        if (parsed && typeof parsed.lat === 'number' && typeof parsed.lon === 'number') activeLocation = parsed;
+      }
+    } catch (e) {}
+
+    let tempUnit = 'C';
+    let forecastMode = '5day'; // '5day' | '24h'
+    let lastWeatherData = null;
+    let radarMap = null;
+    let radarBaseDark = null;
+    let radarBaseSat = null;
+    let radarBaseRef = null;
+    let radarPinLayer = null;
+    let radarLayers = [];
+    let radarFrames = [];
+    let radarFrameIdx = 0;
+    let radarPlaying = true;
+    let radarAnimInterval = null;
+    let searchDebounce = null;
+
+    function allSavedLocations() {
+      return [...PRESET_LOCATIONS, ...customLocations];
+    }
+
+    function saveCustomLocations() {
+      try { localStorage.setItem('nhk_hub_custom_locs_v1', JSON.stringify(customLocations)); } catch (e) {}
+    }
+
+    function saveActiveLocation(loc) {
+      try { localStorage.setItem('nhk_hub_active_loc_v1', JSON.stringify(loc)); } catch (e) {}
+    }
+
+    function formatTemp(c) {
+      if (typeof c !== 'number' || isNaN(c)) return `--°${tempUnit}`;
+      if (tempUnit === 'F') return `${((c * 9) / 5 + 32).toFixed(1)}°F`;
+      return `${Number.isInteger(c) ? c : c.toFixed(1)}°C`;
+    }
+
+    function convertNumTemp(c) {
+      return tempUnit === 'F' ? Number(((c * 9) / 5 + 32).toFixed(1)) : c;
+    }
+
+    function compassDir(deg) {
+      if (typeof deg !== 'number' || isNaN(deg)) return '';
+      const dirs = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+      return dirs[Math.round(deg / 22.5) % 16];
+    }
+
+    function formatLocalTime(tz) {
+      try {
+        const now = new Date();
+        const str = new Intl.DateTimeFormat('en-AU', {
+          timeZone: tz || 'Australia/Sydney',
+          weekday: 'short', day: '2-digit', month: 'short',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(now);
+        const tzPart = new Intl.DateTimeFormat('en-AU', {
+          timeZone: tz || 'Australia/Sydney', timeZoneName: 'short'
+        }).formatToParts(now).find(p => p.type === 'timeZoneName')?.value || '';
+        return `${str} ${tzPart}`.trim();
+      } catch {
+        return new Date().toLocaleTimeString('en-AU');
+      }
+    }
+
+    function renderLocationPills() {
+      const bar = document.getElementById('locationPillsBar');
+      if (!bar) return;
+      const locs = allSavedLocations();
+      bar.innerHTML = locs.map(loc => {
+        const isActive = activeLocation.id === loc.id;
+        const isCustom = !PRESET_LOCATIONS.some(p => p.id === loc.id);
+        return `
+          <div class="inline-flex items-center shrink-0 rounded-xl border transition ${isActive ? 'bg-cyan-500/25 text-cyan-200 border-cyan-400/55 shadow-sm shadow-cyan-500/20' : 'bg-slate-900/80 text-slate-300 border-slate-800 hover:text-white hover:border-slate-700'}">
+            <button type="button" data-loc-id="${escapeHtml(loc.id)}" class="loc-pill-btn px-3 py-1.5 text-xs font-semibold whitespace-nowrap flex items-center gap-1.5">
+              ${loc.isGps ? '<i data-lucide="locate-fixed" class="w-3 h-3 text-cyan-300"></i>' : ''}
+              ${escapeHtml(loc.short || loc.name)}
+            </button>
+            ${isCustom ? `
+              <button type="button" data-del-loc="${escapeHtml(loc.id)}" title="Remove pinned city" class="del-loc-btn pr-2 pl-0.5 py-1.5 text-slate-400 hover:text-rose-400">
+                <i data-lucide="x" class="w-3 h-3"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    async function selectLocation(loc, announce = false) {
+      activeLocation = loc;
+      saveActiveLocation(loc);
+      renderLocationPills();
+
+      const isAlreadySaved = allSavedLocations().some(l => l.id === loc.id);
+      const pinBtn = document.getElementById('pinCurrentLocBtn');
+      if (pinBtn) pinBtn.classList.toggle('hidden', isAlreadySaved);
+
+      document.getElementById('weatherLocName').textContent = loc.name;
+      document.getElementById('weatherLocLocalTime').textContent = `Local time: ${formatLocalTime(loc.tz)}${loc.region ? ` • ${loc.region}` : ''}`;
+      document.getElementById('radarSubLabel').textContent = `Animated RainViewer radar sweep centred on ${loc.name}`;
+
+      updateRadarCenter(loc);
+      await fetchWeatherForLocation(loc);
+      if (announce) showToast(`Weather switched to ${loc.name}`);
+    }
+
+    async function fetchWeatherForLocation(loc) {
+      const btn = document.getElementById('refreshWeatherBtn');
+      const icon = btn?.querySelector('svg, i');
+      if (icon) icon.classList.add('spin-fast');
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}` +
+          '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,wind_direction_10m,surface_pressure,weather_code' +
+          '&hourly=temperature_2m,precipitation_probability,weather_code' +
+          '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,sunrise,sunset' +
+          '&timezone=auto&forecast_days=5';
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Weather API unavailable');
+        const data = await res.json();
+        if (data.timezone) {
+          activeLocation.tz = data.timezone;
+          document.getElementById('weatherLocLocalTime').textContent = `Local time: ${formatLocalTime(data.timezone)}${loc.region ? ` • ${loc.region}` : ''}`;
+        }
+        lastWeatherData = data;
+        renderWeatherUI();
+      } catch (e) {
+        document.getElementById('weatherObsStamp').textContent = 'Weather API unreachable right now';
+      } finally {
+        if (icon) icon.classList.remove('spin-fast');
+      }
+    }
+
+    function renderWeatherUI() {
+      if (!lastWeatherData) return;
+      const cur = lastWeatherData.current || {};
+      const daily = lastWeatherData.daily || {};
+      const tz = lastWeatherData.timezone || activeLocation.tz || 'Australia/Sydney';
+
+      const [condText, condIcon] = WMO_LABELS[cur.weather_code ?? 2] || ['Partly Cloudy', 'cloud-sun'];
+      document.getElementById('heroTemp').textContent = formatTemp(cur.temperature_2m);
+      document.getElementById('heroFeels').textContent = `Feels ${formatTemp(cur.apparent_temperature)}`;
+      document.getElementById('heroCondition').textContent = condText;
+      document.getElementById('heroIconBox').innerHTML = `<i data-lucide="${condIcon}" class="w-9 h-9"></i>`;
+
+      const min0 = daily.temperature_2m_min?.[0];
+      const max0 = daily.temperature_2m_max?.[0];
+      document.getElementById('heroRange').textContent = `Today: ${formatTemp(min0)} – ${formatTemp(max0)}`;
+
+      document.getElementById('heroHumidity').textContent = `${Math.round(cur.relative_humidity_2m ?? 0)}%`;
+      document.getElementById('heroWind').textContent = `${Math.round(cur.wind_speed_10m ?? 0)} km/h`;
+      document.getElementById('heroWindDir').textContent = `${compassDir(cur.wind_direction_10m)} wind`;
+      document.getElementById('heroRainProb').textContent = `${Math.round(daily.precipitation_probability_max?.[0] ?? 0)}%`;
+
+      const uvN = Math.round(daily.uv_index_max?.[0] ?? 0);
+      const uvLbl = uvN >= 11 ? 'Extreme' : uvN >= 8 ? 'Very High' : uvN >= 6 ? 'High' : uvN >= 3 ? 'Mod' : 'Low';
+      document.getElementById('heroUv').textContent = `${uvN} ${uvLbl}`;
+      document.getElementById('heroPressure').textContent = `${Math.round(cur.surface_pressure ?? 1013)} hPa`;
+
+      const rise = (daily.sunrise?.[0] || '').split('T')[1] || '--:--';
+      const set = (daily.sunset?.[0] || '').split('T')[1] || '--:--';
+      document.getElementById('heroSunCycle').textContent = `${rise} / ${set}`;
+      document.getElementById('weatherObsStamp').textContent = `Live Open-Meteo • Synced ${formatLocalTime(tz)}`;
+
+      // °C / °F button states
+      document.getElementById('unitCBtn').className = tempUnit === 'C'
+        ? 'px-2.5 py-1 rounded-lg transition bg-cyan-500/25 text-cyan-200 font-bold'
+        : 'px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white';
+      document.getElementById('unitFBtn').className = tempUnit === 'F'
+        ? 'px-2.5 py-1 rounded-lg transition bg-cyan-500/25 text-cyan-200 font-bold'
+        : 'px-2.5 py-1 rounded-lg transition text-slate-400 hover:text-white';
+
+      // Smooth cubic-bezier path builder for atmospheric curves
+      const smoothPath = (pts) => {
+        if (!pts.length) return '';
+        if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i === 0 ? i : i - 1];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        }
+        return d;
+      };
+
+      // Forecast mode pills visual state
+      document.querySelectorAll('.fmode-btn').forEach(btn => {
+        const active = btn.dataset.fmode === forecastMode;
+        btn.className = active
+          ? 'fmode-btn px-2.5 py-1 rounded-lg bg-cyan-500/25 text-cyan-200 font-bold transition'
+          : 'fmode-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition';
+      });
+
+      const ribbonBox = document.getElementById('thermalRibbonBox');
+      const stripEl = document.getElementById('forecastStrip');
+
+      if (forecastMode === '24h' && lastWeatherData.hourly && Array.isArray(lastWeatherData.hourly.time)) {
+        const h = lastWeatherData.hourly;
+        const curTimeStr = cur.time || '';
+        let startIdx = curTimeStr ? h.time.findIndex(t => t >= curTimeStr.slice(0, 13)) : 0;
+        if (startIdx < 0) startIdx = 0;
+        const slices = [];
+        for (let k = 0; k < 8; k++) {
+          const idx = startIdx + k * 3;
+          if (idx >= h.time.length) break;
+          const hhmm = (h.time[idx] || '').split('T')[1] || '';
+          const [cTxt, cIco] = WMO_LABELS[h.weather_code?.[idx] ?? 2] || ['Partly Cloudy', 'cloud-sun'];
+          slices.push({
+            label: k === 0 ? 'Now' : hhmm,
+            tempC: Math.round(h.temperature_2m?.[idx] ?? 20),
+            rainNum: Math.round(h.precipitation_probability?.[idx] ?? 0),
+            cond: cTxt,
+            icon: cIco
+          });
+        }
+
+        document.getElementById('forecastRangeLabel').textContent = `Next 24 Hours (3h intervals) • ${activeLocation.name}`;
+
+        if (slices.length >= 2) {
+          const W = 600, H = 178, padX = 38, topY = 30, botY = 122;
+          const temps = slices.map(s => convertNumTemp(s.tempC));
+          const tMin = Math.min(...temps) - 1.5;
+          const tMax = Math.max(...temps) + 1.5;
+          const span = (tMax - tMin) || 1;
+          const pts = slices.map((s, i) => ({
+            x: padX + (i / (slices.length - 1)) * (W - padX * 2),
+            y: botY - ((convertNumTemp(s.tempC) - tMin) / span) * (botY - topY),
+            ...s,
+            disp: `${Math.round(convertNumTemp(s.tempC))}°`
+          }));
+          const lineD = smoothPath(pts);
+          const areaD = `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${botY + 12} L ${pts[0].x.toFixed(1)} ${botY + 12} Z`;
+
+          ribbonBox.innerHTML = `
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-44 select-none" role="img" aria-label="24-hour temperature and rain trajectory">
+              <defs>
+                <linearGradient id="hLineGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="50%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#FB7185"/>
+                </linearGradient>
+                <linearGradient id="hAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.01"/>
+                </linearGradient>
+                <filter id="glowLine" x="-10%" y="-20%" width="120%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              ${pts.map(p => `<line x1="${p.x.toFixed(1)}" y1="${topY - 6}" x2="${p.x.toFixed(1)}" y2="${botY + 12}" stroke="rgba(148,163,184,0.09)" stroke-dasharray="3 3"/>`).join('')}
+              <path d="${areaD}" fill="url(#hAreaGrad)"/>
+              <path d="${lineD}" fill="none" stroke="url(#hLineGrad)" stroke-width="3" stroke-linecap="round" filter="url(#glowLine)"/>
+              ${pts.map(p => {
+                const barH = Math.max(3, (p.rainNum / 100) * 18);
+                return `
+                  <g>
+                    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#050814" stroke="#38BDF8" stroke-width="2.5"/>
+                    <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">${p.disp}</text>
+                    <rect x="${(p.x - 10).toFixed(1)}" y="${(botY + 26 - barH).toFixed(1)}" width="20" height="${barH.toFixed(1)}" rx="3" fill="${p.rainNum >= 40 ? 'rgba(34,211,238,0.65)' : 'rgba(56,189,248,0.22)'}"/>
+                    <text x="${p.x.toFixed(1)}" y="${botY + 40}" text-anchor="middle" fill="${p.rainNum >= 30 ? '#67E8F9' : '#64748B'}" font-size="10" font-family="JetBrains Mono, monospace">${p.rainNum}%</text>
+                    <text x="${p.x.toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="#94A3B8" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace">${escapeHtml(p.label)}</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          `;
+
+          stripEl.className = 'grid grid-cols-4 sm:grid-cols-8 gap-1.5';
+          stripEl.innerHTML = slices.map((s, idx) => `
+            <div class="rounded-xl p-2 border text-center ${idx === 0 ? 'bg-cyan-500/12 border-cyan-500/40' : 'bg-slate-900/70 border-slate-800/80'}">
+              <div class="text-[10px] font-mono ${idx === 0 ? 'text-cyan-200 font-bold' : 'text-slate-400'}">${escapeHtml(s.label)}</div>
+              <div class="my-1.5 flex justify-center"><i data-lucide="${s.icon}" class="w-4 h-4 ${idx === 0 ? 'text-amber-300' : 'text-sky-300'}"></i></div>
+              <div class="text-xs font-mono font-bold text-white">${Math.round(convertNumTemp(s.tempC))}°</div>
+              <div class="text-[9px] font-mono mt-0.5 ${s.rainNum >= 30 ? 'text-cyan-300' : 'text-slate-500'}">💧${s.rainNum}%</div>
+            </div>
+          `).join('');
+        }
+      } else {
+        // 5-Day Atmospheric Thermal Ribbon + Apple Weather-Style Range Bars
+        const forecast = (daily.time || []).map((t, i) => {
+          const d = new Date(t + 'T12:00:00Z');
+          const dayShort = i === 0 ? 'Today' : new Intl.DateTimeFormat('en-AU', { weekday: 'short', timeZone: 'UTC' }).format(d);
+          const dayLabel = i === 0 ? 'Today' : new Intl.DateTimeFormat('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(d);
+          const [cTxt, cIco] = WMO_LABELS[daily.weather_code?.[i] ?? 2] || ['Partly Cloudy', 'cloud-sun'];
+          const rainNum = Math.round(daily.precipitation_probability_max?.[i] ?? 0);
+          return {
+            dayShort,
+            day: dayLabel,
+            minC: Math.round(daily.temperature_2m_min?.[i] ?? 15),
+            maxC: Math.round(daily.temperature_2m_max?.[i] ?? 25),
+            rain: `${rainNum}%`,
+            rainNum,
+            uv: String(Math.round(daily.uv_index_max?.[i] ?? 6)),
+            cond: cTxt,
+            icon: cIco
+          };
+        });
+
+        if (forecast.length >= 2) {
+          document.getElementById('forecastRangeLabel').textContent = `${forecast[0].day} – ${forecast[forecast.length - 1].day} • ${activeLocation.name}`;
+
+          const W = 600, H = 182, padX = 52, topY = 30, botY = 122;
+          const allHighs = forecast.map(d => convertNumTemp(d.maxC));
+          const allLows = forecast.map(d => convertNumTemp(d.minC));
+          const gMin = Math.min(...allLows) - 1.5;
+          const gMax = Math.max(...allHighs) + 1.5;
+          const span = (gMax - gMin) || 1;
+
+          const highPts = forecast.map((d, i) => ({
+            x: padX + (i / (forecast.length - 1)) * (W - padX * 2),
+            y: botY - ((convertNumTemp(d.maxC) - gMin) / span) * (botY - topY),
+            val: Math.round(convertNumTemp(d.maxC)),
+            ...d
+          }));
+          const lowPts = forecast.map((d, i) => ({
+            x: padX + (i / (forecast.length - 1)) * (W - padX * 2),
+            y: botY - ((convertNumTemp(d.minC) - gMin) / span) * (botY - topY),
+            val: Math.round(convertNumTemp(d.minC)),
+            ...d
+          }));
+
+          const hiD = smoothPath(highPts);
+          const loRev = [...lowPts].reverse();
+          const loD = smoothPath(lowPts);
+          // Build closed thermal ribbon polygon between High curve and reversed Low curve
+          const loRevPath = smoothPath(loRev).replace(/^M/, 'L');
+          const ribbonD = `${hiD} ${loRevPath} Z`;
+
+          ribbonBox.innerHTML = `
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-44 select-none" role="img" aria-label="5-day thermal ribbon and precipitation forecast">
+              <defs>
+                <linearGradient id="hiStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FBBF24"/>
+                  <stop offset="55%" stop-color="#F97316"/>
+                  <stop offset="100%" stop-color="#FB7185"/>
+                </linearGradient>
+                <linearGradient id="loStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#818CF8"/>
+                </linearGradient>
+                <linearGradient id="thermalBand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+                  <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#6366F1" stop-opacity="0.10"/>
+                </linearGradient>
+                <filter id="warmGlow" x="-10%" y="-25%" width="120%" height="150%">
+                  <feGaussianBlur stdDeviation="3" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Subtle vertical day guides -->
+              ${highPts.map((p, i) => `
+                <line x1="${p.x.toFixed(1)}" y1="${topY - 8}" x2="${p.x.toFixed(1)}" y2="${botY + 18}" stroke="${i === 0 ? 'rgba(34,211,238,0.22)' : 'rgba(148,163,184,0.08)'}" stroke-dasharray="3 3"/>
+              `).join('')}
+
+              <!-- Translucent Thermal Band -->
+              <path d="${ribbonD}" fill="url(#thermalBand)"/>
+
+              <!-- Smooth High & Low Curves -->
+              <path d="${hiD}" fill="none" stroke="url(#hiStroke)" stroke-width="3" stroke-linecap="round" filter="url(#warmGlow)"/>
+              <path d="${loD}" fill="none" stroke="url(#loStroke)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+
+              <!-- Nodes, Direct Temp Labels & Horizon Rain Capsules -->
+              ${highPts.map((hp, i) => {
+                const lp = lowPts[i];
+                const rainW = Math.max(12, Math.round((hp.rainNum / 100) * 44));
+                return `
+                  <g>
+                    <circle cx="${hp.x.toFixed(1)}" cy="${hp.y.toFixed(1)}" r="4.5" fill="#050814" stroke="#FBBF24" stroke-width="2.5"/>
+                    <text x="${hp.x.toFixed(1)}" y="${(hp.y - 11).toFixed(1)}" text-anchor="middle" fill="#FEF3C7" font-size="12.5" font-weight="700" font-family="JetBrains Mono, monospace">${hp.val}°</text>
+
+                    <circle cx="${lp.x.toFixed(1)}" cy="${lp.y.toFixed(1)}" r="3.8" fill="#050814" stroke="#38BDF8" stroke-width="2"/>
+                    <text x="${lp.x.toFixed(1)}" y="${(lp.y + 16).toFixed(1)}" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${lp.val}°</text>
+
+                    <!-- Rain chance capsule on horizon -->
+                    <rect x="${(hp.x - 22).toFixed(1)}" y="${botY + 30}" width="44" height="5" rx="2.5" fill="rgba(30,41,59,0.9)"/>
+                    <rect x="${(hp.x - 22).toFixed(1)}" y="${botY + 30}" width="${rainW}" height="5" rx="2.5" fill="${hp.rainNum >= 40 ? '#22D3EE' : 'rgba(56,189,248,0.45)'}"/>
+                    <text x="${hp.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${i === 0 ? '#67E8F9' : '#94A3B8'}" font-size="10.5" font-weight="${i === 0 ? '700' : '600'}" font-family="JetBrains Mono, monospace">${escapeHtml(hp.dayShort)} • ${hp.rainNum}%</text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          `;
+
+          // Apple Weather-Style Proportional Thermal Range Rows
+          const rangeMin = Math.min(...allLows);
+          const rangeMax = Math.max(...allHighs);
+          const totalSpan = Math.max(1, rangeMax - rangeMin);
+
+          stripEl.className = 'space-y-1.5';
+          stripEl.innerHTML = forecast.map((d, idx) => {
+            const lo = convertNumTemp(d.minC);
+            const hi = convertNumTemp(d.maxC);
+            const leftPct = ((lo - rangeMin) / totalSpan) * 100;
+            const widthPct = Math.max(10, ((hi - lo) / totalSpan) * 100);
+            return `
+              <div class="grid grid-cols-12 items-center gap-2 px-3 py-2 rounded-xl border transition ${idx === 0 ? 'bg-cyan-500/10 border-cyan-500/35' : 'bg-slate-900/60 border-slate-800/80 hover:border-slate-700'}">
+                <div class="col-span-3 sm:col-span-3 flex items-center gap-2 min-w-0">
+                  <i data-lucide="${d.icon}" class="w-4 h-4 shrink-0 ${idx === 0 ? 'text-amber-300' : 'text-sky-300'}"></i>
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold truncate ${idx === 0 ? 'text-cyan-200' : 'text-slate-100'}">${escapeHtml(d.day)}</div>
+                    <div class="text-[10px] text-slate-400 truncate hidden sm:block">${escapeHtml(d.cond)}</div>
+                  </div>
+                </div>
+                <div class="col-span-2 text-center">
+                  <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-mono ${d.rainNum >= 35 ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-semibold' : 'text-slate-400'}">
+                    💧${d.rain}
+                  </span>
+                </div>
+                <div class="col-span-5 sm:col-span-5 flex items-center gap-2">
+                  <span class="w-8 text-right text-xs font-mono text-sky-300 shrink-0">${Math.round(lo)}°</span>
+                  <div class="flex-1 h-2 rounded-full bg-slate-800/90 relative overflow-hidden">
+                    <div class="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-rose-400" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></div>
+                  </div>
+                  <span class="w-8 text-left text-xs font-mono font-bold text-white shrink-0">${Math.round(hi)}°</span>
+                </div>
+                <div class="col-span-2 text-right text-[10px] font-mono text-slate-400">
+                  UV <span class="${Number(d.uv) >= 8 ? 'text-rose-400 font-bold' : 'text-slate-300'}">${d.uv}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // Device GPS Location Detection + Reverse Geocoding
+    function detectDeviceLocation() {
+      if (!navigator.geolocation) {
+        showToast('Geolocation is not supported by this browser');
+        return;
+      }
+      const btn = document.getElementById('detectGpsBtn');
+      const lbl = document.getElementById('gpsBtnLabel');
+      const icon = btn?.querySelector('svg, i');
+      if (icon) icon.classList.add('spin-fast');
+      if (lbl) lbl.textContent = 'Locating...';
+
+      navigator.geolocation.getCurrentPosition(
+        async pos => {
+          const lat = Number(pos.coords.latitude.toFixed(4));
+          const lon = Number(pos.coords.longitude.toFixed(4));
+          let label = `My Location (${lat.toFixed(2)}, ${lon.toFixed(2)})`;
+          let shortName = 'My Location';
+          let region = 'Detected via GPS';
+          try {
+            const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+            if (res.ok) {
+              const g = await res.json();
+              const suburb = g.locality || g.city || '';
+              const state = g.principalSubdivisionCode ? g.principalSubdivisionCode.split('-').pop() : (g.principalSubdivision || '');
+              const country = g.countryName || '';
+              if (suburb) {
+                label = state ? `${suburb}, ${state}` : suburb;
+                shortName = suburb;
+                region = [g.principalSubdivision, country].filter(Boolean).join(', ');
+              }
+            }
+          } catch (e) {}
+
+          if (icon) icon.classList.remove('spin-fast');
+          if (lbl) lbl.textContent = 'My Location';
+
+          const gpsLoc = {
+            id: `gps-${lat}-${lon}`,
+            name: label,
+            short: shortName,
+            lat,
+            lon,
+            tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Australia/Sydney',
+            region,
+            isGps: true
+          };
+          await selectLocation(gpsLoc, true);
+        },
+        err => {
+          if (icon) icon.classList.remove('spin-fast');
+          if (lbl) lbl.textContent = 'My Location';
+          const reason = err.code === 1
+            ? 'Location permission denied — enable GPS access in browser settings'
+            : 'Unable to detect device location right now';
+          showToast(reason);
+        },
+        { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+      );
+    }
+
+    // Live Worldwide City Search (Open-Meteo Geocoding API)
+    async function searchCities(query) {
+      const box = document.getElementById('citySearchResults');
+      if (!query || query.trim().length < 2) {
+        box.classList.add('hidden');
+        return;
+      }
+      try {
+        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query.trim())}&count=6&language=en&format=json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const rows = data.results || [];
+        if (!rows.length) {
+          box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400">No cities found for "${escapeHtml(query)}"</div>`;
+          box.classList.remove('hidden');
+          return;
+        }
+        box.innerHTML = rows.map((r, i) => {
+          const region = [r.admin1, r.country].filter(Boolean).join(', ');
+          return `
+            <button type="button" data-search-idx="${i}" class="city-result-btn w-full text-left px-3 py-2.5 hover:bg-slate-900 transition flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-white truncate">${escapeHtml(r.name)}</div>
+                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(region)}</div>
+              </div>
+              <span class="text-[10px] font-mono text-cyan-300 shrink-0">${escapeHtml(r.country_code || '')}</span>
+            </button>
+          `;
+        }).join('');
+        box.classList.remove('hidden');
+
+        box.querySelectorAll('.city-result-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = rows[Number(btn.dataset.searchIdx)];
+            if (!r) return;
+            const loc = {
+              id: `city-${r.id}`,
+              name: r.admin1 ? `${r.name}, ${r.admin1}` : r.name,
+              short: r.name,
+              lat: r.latitude,
+              lon: r.longitude,
+              tz: r.timezone || 'auto',
+              region: [r.admin1, r.country].filter(Boolean).join(', ')
+            };
+            box.classList.add('hidden');
+            document.getElementById('citySearchInput').value = '';
+            selectLocation(loc, true);
+          });
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE LEAFLET + RAINVIEWER RADAR
+    // =========================================================================
+    function initRadarMap() {
+      const container = document.getElementById('bomRadarMap');
+      if (!container || typeof L === 'undefined' || radarMap) return;
+
+      radarMap = L.map('bomRadarMap', {
+        center: [activeLocation.lat, activeLocation.lon],
+        zoom: 10,
+        minZoom: 4,
+        maxZoom: 15,
+        zoomControl: true,
+        attributionControl: false
+      });
+
+      radarBaseDark = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 15, maxZoom: 15 }).addTo(radarMap);
+      radarBaseSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 15, maxZoom: 15 });
+      radarBaseRef = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 15, maxZoom: 15, opacity: 0.85, zIndex: 300 }).addTo(radarMap);
+
+      radarPinLayer = L.layerGroup().addTo(radarMap);
+      updateRadarCenter(activeLocation);
+      loadLiveRadarFrames(false);
+    }
+
+    function updateRadarCenter(loc) {
+      if (!radarMap || !radarPinLayer) return;
+      radarPinLayer.clearLayers();
+      L.circle([loc.lat, loc.lon], { radius: 25000, color: '#06b6d4', weight: 1, dashArray: '4 4', fillOpacity: 0.03 }).addTo(radarPinLayer);
+      L.circle([loc.lat, loc.lon], { radius: 60000, color: '#38bdf8', weight: 1, dashArray: '6 6', fillOpacity: 0 }).addTo(radarPinLayer);
+      L.circleMarker([loc.lat, loc.lon], { radius: 7, color: '#22d3ee', fillColor: '#06b6d4', fillOpacity: 0.92, weight: 2 })
+        .addTo(radarPinLayer).bindPopup(`<strong>${escapeHtml(loc.name)}</strong><br/>Live Weather &amp; Rain Radar`);
+      radarMap.flyTo([loc.lat, loc.lon], radarMap.getZoom() < 7 ? 10 : radarMap.getZoom(), { duration: 0.9 });
+    }
+
+    async function loadLiveRadarFrames(isAuto) {
+      const badge = document.getElementById('radarFrameBadge');
+      const synced = document.getElementById('radarLastSynced');
+      if (synced) synced.textContent = `Radar synced: ${formatLocalTime('Australia/Sydney')}`;
+      try {
+        const res = await fetch('https://api.rainviewer.com/public/weather-maps.json');
+        if (!res.ok) throw new Error('Radar unavailable');
+        const data = await res.json();
+        const host = data.host || 'https://tilecache.rainviewer.com';
+        const past = data.radar?.past || [];
+        const nowcast = data.radar?.nowcast || [];
+        radarFrames = [...past.slice(-6), ...nowcast.slice(0, 2)];
+
+        radarLayers.forEach(l => { if (radarMap && radarMap.hasLayer(l)) radarMap.removeLayer(l); });
+        radarLayers = [];
+        if (radarFrames.length && radarMap) {
+          radarLayers = radarFrames.map(frame =>
+            L.tileLayer(`${host}${frame.path}/256/{z}/{x}/{y}/6/1_1.png`, { opacity: 0, zIndex: 200, maxNativeZoom: 7, maxZoom: 15, tileSize: 256 }).addTo(radarMap)
+          );
+          radarFrameIdx = radarFrames.length - 1;
+          showRadarFrame(radarFrameIdx);
+          if (radarAnimInterval) clearInterval(radarAnimInterval);
+          radarAnimInterval = setInterval(() => {
+            if (!radarPlaying || !radarLayers.length) return;
+            radarFrameIdx = (radarFrameIdx + 1) % radarLayers.length;
+            showRadarFrame(radarFrameIdx);
+          }, 900);
+          if (isAuto) showToast('Live rain radar refreshed');
+        }
+      } catch (e) {
+        if (badge) badge.textContent = 'Radar overlay offline';
+      }
+    }
+
+    function showRadarFrame(idx) {
+      if (!radarLayers.length) return;
+      radarLayers.forEach((layer, i) => layer.setOpacity(i === idx ? 0.68 : 0));
+      const frame = radarFrames[idx];
+      const badge = document.getElementById('radarFrameBadge');
+      if (badge && frame) {
+        const t = new Date(frame.time * 1000);
+        const tz = activeLocation.tz || 'Australia/Sydney';
+        const hhmm = new Intl.DateTimeFormat('en-AU', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(t);
+        badge.textContent = `Rain Sweep • ${hhmm} (${idx + 1}/${radarFrames.length})`;
+      }
+    }
+
+    // =========================================================================
+    // 4. CLOCK & BOOT
+    // =========================================================================
     function startClock() {
       const update = () => {
         const now = new Date();
@@ -402,7 +1283,7 @@
         const greet = document.getElementById('greetingBadge');
         if (greet) {
           const period = hr < 12 ? 'Good Morning' : hr < 18 ? 'Good Afternoon' : 'Good Evening';
-          greet.textContent = `${period} • Personal Command Portal`;
+          greet.textContent = `${period} • Personal Portal`;
         }
       };
       update();
@@ -416,7 +1297,16 @@
       applyLinks(links);
       updateLastUsedUI();
 
-      // Magnetic cursor glow + animated warp transition on click
+      initRadarMap();
+      selectLocation(activeLocation, false);
+
+      // Periodic 15-min weather refresh
+      setInterval(() => {
+        fetchWeatherForLocation(activeLocation);
+        loadLiveRadarFrames(false);
+      }, 900000);
+
+      // Magnetic cursor glow + animated warp transition on launcher click
       document.querySelectorAll('.launcher-btn').forEach(card => {
         card.addEventListener('mousemove', e => {
           const rect = card.getBoundingClientRect();
@@ -437,23 +1327,108 @@
         if (e.key === '3') launchWithWarp(document.getElementById('btn-finance'));
       });
 
+      // Location switcher & pin/unpin
+      document.getElementById('locationPillsBar').addEventListener('click', e => {
+        const del = e.target.closest('.del-loc-btn');
+        if (del) {
+          const id = del.dataset.delLoc;
+          customLocations = customLocations.filter(l => l.id !== id);
+          saveCustomLocations();
+          if (activeLocation.id === id) selectLocation(PRESET_LOCATIONS[0], false);
+          else renderLocationPills();
+          showToast('Removed pinned city');
+          return;
+        }
+        const btn = e.target.closest('.loc-pill-btn');
+        if (!btn) return;
+        const loc = allSavedLocations().find(l => l.id === btn.dataset.locId);
+        if (loc) selectLocation(loc, false);
+      });
+
+      document.getElementById('pinCurrentLocBtn').addEventListener('click', () => {
+        if (!allSavedLocations().some(l => l.id === activeLocation.id)) {
+          customLocations.push({ ...activeLocation, isGps: false });
+          saveCustomLocations();
+          renderLocationPills();
+          document.getElementById('pinCurrentLocBtn').classList.add('hidden');
+          showToast(`Pinned ${activeLocation.short || activeLocation.name} to quick bar`);
+        }
+      });
+
+      document.getElementById('detectGpsBtn').addEventListener('click', detectDeviceLocation);
+
+      const cityInput = document.getElementById('citySearchInput');
+      cityInput.addEventListener('input', e => {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => searchCities(e.target.value), 260);
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('#citySearchInput') && !e.target.closest('#citySearchResults')) {
+          document.getElementById('citySearchResults').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('unitCBtn').addEventListener('click', () => { tempUnit = 'C'; renderWeatherUI(); });
+      document.getElementById('unitFBtn').addEventListener('click', () => { tempUnit = 'F'; renderWeatherUI(); });
+      document.getElementById('forecastModeToggle').addEventListener('click', e => {
+        const btn = e.target.closest('.fmode-btn');
+        if (!btn) return;
+        forecastMode = btn.dataset.fmode;
+        renderWeatherUI();
+      });
+      document.getElementById('refreshWeatherBtn').addEventListener('click', () => {
+        fetchWeatherForLocation(activeLocation);
+        showToast(`Refreshing weather for ${activeLocation.name}...`);
+      });
+
+      document.getElementById('toggleRadarPlayBtn').addEventListener('click', () => {
+        radarPlaying = !radarPlaying;
+        document.getElementById('radarPlayLabel').textContent = radarPlaying ? 'Pause Loop' : 'Play Loop';
+      });
+      document.getElementById('refreshRadarBtn').addEventListener('click', () => {
+        loadLiveRadarFrames(false);
+        showToast('Refreshing live rain radar...');
+      });
+
+      document.getElementById('radarZoomControls').addEventListener('click', e => {
+        const btn = e.target.closest('.radar-zoom-btn');
+        if (!btn || !radarMap) return;
+        radarMap.setView([activeLocation.lat, activeLocation.lon], Number(btn.dataset.zoom), { animate: true });
+        document.querySelectorAll('.radar-zoom-btn').forEach(b => {
+          b.className = b === btn
+            ? 'radar-zoom-btn px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-[11px] font-mono text-cyan-200 font-bold transition'
+            : 'radar-zoom-btn px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-300 hover:text-white transition';
+        });
+      });
+
+      document.getElementById('radarStyleToggle').addEventListener('click', e => {
+        const btn = e.target.closest('.radar-style-btn');
+        if (!btn || !radarMap) return;
+        if (btn.dataset.mapStyle === 'satellite') {
+          if (radarMap.hasLayer(radarBaseDark)) radarMap.removeLayer(radarBaseDark);
+          if (!radarMap.hasLayer(radarBaseSat)) radarBaseSat.addTo(radarMap);
+        } else {
+          if (radarMap.hasLayer(radarBaseSat)) radarMap.removeLayer(radarBaseSat);
+          if (!radarMap.hasLayer(radarBaseDark)) radarBaseDark.addTo(radarMap);
+        }
+        document.querySelectorAll('.radar-style-btn').forEach(b => {
+          b.className = b === btn
+            ? 'radar-style-btn px-2 py-0.5 rounded-md bg-cyan-500/25 text-cyan-200 font-bold transition'
+            : 'radar-style-btn px-2 py-0.5 rounded-md text-slate-400 hover:text-white transition';
+        });
+      });
+
+      // Edit Links Modal
       const modal = document.getElementById('settingsModal');
       const inP = document.getElementById('inputPulseUrl');
       const inM = document.getElementById('inputMarketsUrl');
       const inF = document.getElementById('inputFinanceUrl');
-
       document.getElementById('openSettingsBtn').addEventListener('click', () => {
-        inP.value = links.pulse;
-        inM.value = links.markets;
-        inF.value = links.finance;
+        inP.value = links.pulse; inM.value = links.markets; inF.value = links.finance;
         modal.classList.remove('hidden');
       });
-      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-        modal.classList.add('hidden');
-      });
-      modal.addEventListener('click', e => {
-        if (e.target === modal) modal.classList.add('hidden');
-      });
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
       document.getElementById('saveLinksBtn').addEventListener('click', () => {
         links = {
           pulse: inP.value.trim() || DEFAULT_LINKS.pulse,
@@ -468,9 +1443,7 @@
         links = { ...DEFAULT_LINKS };
         try { localStorage.removeItem('nexus_command_links_v2'); } catch (e) {}
         applyLinks(links);
-        inP.value = links.pulse;
-        inM.value = links.markets;
-        inF.value = links.finance;
+        inP.value = links.pulse; inM.value = links.markets; inF.value = links.finance;
       });
 
       if ('serviceWorker' in navigator) {

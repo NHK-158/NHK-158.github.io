@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nexus-command-v4';
+const CACHE_NAME = 'nhk-hub-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
