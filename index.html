@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NHK Hub" />
   <meta name="theme-color" content="#050814" />
@@ -30,6 +31,7 @@
   </script>
   <style>
     :root { color-scheme: dark; }
+    html { background-color: #050814; }
     body {
       background-color: #050814;
       background-image:
@@ -40,7 +42,32 @@
         linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
       background-attachment: fixed;
-      padding-bottom: env(safe-area-inset-bottom);
+      min-height: 100dvh;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+      padding-left: calc(env(safe-area-inset-left, 0px) + 1rem);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 1rem);
+      overflow-x: clip;
+    }
+    /* Smooth iOS Safari scrolling & prevent auto-zoom on inputs */
+    @supports (-webkit-touch-callout: none) {
+      body { background-attachment: scroll; }
+    }
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+    /* Translucent top status-bar shield for iPhone/iPad standalone PWA mode */
+    .ios-status-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background: rgba(5, 8, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 60;
+      pointer-events: none;
     }
     .glass-card {
       background: linear-gradient(155deg, rgba(15, 23, 42, 0.86) 0%, rgba(8, 13, 28, 0.94) 100%);
@@ -149,7 +176,8 @@
     }
   </style>
 </head>
-<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between px-4 sm:px-6 py-5 sm:py-8 selection:bg-cyan-500/30">
+<body class="text-slate-100 font-sans antialiased flex flex-col justify-between selection:bg-cyan-500/30">
+  <div class="ios-status-shield" aria-hidden="true"></div>
 
   <!-- Top Minimal Status Bar -->
   <header class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
@@ -332,7 +360,7 @@
           </button>
 
           <!-- Live City Search with Dropdown -->
-          <div class="relative flex-1 sm:w-64">
+          <div class="relative order-3 w-full sm:order-none sm:flex-1 sm:w-64">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input
               id="citySearchInput"
@@ -997,11 +1025,13 @@
         const forecast = (daily.time || []).map((t, i) => {
           const d = new Date(t + 'T12:00:00Z');
           const dayShort = i === 0 ? 'Today' : new Intl.DateTimeFormat('en-AU', { weekday: 'short', timeZone: 'UTC' }).format(d);
+          const dayCompact = i === 0 ? 'Today' : new Intl.DateTimeFormat('en-AU', { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(d);
           const dayLabel = i === 0 ? 'Today' : new Intl.DateTimeFormat('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(d);
           const [cTxt, cIco] = WMO_LABELS[daily.weather_code?.[i] ?? 2] || ['Partly Cloudy', 'cloud-sun'];
           const rainNum = Math.round(daily.precipitation_probability_max?.[i] ?? 0);
           return {
             dayShort,
+            dayCompact,
             day: dayLabel,
             minC: Math.round(daily.temperature_2m_min?.[i] ?? 15),
             maxC: Math.round(daily.temperature_2m_max?.[i] ?? 25),
@@ -1111,12 +1141,15 @@
             const hi = convertNumTemp(d.maxC);
             const leftPct = ((lo - rangeMin) / totalSpan) * 100;
             const widthPct = Math.max(10, ((hi - lo) / totalSpan) * 100);
-            return `
-              <div data-day-row="${idx}" style="animation-delay:${idx * 42}ms" class="forecast-row animate-reveal cursor-pointer grid grid-cols-12 items-center gap-2 px-3 py-2 rounded-xl border ${idx === 0 ? 'bg-cyan-500/10 border-cyan-500/35' : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-400/45 hover:bg-slate-900/90'}">
-                <div class="col-span-3 sm:col-span-3 flex items-center gap-2 min-w-0">
+          return `
+              <div data-day-row="${idx}" style="animation-delay:${idx * 42}ms" class="forecast-row animate-reveal cursor-pointer grid grid-cols-12 items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2.5 sm:py-2 rounded-xl border ${idx === 0 ? 'bg-cyan-500/10 border-cyan-500/35' : 'bg-slate-900/60 border-slate-800/80 hover:border-cyan-400/45 hover:bg-slate-900/90'}">
+                <div class="col-span-4 sm:col-span-3 flex items-center gap-1.5 sm:gap-2 min-w-0">
                   <i data-lucide="${d.icon}" class="w-4 h-4 shrink-0 ${idx === 0 ? 'text-amber-300' : 'text-sky-300'}"></i>
                   <div class="min-w-0">
-                    <div class="text-xs font-semibold truncate ${idx === 0 ? 'text-cyan-200' : 'text-slate-100'}">${escapeHtml(d.day)}</div>
+                    <div class="text-xs font-semibold truncate ${idx === 0 ? 'text-cyan-200' : 'text-slate-100'}">
+                      <span class="sm:hidden">${escapeHtml(d.dayCompact)}</span>
+                      <span class="hidden sm:inline">${escapeHtml(d.day)}</span>
+                    </div>
                     <div class="text-[10px] text-slate-400 truncate hidden sm:block">${escapeHtml(d.cond)}</div>
                   </div>
                 </div>
@@ -1125,14 +1158,14 @@
                     💧${d.rain}
                   </span>
                 </div>
-                <div class="col-span-5 sm:col-span-5 flex items-center gap-2">
-                  <span class="w-8 text-right text-xs font-mono text-sky-300 shrink-0">${Math.round(lo)}°</span>
+                <div class="col-span-6 sm:col-span-5 flex items-center gap-1.5 sm:gap-2">
+                  <span class="w-7 sm:w-8 text-right text-xs font-mono text-sky-300 shrink-0">${Math.round(lo)}°</span>
                   <div class="flex-1 h-2 rounded-full bg-slate-800/90 relative overflow-hidden">
                     <div class="absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-sky-400 via-amber-400 to-rose-400" style="left:${leftPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%;"></div>
                   </div>
-                  <span class="w-8 text-left text-xs font-mono font-bold text-white shrink-0">${Math.round(hi)}°</span>
+                  <span class="w-7 sm:w-8 text-left text-xs font-mono font-bold text-white shrink-0">${Math.round(hi)}°</span>
                 </div>
-                <div class="col-span-2 text-right text-[10px] font-mono text-slate-400">
+                <div class="hidden sm:block sm:col-span-2 text-right text-[10px] font-mono text-slate-400">
                   UV <span class="${Number(d.uv) >= 8 ? 'text-rose-400 font-bold' : 'text-slate-300'}">${d.uv}</span>
                 </div>
               </div>

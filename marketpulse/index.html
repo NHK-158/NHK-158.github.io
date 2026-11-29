@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MarketPulse" />
   <meta name="theme-color" content="#050814" />
@@ -39,6 +40,7 @@
   </script>
   <style>
     :root { color-scheme: dark; }
+    html { background-color: #050814; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background-color: #050814;
@@ -52,7 +54,24 @@
       background-attachment: fixed;
       color: #F1F5F9;
       -webkit-tap-highlight-color: transparent;
-      padding-bottom: env(safe-area-inset-bottom);
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      overflow-x: clip;
+    }
+    @supports (-webkit-touch-callout: none) {
+      body { background-attachment: scroll; }
+    }
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+    .safe-header {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    .safe-main {
+      padding-left: calc(env(safe-area-inset-left, 0px) + 0.875rem);
+      padding-right: calc(env(safe-area-inset-right, 0px) + 0.875rem);
     }
     .glass-panel {
       background: linear-gradient(155deg, rgba(15, 23, 42, 0.86) 0%, rgba(9, 14, 29, 0.92) 100%);
@@ -133,33 +152,34 @@
 </head>
 <body class="min-h-screen text-slate-100 antialiased selection:bg-sky-500/30">
 
-  <!-- Top Sticky Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-canvas/90 backdrop-blur-xl">
-    <div class="mx-auto max-w-[1440px] px-4 py-3 sm:px-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+  <!-- Top Sticky Header (iOS Safe-Area Aware) -->
+  <header class="safe-header sticky top-0 z-30 border-b border-slate-800/80 bg-canvas/94 backdrop-blur-xl">
+    <div class="mx-auto max-w-[1440px] px-3.5 py-2.5 sm:px-6 sm:py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
         <!-- Brand & Clock -->
-        <div class="flex items-center gap-3">
-          <a href="../" title="Back to NHK Hub" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 px-2.5 py-2 text-xs font-mono text-slate-300 hover:border-sky-400/60 hover:text-white transition">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <a href="../" title="Back to NHK Hub" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 px-2.5 py-2 text-xs font-mono text-slate-200 hover:border-sky-400/60 hover:text-white transition shrink-0">
             <i data-lucide="arrow-left" class="h-3.5 w-3.5 text-sky-400"></i>
+            <span class="sm:hidden">Hub</span>
             <span class="hidden sm:inline">NHK Hub</span>
           </a>
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 shadow-lg shadow-sky-500/20">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 via-indigo-500 to-violet-600 shadow-lg shadow-sky-500/20 shrink-0">
             <i data-lucide="activity" class="h-5 w-5 text-white"></i>
           </div>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">MarketPulse <span class="text-sky-400">Live</span></h1>
-              <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-emerald-300 flex items-center gap-1.5">
+              <h1 class="text-base font-bold tracking-tight text-white sm:text-lg truncate">MarketPulse <span class="text-sky-400">Live</span></h1>
+              <span class="hidden sm:inline-flex rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono font-semibold text-emerald-300 items-center gap-1.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 live-dot"></span>
                 US • AU • VN • BTC
               </span>
             </div>
-            <p id="aedt-clock" class="text-xs font-mono text-slate-400 tabular-nums">Sydney NSW — Syncing clock...</p>
+            <p id="aedt-clock" class="text-[11px] sm:text-xs font-mono text-slate-400 tabular-nums truncate">Sydney NSW — Syncing clock...</p>
           </div>
         </div>
 
-        <!-- Controls Toolbar -->
-        <div class="flex flex-wrap items-center gap-2">
+        <!-- Controls Toolbar (Single-row touch-scroll on iPhone) -->
+        <div class="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto pb-0.5 sm:pb-0">
           <!-- Live Crypto / Market Refresh Control -->
           <div class="flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/85 px-2.5 py-1.5 text-xs">
             <i data-lucide="refresh-cw" class="h-3.5 w-3.5 text-sky-400"></i>
@@ -211,7 +231,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 space-y-5">
+  <main class="safe-main mx-auto max-w-[1440px] py-4 sm:py-5 sm:px-6 space-y-5">
 
     <!-- Toast Banner -->
     <div id="toast-bar" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-sky-500/40 bg-slate-950/95 px-4 py-2.5 text-xs font-medium text-sky-200 shadow-2xl backdrop-blur">
@@ -489,12 +509,12 @@
             <table class="w-full text-left text-xs">
               <thead class="sticky top-0 bg-panel z-10">
                 <tr class="border-b border-slate-800 text-[11px] font-mono text-slate-400">
-                  <th class="pb-2 font-medium">#</th>
+                  <th class="pb-2 font-medium hidden sm:table-cell">#</th>
                   <th class="pb-2 font-medium">Ticker</th>
-                  <th class="pb-2 font-medium">Name / Focus</th>
-                  <th class="pb-2 font-medium text-right hidden sm:table-cell">14D Trend</th>
-                  <th class="pb-2 font-medium text-right">Price</th>
-                  <th class="pb-2 font-medium text-right">1D Chg</th>
+                  <th class="pb-2 font-medium hidden sm:table-cell">Name / Focus</th>
+                  <th class="pb-2 font-medium text-right hidden md:table-cell">14D Trend</th>
+                  <th class="pb-2 pr-2 font-medium text-right">Price</th>
+                  <th class="pb-2 pr-2 font-medium text-right">1D Chg</th>
                   <th class="pb-2 pr-1 font-medium text-right">Watch</th>
                 </tr>
               </thead>
@@ -1202,28 +1222,31 @@
         const tickerBadge = item.symbol.replace(/\.(AX|VN)$/i, '').replace(/[^A-Z0-9]/gi, '').slice(0, 4);
         return `
           <tr data-symbol="${escapeHtml(item.symbol)}" class="cursor-pointer transition ${isSel ? 'bg-sky-500/12' : 'hover:bg-panelHover'}">
-            <td class="py-2 pr-1 text-slate-500 font-mono tabular-nums">${idx + 1}</td>
-            <td class="py-2 pr-2">
+            <td class="py-2 pr-1 text-slate-500 font-mono tabular-nums hidden sm:table-cell">${idx + 1}</td>
+            <td class="py-2.5 sm:py-2 pr-2">
               <div class="flex items-center gap-2">
-                <span class="w-8 h-6 rounded-md bg-slate-900 border border-slate-700/80 text-[9px] font-mono font-bold text-sky-300 inline-flex items-center justify-center shrink-0">${escapeHtml(tickerBadge)}</span>
-                <span class="font-bold font-mono text-white whitespace-nowrap">${escapeHtml(item.symbol)}</span>
+                <span class="w-8 h-6 rounded-md bg-slate-900 border border-slate-700/80 text-[9px] font-mono font-bold text-sky-300 hidden sm:inline-flex items-center justify-center shrink-0">${escapeHtml(tickerBadge)}</span>
+                <div class="min-w-0">
+                  <div class="font-bold font-mono text-white whitespace-nowrap">${escapeHtml(item.symbol)}</div>
+                  <div class="sm:hidden text-[11px] text-slate-400 truncate max-w-[140px]">${escapeHtml(item.name)}</div>
+                </div>
               </div>
             </td>
-            <td class="py-2 pr-2">
+            <td class="py-2 pr-2 hidden sm:table-cell">
               <div class="text-slate-100 font-medium leading-tight">${escapeHtml(item.name)}</div>
               <div class="text-[10px] text-slate-400 leading-tight mt-0.5">${escapeHtml(item.focus)}</div>
             </td>
-            <td class="py-2 pr-2 text-right hidden sm:table-cell">
+            <td class="py-2 pr-2 text-right hidden md:table-cell">
               <div class="inline-block w-[74px] h-[22px] align-middle">${buildSparklineSvg(item.series, up, 74, 22)}</div>
             </td>
-            <td class="py-2 pr-2 text-right font-bold font-mono text-white tabular-nums whitespace-nowrap">${formatPrice(item.price, item.cur)}</td>
-            <td class="py-2 pr-2 text-right">
+            <td class="py-2.5 sm:py-2 pr-2 text-right font-bold font-mono text-white tabular-nums whitespace-nowrap">${formatPrice(item.price, item.cur)}</td>
+            <td class="py-2.5 sm:py-2 pr-2 text-right">
               <span class="inline-block rounded-md px-1.5 py-0.5 text-[11px] font-mono font-semibold tabular-nums ${chgClass}">
                 ${up ? '+' : ''}${Number(item.chg).toFixed(2)}%
               </span>
             </td>
-            <td class="py-2 text-right">
-              <button data-watch="${escapeHtml(item.symbol)}" class="btn-watch rounded p-1 hover:bg-slate-800 transition ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}" title="Toggle Watchlist">
+            <td class="py-2.5 sm:py-2 text-right">
+              <button data-watch="${escapeHtml(item.symbol)}" class="btn-watch rounded p-1.5 sm:p-1 hover:bg-slate-800 transition ${starred ? 'text-amber-400' : 'text-slate-500 hover:text-amber-300'}" title="Toggle Watchlist">
                 <i data-lucide="star" class="h-3.5 w-3.5 ${starred ? 'fill-amber-400' : ''}"></i>
               </button>
             </td>
