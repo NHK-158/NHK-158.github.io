@@ -1,7 +1,7 @@
 {
-  "name": "NHK Hub",
-  "short_name": "NHK Hub",
-  "description": "NHK Hub personal portal with live multi-location weather & radar, NHK Pulse, MarketPulse Live, and Daily Finance Log.",
+  "name": "KhanhNguy HUB",
+  "short_name": "KhanhNguy HUB",
+  "description": "KhanhNguy HUB personal portal with live multi-location weather & radar, NHK Pulse, European Football, UFC & World Boxing, MarketPulse Live, and Daily Finance Log.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
