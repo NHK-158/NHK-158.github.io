@@ -1,7 +1,7 @@
 {
-  "name": "Dave HUB",
-  "short_name": "Dave HUB",
-  "description": "Dave HUB personal portal with live multi-location weather & radar, Live News, European Football, UFC & Boxing, MarketPulse Live, and Daily Finance Log.",
+  "name": "NHK Hub",
+  "short_name": "NHK Hub",
+  "description": "NHK Hub personal portal with live multi-location weather & radar, Live News, European Football, UFC & Boxing, MarketPulse Live, and Daily Finance Log.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
