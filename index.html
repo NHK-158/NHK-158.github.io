@@ -6,12 +6,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="KhanhNguy HUB" />
+  <meta name="apple-mobile-web-app-title" content="Dave HUB" />
   <meta name="theme-color" content="#050814" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <title>KhanhNguy HUB — Personal Portal &amp; Live Weather</title>
+  <title>Dave HUB — Personal Portal &amp; Live Weather</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -191,15 +191,15 @@
       <button
         id="resumeLastBtn"
         type="button"
-        class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-xs font-mono text-cyan-200 transition"
+        class="hidden inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl whitespace-nowrap bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-xs font-mono text-cyan-200 transition"
       >
         <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
-        <span id="resumeLastLabel">Resume Last</span>
+        <span id="resumeLastLabel" class="truncate max-w-[140px] sm:max-w-none">Resume Last</span>
       </button>
       <button
         id="openSettingsBtn"
         type="button"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-xs font-mono text-slate-300 hover:text-white transition"
+        class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl whitespace-nowrap bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-xs font-mono text-slate-300 hover:text-white transition"
       >
         <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-cyan-400"></i>
         Edit Links
@@ -217,7 +217,7 @@
           <span id="greetingBadge">Personal Portal</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-          KhanhNguy <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">HUB</span>
+          Dave <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">HUB</span>
         </h1>
         <p class="mt-2.5 text-xs sm:text-sm text-slate-400">
           Your personal portal &amp; live weather centre — launch a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-amber-300">2</span>, <span class="font-mono text-rose-300">3</span>, <span class="font-mono text-violet-300">4</span>, <span class="font-mono text-emerald-300">5</span>).
@@ -226,15 +226,15 @@
 
       <!-- 3 Dashboard Buttons -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="dashboardGrid">
-        <!-- Button 1: NHK Pulse -->
+        <!-- Button 1: Live News -->
         <a
           id="btn-pulse"
           data-key="pulse"
-          data-title="NHK Pulse"
+          data-title="Live News"
           data-status="SYNCING LIVE NEWS MATRIX..."
           data-color="cyan"
           href="https://nhk-158.github.io/Nexus-pulse/"
-          class="launcher-btn launcher-cyan stagger-1 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+          class="launcher-btn launcher-cyan stagger-1 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] group cursor-pointer"
         >
           <div>
             <div class="flex items-center justify-between">
@@ -249,7 +249,7 @@
               </div>
             </div>
             <h2 class="mt-4 text-xl font-bold text-white group-hover:text-cyan-200 transition">
-              NHK Pulse
+              Live News
             </h2>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
               Live AU, World, VN &amp; Sport photo newsrooms updated continuously in Sydney time.
@@ -261,7 +261,7 @@
           </div>
         </a>
 
-        <!-- Button 2: European Football -->         <a           id="btn-football"           data-key="football"           data-title="European Football"           data-status="SYNCING EUROPEAN FOOTBALL BOARD..."           data-color="amber"           href="https://nhk-158.github.io/Nexus-pulse/?view=football"           class="launcher-btn launcher-amber stagger-2 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"         >           <div>             <div class="flex items-center justify-between">               <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 group-hover:scale-105 transition">                 <i data-lucide="trophy" class="w-5 h-5"></i>               </div>               <div class="flex items-center gap-1.5">                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/25">                   02 • European Football                 </span>               </div>             </div>             <h2 class="mt-4 text-xl font-bold text-white group-hover:text-amber-200 transition">               European Football             </h2>             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">               Real-time Premier League, La Liga, Serie A, Bundesliga &amp; UCL scores, fixtures &amp; tables.             </p>           </div>           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-amber-300">             <span>Open Match Centre</span>             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>           </div>         </a>          <!-- Button 3: UFC & World Boxing -->         <a           id="btn-combat"           data-key="combat"           data-title="UFC &amp; World Boxing"           data-status="LOADING UFC &amp; WORLD BOXING CENTER..."           data-color="rose"           href="https://nhk-158.github.io/Nexus-pulse/?view=combat"           class="launcher-btn launcher-rose stagger-3 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"         >           <div>             <div class="flex items-center justify-between">               <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-center text-rose-300 group-hover:scale-105 transition">                 <i data-lucide="flame" class="w-5 h-5"></i>               </div>               <div class="flex items-center gap-1.5">                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-rose-500/10 text-rose-300 border border-rose-500/25">                   03 • Combat Sports                 </span>               </div>             </div>             <h2 class="mt-4 text-xl font-bold text-white group-hover:text-rose-200 transition">               UFC &amp; World Boxing             </h2>             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">               Live UFC &amp; World Boxing fight cards, fighter portraits, live results &amp; breaking fight wire.             </p>           </div>           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-rose-300">             <span>Open Fight Center</span>             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>           </div>         </a>          <!-- Button 4: MarketPulse Live -->
+        <!-- Button 2: European Football -->         <a           id="btn-football"           data-key="football"           data-title="European Football"           data-status="SYNCING EUROPEAN FOOTBALL BOARD..."           data-color="amber"           href="https://nhk-158.github.io/Nexus-pulse/?view=football"           class="launcher-btn launcher-amber stagger-2 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] group cursor-pointer"         >           <div>             <div class="flex items-center justify-between">               <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 group-hover:scale-105 transition">                 <i data-lucide="trophy" class="w-5 h-5"></i>               </div>               <div class="flex items-center gap-1.5">                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/25">                   02 • European Football                 </span>               </div>             </div>             <h2 class="mt-4 text-xl font-bold text-white group-hover:text-amber-200 transition">               European Football             </h2>             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">               Real-time Premier League, La Liga, Serie A, Bundesliga &amp; UCL scores, fixtures &amp; tables.             </p>           </div>           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-amber-300">             <span>Open Match Centre</span>             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>           </div>         </a>          <!-- Button 3: UFC & Boxing -->         <a           id="btn-combat"           data-key="combat"           data-title="UFC &amp; Boxing"           data-status="LOADING UFC &amp; BOXING CENTER..."           data-color="rose"           href="https://nhk-158.github.io/Nexus-pulse/?view=combat"           class="launcher-btn launcher-rose stagger-3 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] group cursor-pointer"         >           <div>             <div class="flex items-center justify-between">               <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-center text-rose-300 group-hover:scale-105 transition">                 <i data-lucide="flame" class="w-5 h-5"></i>               </div>               <div class="flex items-center gap-1.5">                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-rose-500/10 text-rose-300 border border-rose-500/25">                   03 • Combat Sports                 </span>               </div>             </div>             <h2 class="mt-4 text-xl font-bold text-white group-hover:text-rose-200 transition">               UFC &amp; Boxing             </h2>             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">               Live UFC &amp; Boxing fight cards, fighter portraits, live results &amp; breaking fight wire.             </p>           </div>           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-rose-300">             <span>Open Fight Center</span>             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>           </div>         </a>          <!-- Button 4: MarketPulse Live -->
         <a
           id="btn-markets"
           data-key="markets"
@@ -269,7 +269,7 @@
           data-status="CONNECTING GLOBAL MARKETS & BTC TERMINAL..."
           data-color="violet"
           href="https://nhk-158.github.io/marketpulse/"
-          class="launcher-btn launcher-violet stagger-4 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+          class="launcher-btn launcher-violet stagger-4 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] group cursor-pointer"
         >
           <div>
             <div class="flex items-center justify-between">
@@ -304,7 +304,7 @@
           data-status="OPENING ENCRYPTED FINANCE VAULT..."
           data-color="emerald"
           href="https://nhk-158.github.io/daves-finance/"
-          class="launcher-btn launcher-emerald stagger-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+          class="launcher-btn launcher-emerald stagger-5 md:col-span-2 lg:col-span-1 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] group cursor-pointer"
         >
           <div>
             <div class="flex items-center justify-between">
@@ -382,7 +382,7 @@
       </div>
 
       <!-- Preset & Pinned Locations Switcher Strip -->
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="locationPillsBar"></div>
+      <div class="flex flex-wrap items-center gap-1.5 pb-1" id="locationPillsBar"></div>
 
       <!-- Weather Grid: Current Telemetry + 5-Day Forecast Chart -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -540,11 +540,11 @@
   </main>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-400/40 text-xs font-mono text-cyan-200 shadow-2xl backdrop-blur"></div>
+  <div id="toast" class="hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] left-4 right-4 sm:left-auto sm:right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-950/95 border border-cyan-400/40 text-xs font-mono text-cyan-200 shadow-2xl backdrop-blur text-center sm:text-left"></div>
 
   <!-- Minimal Footer -->
   <footer class="max-w-7xl w-full mx-auto pt-4 border-t border-slate-800/70 text-center text-[11px] font-mono text-slate-500">
-    KhanhNguy HUB • Unified Portal for NHK Pulse, European Football, UFC &amp; World Boxing, MarketPulse Live, Daily Finance Log &amp; Live Weather
+    Dave HUB • Unified Portal for Live News, European Football, UFC &amp; Boxing, MarketPulse Live, Daily Finance Log &amp; Live Weather
   </footer>
 
   <!-- Cyber Warp Transition Overlay -->
@@ -554,7 +554,7 @@
       <div class="absolute inset-3 rounded-full border border-violet-500/30 border-b-violet-400 spin-slow" style="animation-direction: reverse; animation-duration: 1.6s;"></div>
       <i data-lucide="radar" class="w-8 h-8 text-cyan-300"></i>
     </div>
-    <div id="warpTitle" class="text-xl sm:text-2xl font-bold text-white tracking-wide">NHK Pulse</div>
+    <div id="warpTitle" class="text-xl sm:text-2xl font-bold text-white tracking-wide">Live News</div>
     <div id="warpStatus" class="mt-1.5 text-xs font-mono tracking-widest text-cyan-300">INITIALIZING WORKSPACE...</div>
     <div class="mt-5 w-64 h-1.5 rounded-full bg-slate-800 overflow-hidden">
       <div id="warpBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-500 transition-all duration-500 ease-out"></div>
@@ -562,18 +562,18 @@
   </div>
 
   <!-- Edit Links Modal -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="modal-pop w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4 shadow-2xl">
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="modal-pop w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-sm font-bold text-white">Customize KhanhNguy HUB Links</h3>
+        <h3 class="text-sm font-bold text-white">Customize Dave HUB Links</h3>
         <button id="closeSettingsBtn" type="button" aria-label="Close settings" class="text-slate-400 hover:text-white p-1">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label for="inputPulseUrl" class="block font-mono text-cyan-300 mb-1">NHK Pulse (News Matrix) URL</label>
-          <input id="inputPulseUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" /> </div> <div> <label for="inputFootballUrl" class="block font-mono text-amber-300 mb-1">European Football URL</label> <input id="inputFootballUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-amber-400" /> </div> <div> <label for="inputCombatUrl" class="block font-mono text-rose-300 mb-1">UFC &amp; World Boxing URL</label> <input id="inputCombatUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-rose-400" />
+          <label for="inputPulseUrl" class="block font-mono text-cyan-300 mb-1">Live News (News Matrix) URL</label>
+          <input id="inputPulseUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" /> </div> <div> <label for="inputFootballUrl" class="block font-mono text-amber-300 mb-1">European Football URL</label> <input id="inputFootballUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-amber-400" /> </div> <div> <label for="inputCombatUrl" class="block font-mono text-rose-300 mb-1">UFC &amp; Boxing URL</label> <input id="inputCombatUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-rose-400" />
         </div>
         <div>
           <label for="inputMarketsUrl" class="block font-mono text-violet-300 mb-1">MarketPulse Live URL</label>
