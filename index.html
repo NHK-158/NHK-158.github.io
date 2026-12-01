@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <title>NHK HUB — Personal Portal &amp; Live Weather</title>
-  <script>try{var _t=localStorage.getItem('nhk_hub_theme_v1');document.documentElement.dataset.theme=(_t==='executive'||_t==='obsidian'||_t==='midnight')?_t:'midnight';}catch(e){document.documentElement.dataset.theme='midnight';}try{if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('pwa-standalone');}catch(e){}</script><script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>try{var _t=localStorage.getItem('nhk_hub_theme_v1');document.documentElement.dataset.theme=(_t==='executive'||_t==='obsidian'||_t==='midnight')?_t:'midnight';}catch(e){document.documentElement.dataset.theme='midnight';}try{if(window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||/(?:\?|&)pwa=1(?:&|$)/.test(window.location.search))document.documentElement.classList.add('pwa-standalone');}catch(e){}</script><script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -50,7 +50,7 @@
       overflow-x: clip;
     }
     /* Smooth iOS Safari scrolling & prevent auto-zoom on inputs */
-    @media all and (display-mode: standalone) { body { padding-top: max(calc(env(safe-area-inset-top, 0px) + 1.5rem), 76px); } } @media all and (display-mode: standalone) and (min-width: 768px) { body { padding-top: max(calc(env(safe-area-inset-top, 0px) + 1.25rem), 40px); } } html.pwa-standalone body { padding-top: max(calc(env(safe-area-inset-top, 0px) + 1.5rem), 76px); } @media (min-width: 768px) { html.pwa-standalone body { padding-top: max(calc(env(safe-area-inset-top, 0px) + 1.25rem), 40px); } } @supports (-webkit-touch-callout: none) {
+    @media all and (display-mode: standalone) { body { padding-top: max(108px, calc(env(safe-area-inset-top, 0px) + 52px)) !important; } header { position: static !important; } } @media all and (display-mode: standalone) and (min-width: 768px) { body { padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 32px)) !important; } } html.pwa-standalone body { padding-top: max(108px, calc(env(safe-area-inset-top, 0px) + 52px)) !important; } html.pwa-standalone header { position: static !important; } @media (min-width: 768px) { html.pwa-standalone body { padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 32px)) !important; } } @supports (-webkit-touch-callout: none) {
       body { background-attachment: scroll; }
     }
     @media (max-width: 640px) {
