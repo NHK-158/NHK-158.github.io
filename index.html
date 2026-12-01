@@ -6,12 +6,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NHK Hub" />
+  <meta name="apple-mobile-web-app-title" content="KhanhNguy HUB" />
   <meta name="theme-color" content="#050814" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <title>NHK Hub — Personal Portal &amp; Live Weather</title>
+  <title>KhanhNguy HUB — Personal Portal &amp; Live Weather</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -101,7 +101,7 @@
     .launcher-btn:active { transform: scale(0.985); }
     .launcher-cyan:hover { border-color: rgba(34, 211, 238, 0.65); box-shadow: 0 20px 44px -14px rgba(6, 182, 212, 0.35), inset 0 1px 0 rgba(34, 211, 238, 0.2); }
     .launcher-violet:hover { border-color: rgba(167, 139, 250, 0.65); box-shadow: 0 20px 44px -14px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(167, 139, 250, 0.2); }
-    .launcher-emerald:hover { border-color: rgba(52, 211, 153, 0.65); box-shadow: 0 20px 44px -14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(52, 211, 153, 0.2); }
+    .launcher-emerald:hover { border-color: rgba(52, 211, 153, 0.65); box-shadow: 0 20px 44px -14px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(52, 211, 153, 0.2); }     .launcher-amber:hover { border-color: rgba(251, 191, 36, 0.65); box-shadow: 0 20px 44px -14px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(251, 191, 36, 0.2); }     .launcher-rose:hover { border-color: rgba(251, 113, 133, 0.65); box-shadow: 0 20px 44px -14px rgba(244, 63, 94, 0.35), inset 0 1px 0 rgba(251, 113, 133, 0.2); }
     .pulse-dot { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: pulseRing 2.2s infinite; }
     @keyframes pulseRing {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
@@ -114,7 +114,7 @@
     }
     .stagger-1 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .stagger-2 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
-    .stagger-3 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .stagger-3 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }     .stagger-4 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }     .stagger-5 { animation: fadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .spin-slow { animation: spinSlow 2.4s linear infinite; }
     .spin-fast { animation: spinSlow 0.8s linear infinite; }
@@ -217,21 +217,21 @@
           <span id="greetingBadge">Personal Portal</span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-          NHK <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">HUB</span>
+          KhanhNguy <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">HUB</span>
         </h1>
         <p class="mt-2.5 text-xs sm:text-sm text-slate-400">
-          Your personal portal &amp; live weather centre — launch a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-violet-300">2</span>, <span class="font-mono text-emerald-300">3</span>).
+          Your personal portal &amp; live weather centre — launch a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-amber-300">2</span>, <span class="font-mono text-rose-300">3</span>, <span class="font-mono text-violet-300">4</span>, <span class="font-mono text-emerald-300">5</span>).
         </p>
       </div>
 
       <!-- 3 Dashboard Buttons -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5" id="dashboardGrid">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="dashboardGrid">
         <!-- Button 1: NHK Pulse -->
         <a
           id="btn-pulse"
           data-key="pulse"
           data-title="NHK Pulse"
-          data-status="SYNCING LIVE NEWS, FOOTBALL & FIGHT CENTER..."
+          data-status="SYNCING LIVE NEWS MATRIX..."
           data-color="cyan"
           href="https://nhk-158.github.io/Nexus-pulse/"
           class="launcher-btn launcher-cyan stagger-1 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
@@ -244,7 +244,7 @@
               <div class="flex items-center gap-1.5">
                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
-                  01 • News &amp; Sports
+                  01 • News Matrix
                 </span>
               </div>
             </div>
@@ -252,16 +252,16 @@
               NHK Pulse
             </h2>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Live AU, World, VN &amp; Sport photo newsrooms, real-time European Football scores &amp; tables, plus UFC &amp; World Boxing fight posters.
+              Live AU, World, VN &amp; Sport photo newsrooms updated continuously in Sydney time.
             </p>
           </div>
           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-cyan-300">
-            <span>Open NHK Pulse</span>
+            <span>Open News Matrix</span>
             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
           </div>
         </a>
 
-        <!-- Button 2: MarketPulse Live -->
+        <!-- Button 2: European Football -->         <a           id="btn-football"           data-key="football"           data-title="European Football"           data-status="SYNCING EUROPEAN FOOTBALL BOARD..."           data-color="amber"           href="https://nhk-158.github.io/Nexus-pulse/?view=football"           class="launcher-btn launcher-amber stagger-2 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"         >           <div>             <div class="flex items-center justify-between">               <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 group-hover:scale-105 transition">                 <i data-lucide="trophy" class="w-5 h-5"></i>               </div>               <div class="flex items-center gap-1.5">                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/25">                   02 • European Football                 </span>               </div>             </div>             <h2 class="mt-4 text-xl font-bold text-white group-hover:text-amber-200 transition">               European Football             </h2>             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">               Real-time Premier League, La Liga, Serie A, Bundesliga &amp; UCL scores, fixtures &amp; tables.             </p>           </div>           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-amber-300">             <span>Open Match Centre</span>             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>           </div>         </a>          <!-- Button 3: UFC & World Boxing -->         <a           id="btn-combat"           data-key="combat"           data-title="UFC &amp; World Boxing"           data-status="LOADING UFC &amp; WORLD BOXING CENTER..."           data-color="rose"           href="https://nhk-158.github.io/Nexus-pulse/?view=combat"           class="launcher-btn launcher-rose stagger-3 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"         >           <div>             <div class="flex items-center justify-between">               <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-center text-rose-300 group-hover:scale-105 transition">                 <i data-lucide="flame" class="w-5 h-5"></i>               </div>               <div class="flex items-center gap-1.5">                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-rose-500/10 text-rose-300 border border-rose-500/25">                   03 • Combat Sports                 </span>               </div>             </div>             <h2 class="mt-4 text-xl font-bold text-white group-hover:text-rose-200 transition">               UFC &amp; World Boxing             </h2>             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">               Live UFC &amp; World Boxing fight cards, fighter portraits, live results &amp; breaking fight wire.             </p>           </div>           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-rose-300">             <span>Open Fight Center</span>             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>           </div>         </a>          <!-- Button 4: MarketPulse Live -->
         <a
           id="btn-markets"
           data-key="markets"
@@ -269,7 +269,7 @@
           data-status="CONNECTING GLOBAL MARKETS & BTC TERMINAL..."
           data-color="violet"
           href="https://nhk-158.github.io/marketpulse/"
-          class="launcher-btn launcher-violet stagger-2 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+          class="launcher-btn launcher-violet stagger-4 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
         >
           <div>
             <div class="flex items-center justify-between">
@@ -279,7 +279,7 @@
               <div class="flex items-center gap-1.5">
                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-violet-500/10 text-violet-300 border border-violet-500/25">
-                  02 • Markets
+                  04 • Markets
                 </span>
               </div>
             </div>
@@ -304,7 +304,7 @@
           data-status="OPENING ENCRYPTED FINANCE VAULT..."
           data-color="emerald"
           href="https://nhk-158.github.io/daves-finance/"
-          class="launcher-btn launcher-emerald stagger-3 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
+          class="launcher-btn launcher-emerald stagger-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[195px] group cursor-pointer"
         >
           <div>
             <div class="flex items-center justify-between">
@@ -314,7 +314,7 @@
               <div class="flex items-center gap-1.5">
                 <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
                 <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-                  03 • Encrypted Vault
+                  05 • Encrypted Vault
                 </span>
               </div>
             </div>
@@ -544,7 +544,7 @@
 
   <!-- Minimal Footer -->
   <footer class="max-w-7xl w-full mx-auto pt-4 border-t border-slate-800/70 text-center text-[11px] font-mono text-slate-500">
-    NHK HUB • Unified Portal for NHK Pulse, MarketPulse Live, Daily Finance Log &amp; Live Weather
+    KhanhNguy HUB • Unified Portal for NHK Pulse, European Football, UFC &amp; World Boxing, MarketPulse Live, Daily Finance Log &amp; Live Weather
   </footer>
 
   <!-- Cyber Warp Transition Overlay -->
@@ -565,15 +565,15 @@
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="modal-pop w-full max-w-md rounded-2xl bg-slate-950 border border-slate-800 p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-sm font-bold text-white">Customize NHK Hub Links</h3>
+        <h3 class="text-sm font-bold text-white">Customize KhanhNguy HUB Links</h3>
         <button id="closeSettingsBtn" type="button" aria-label="Close settings" class="text-slate-400 hover:text-white p-1">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
-          <label for="inputPulseUrl" class="block font-mono text-cyan-300 mb-1">NHK Pulse URL</label>
-          <input id="inputPulseUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" />
+          <label for="inputPulseUrl" class="block font-mono text-cyan-300 mb-1">NHK Pulse (News Matrix) URL</label>
+          <input id="inputPulseUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-cyan-400" /> </div> <div> <label for="inputFootballUrl" class="block font-mono text-amber-300 mb-1">European Football URL</label> <input id="inputFootballUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-amber-400" /> </div> <div> <label for="inputCombatUrl" class="block font-mono text-rose-300 mb-1">UFC &amp; World Boxing URL</label> <input id="inputCombatUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-rose-400" />
         </div>
         <div>
           <label for="inputMarketsUrl" class="block font-mono text-violet-300 mb-1">MarketPulse Live URL</label>
@@ -596,7 +596,7 @@
     // 1. LAUNCHER PORTAL LINKS & WARP TRANSITION
     // =========================================================================
     const DEFAULT_LINKS = {
-      pulse: 'https://nhk-158.github.io/Nexus-pulse/',
+      pulse: 'https://nhk-158.github.io/Nexus-pulse/',       football: 'https://nhk-158.github.io/Nexus-pulse/?view=football',       combat: 'https://nhk-158.github.io/Nexus-pulse/?view=combat',
       markets: 'https://nhk-158.github.io/marketpulse/',
       finance: 'https://nhk-158.github.io/daves-finance/'
     };
@@ -604,16 +604,16 @@
     function loadLinks() {
       try {
         const raw = localStorage.getItem('nexus_command_links_v2');
-        if (raw) return { ...DEFAULT_LINKS, ...JSON.parse(raw) };
+        if (raw) {           const parsed = JSON.parse(raw);           return {             ...DEFAULT_LINKS,             ...parsed,             football: (parsed.football && parsed.football.trim()) || DEFAULT_LINKS.football,             combat: (parsed.combat && parsed.combat.trim()) || DEFAULT_LINKS.combat           };         }
       } catch (e) {}
       return { ...DEFAULT_LINKS };
     }
 
     function applyLinks(links) {
-      const p = document.getElementById('btn-pulse');
+      const p = document.getElementById('btn-pulse');       const fo = document.getElementById('btn-football');       const c = document.getElementById('btn-combat');
       const m = document.getElementById('btn-markets');
       const f = document.getElementById('btn-finance');
-      if (p) p.setAttribute('href', links.pulse);
+      if (p) p.setAttribute('href', links.pulse);       if (fo) fo.setAttribute('href', links.football);       if (c) c.setAttribute('href', links.combat);
       if (m) m.setAttribute('href', links.markets);
       if (f) f.setAttribute('href', links.finance);
     }
@@ -1454,12 +1454,12 @@
         });
       });
 
-      // Keyboard shortcuts: 1, 2, 3
+      // Keyboard shortcuts: 1, 2, 3, 4, 5
       document.addEventListener('keydown', e => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
         if (e.key === '1') launchWithWarp(document.getElementById('btn-pulse'));
-        if (e.key === '2') launchWithWarp(document.getElementById('btn-markets'));
-        if (e.key === '3') launchWithWarp(document.getElementById('btn-finance'));
+        if (e.key === '2') launchWithWarp(document.getElementById('btn-football'));         if (e.key === '3') launchWithWarp(document.getElementById('btn-combat'));         if (e.key === '4') launchWithWarp(document.getElementById('btn-markets'));
+        if (e.key === '5') launchWithWarp(document.getElementById('btn-finance'));
       });
 
       // Location switcher & pin/unpin
@@ -1555,18 +1555,18 @@
 
       // Edit Links Modal
       const modal = document.getElementById('settingsModal');
-      const inP = document.getElementById('inputPulseUrl');
+      const inP = document.getElementById('inputPulseUrl');       const inFo = document.getElementById('inputFootballUrl');       const inC = document.getElementById('inputCombatUrl');
       const inM = document.getElementById('inputMarketsUrl');
       const inF = document.getElementById('inputFinanceUrl');
       document.getElementById('openSettingsBtn').addEventListener('click', () => {
-        inP.value = links.pulse; inM.value = links.markets; inF.value = links.finance;
+        inP.value = links.pulse; inFo.value = links.football; inC.value = links.combat; inM.value = links.markets; inF.value = links.finance;
         modal.classList.remove('hidden');
       });
       document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.add('hidden'));
       modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
       document.getElementById('saveLinksBtn').addEventListener('click', () => {
         links = {
-          pulse: inP.value.trim() || DEFAULT_LINKS.pulse,
+          pulse: inP.value.trim() || DEFAULT_LINKS.pulse,           football: inFo.value.trim() || DEFAULT_LINKS.football,           combat: inC.value.trim() || DEFAULT_LINKS.combat,
           markets: inM.value.trim() || DEFAULT_LINKS.markets,
           finance: inF.value.trim() || DEFAULT_LINKS.finance
         };
@@ -1578,7 +1578,7 @@
         links = { ...DEFAULT_LINKS };
         try { localStorage.removeItem('nexus_command_links_v2'); } catch (e) {}
         applyLinks(links);
-        inP.value = links.pulse; inM.value = links.markets; inF.value = links.finance;
+        inP.value = links.pulse; inFo.value = links.football; inC.value = links.combat; inM.value = links.markets; inF.value = links.finance;
       });
 
       if ('serviceWorker' in navigator) {
