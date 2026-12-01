@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nhk-hub-v13';
+const CACHE_NAME = 'nhk-hub-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  const url = new URL(req.url); if (url.pathname === '/news' || url.pathname.startsWith('/news/')) return;
 
   // Always prefer network for live JSON feeds and HTML
   if (url.pathname.endsWith('live-feed.json') || url.pathname.endsWith('live-market.json') || req.mode === 'navigate') {
