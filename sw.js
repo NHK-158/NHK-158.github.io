@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nhk-hub-v10';
+const CACHE_NAME = 'nhk-hub-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
