@@ -1,6 +1,6 @@
 {
-  "updatedAtIso": "2026-12-05T17:47:51.196Z",
-  "updatedAtAedt": "06 Dec, 04:47 AEDT",
+  "updatedAtIso": "2026-12-05T23:53:53.233Z",
+  "updatedAtAedt": "06 Dec, 10:53 AEDT",
   "audPerUsd": 1.5152,
   "macro": {
     "sp500": {
@@ -4369,12 +4369,11 @@
         "symbol": "BTC",
         "name": "Bitcoin",
         "image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
-        "price": 44665,
-        "change24h": -11.07896,
-        "change7d": -27.1467,
-        "mcap": 898648000782,
+        "price": 42909,
+        "change24h": -5.03331,
+        "change7d": -27.4864,
+        "mcap": 863322161437,
         "sparkline": [
-          60078.39779861576,
           59367.60635260015,
           60293.54153338227,
           59647.60485053913,
@@ -4397,7 +4396,8 @@
           50687.3197393676,
           45979.271231600294,
           44511.13184589132,
-          44035.55941371447
+          44035.55941371447,
+          43296.31635148629
         ]
       },
       {
@@ -4405,12 +4405,11 @@
         "symbol": "USDT",
         "name": "Tether",
         "image": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
-        "price": 0.999145,
-        "change24h": 0.03934,
-        "change7d": -0.0397,
-        "mcap": 172530413368,
+        "price": 0.999137,
+        "change24h": -0.00792,
+        "change7d": -0.0267,
+        "mcap": 172528930248,
         "sparkline": [
-          0.9993387279554604,
           0.9994167793684848,
           0.9993499405888764,
           0.9992318323076745,
@@ -4433,7 +4432,8 @@
           0.9989181427258742,
           0.9988852551235836,
           0.9988004859773684,
-          0.9988289662629776
+          0.9988289662629776,
+          0.9990977878120706
         ]
       },
       {
@@ -4441,12 +4441,11 @@
         "symbol": "ETH",
         "name": "Ethereum",
         "image": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
-        "price": 1366.58,
-        "change24h": -11.69098,
-        "change7d": -20.6548,
-        "mcap": 167102080393,
+        "price": 1326.47,
+        "change24h": -6.65864,
+        "change7d": -19.5314,
+        "mcap": 162197079370,
         "sparkline": [
-          1664.0126901205606,
           1638.2925656572345,
           1678.1810291828476,
           1664.1913841032863,
@@ -4469,7 +4468,8 @@
           1555.4869086790095,
           1406.263609718003,
           1400.160199912327,
-          1398.1759839281942
+          1398.1759839281942,
+          1312.2461239451104
         ]
       },
       {
@@ -4477,12 +4477,11 @@
         "symbol": "USDC",
         "name": "USDC",
         "image": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
-        "price": 0.999537,
-        "change24h": 0.03703,
-        "change7d": -0.03,
-        "mcap": 68786797809,
+        "price": 0.999574,
+        "change24h": -0.00575,
+        "change7d": -0.0244,
+        "mcap": 68782049292,
         "sparkline": [
-          0.9996839298123199,
           0.9996631731421637,
           0.9995998237076466,
           0.9995997590332094,
@@ -4505,7 +4504,8 @@
           0.9992826926132167,
           0.99937585875352,
           0.9994327987940569,
-          0.999330063424443
+          0.999330063424443,
+          0.9995499967979746
         ]
       },
       {
@@ -4513,12 +4513,11 @@
         "symbol": "BNB",
         "name": "BNB",
         "image": "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
-        "price": 432.79,
-        "change24h": -11.74304,
-        "change7d": -23.6279,
-        "mcap": 56915536231,
+        "price": 423.75,
+        "change24h": -1.18755,
+        "change7d": -22.9738,
+        "mcap": 55727521177,
         "sparkline": [
-          553.6929803628063,
           549.5540559062227,
           556.0301631656833,
           552.7973245214915,
@@ -4541,7 +4540,8 @@
           495.9676409475877,
           433.7957378427203,
           435.48389949187157,
-          436.26995954219376
+          436.26995954219376,
+          421.56666029845485
         ]
       },
       {
@@ -4549,12 +4549,11 @@
         "symbol": "XRP",
         "name": "XRP",
         "image": "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
-        "price": 0.747325,
-        "change24h": -4.52936,
-        "change7d": -22.8267,
-        "mcap": 47467533897,
+        "price": 0.734664,
+        "change24h": 0.34511,
+        "change7d": -21.9944,
+        "mcap": 46663381219,
         "sparkline": [
-          0.9471291691921548,
           0.9290770416083821,
           0.9432236261824429,
           0.9427659663657852,
@@ -4577,7 +4576,8 @@
           0.8012684078413306,
           0.7268268758516572,
           0.7333998173872923,
-          0.7477382650899616
+          0.7477382650899616,
+          0.7267380824503604
         ]
       },
       {
@@ -4585,12 +4585,11 @@
         "symbol": "SOL",
         "name": "Solana",
         "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
-        "price": 57.05,
-        "change24h": -10.88145,
-        "change7d": -21.2968,
-        "mcap": 33831729624,
+        "price": 56.37,
+        "change24h": -1.91435,
+        "change7d": -19.8883,
+        "mcap": 33429822934,
         "sparkline": [
-          72.16288099996187,
           70.45691043819929,
           71.90368407122652,
           71.68332394375352,
@@ -4613,7 +4612,8 @@
           64.28059016261132,
           56.506954268041916,
           56.95023978781494,
-          56.642148272213234
+          56.642148272213234,
+          55.666056018232176
         ]
       },
       {
@@ -4621,12 +4621,11 @@
         "symbol": "FIGR_HELOC",
         "name": "Figure Heloc",
         "image": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
-        "price": 1.04,
-        "change24h": 0.32569,
-        "change7d": 2.8485,
-        "mcap": 28828672366,
+        "price": 1.065,
+        "change24h": 2.23338,
+        "change7d": 0.2462,
+        "mcap": 29527376598,
         "sparkline": [
-          1.010892864167029,
           1.0624302629312543,
           1.062469902054118,
           1.0597205571361437,
@@ -4647,7 +4646,8 @@
           1.0361197553971782,
           1.041825733225031,
           1.0420053372367963,
-          1.039720377822711
+          1.039720377822711,
+          1.0514026100722005
         ]
       },
       {
@@ -4655,12 +4655,11 @@
         "symbol": "TRX",
         "name": "TRON",
         "image": "https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311",
-        "price": 0.257043,
-        "change24h": -7.2648,
-        "change7d": -14.5913,
-        "mcap": 24437704884,
+        "price": 0.25464,
+        "change24h": -4.17828,
+        "change7d": -14.9463,
+        "mcap": 24209295379,
         "sparkline": [
-          0.2990747927617014,
           0.29807767514910744,
           0.2975487294729855,
           0.2980095408271965,
@@ -4683,43 +4682,8 @@
           0.27956452594740333,
           0.2671816070546245,
           0.25956745901043704,
-          0.25855030205967977
-        ]
-      },
-      {
-        "id": "hyperliquid",
-        "symbol": "HYPE",
-        "name": "Hyperliquid",
-        "image": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
-        "price": 59.91,
-        "change24h": -3.55139,
-        "change7d": -8.0358,
-        "mcap": 14234653417,
-        "sparkline": [
-          65.40588186483781,
-          63.92997634168959,
-          67.24113204987616,
-          66.4369308262494,
-          64.69025364274006,
-          66.52576636710737,
-          69.27884065979936,
-          69.86534295702059,
-          68.77941506144352,
-          67.6887430903578,
-          67.18924774695178,
-          66.34861214518034,
-          66.48879909606693,
-          65.49051387335678,
-          63.77709082559881,
-          59.999846078597926,
-          65.43620904123172,
-          65.84100746535306,
-          62.38372774961562,
-          62.53183198584719,
-          62.207625193612685,
-          61.01317905425301,
-          59.65814298232498,
-          57.08456868669118
+          0.25855030205967977,
+          0.25597799292953183
         ]
       },
       {
@@ -4727,12 +4691,11 @@
         "symbol": "ZEC",
         "name": "Zcash",
         "image": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
-        "price": 832.68,
-        "change24h": -7.79691,
-        "change7d": 9.9028,
-        "mcap": 14221096933,
+        "price": 828.53,
+        "change24h": -8.81303,
+        "change7d": 16.9165,
+        "mcap": 14150118413,
         "sparkline": [
-          744.2896973504764,
           724.516983791859,
           768.493497583705,
           770.8760560854248,
@@ -4755,7 +4718,44 @@
           895.6130049655741,
           914.2372789230259,
           829.5292769680024,
-          820.3249111684572
+          820.3249111684572,
+          801.8801773699953
+        ]
+      },
+      {
+        "id": "hyperliquid",
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "image": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
+        "price": 58.71,
+        "change24h": -4.30082,
+        "change7d": -5.8508,
+        "mcap": 13949979475,
+        "sparkline": [
+          63.92997634168959,
+          67.24113204987616,
+          66.4369308262494,
+          64.69025364274006,
+          66.52576636710737,
+          69.27884065979936,
+          69.86534295702059,
+          68.77941506144352,
+          67.6887430903578,
+          67.18924774695178,
+          66.34861214518034,
+          66.48879909606693,
+          65.49051387335678,
+          63.77709082559881,
+          59.999846078597926,
+          65.43620904123172,
+          65.84100746535306,
+          62.38372774961562,
+          62.53183198584719,
+          62.207625193612685,
+          61.01317905425301,
+          59.65814298232498,
+          57.08456868669118,
+          57.65504725293575
         ]
       },
       {
@@ -4763,12 +4763,11 @@
         "symbol": "LEO",
         "name": "LEO Token",
         "image": "https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607",
-        "price": 8.8,
-        "change24h": -4.36676,
-        "change7d": -3.0701,
-        "mcap": 8093387319,
+        "price": 8.87,
+        "change24h": 2.4618,
+        "change7d": -2.8286,
+        "mcap": 8154996862,
         "sparkline": [
-          9.162343202253977,
           9.1557772678618,
           9.168167987732472,
           9.163567115199234,
@@ -4791,19 +4790,98 @@
           9.177794011507409,
           9.045303311722519,
           8.618788421170393,
-          8.808894925195304
+          8.808894925195304,
+          8.802684736123535
         ]
       }
     ],
     "global": {
-      "totalMcapUsd": 1691553354453.628,
-      "mcapChange24h": -11.871428081314285,
-      "btcDominance": 53.5990747074803,
-      "ethDominance": 9.951531065225886
+      "totalMcapUsd": 1627640307579.4404,
+      "mcapChange24h": -7.383413247949963,
+      "btcDominance": 52.790761017194434,
+      "ethDominance": 9.900416541710875
     }
   },
   "news": {
     "financial": [
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "M.L.B. Is in Another Painful Lockout. This Time Wall Street Is a Player.",
+        "summary": "Team owners have different incentives.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-05T23:49:32.000Z",
+        "date": "06 Dec, 10:49 AEDT",
+        "url": "https://www.nytimes.com/2026/12/05/business/dealbook/mlb-lockout-owners.html",
+        "image": "https://static01.nyt.com/images/2026/12/05/multimedia/05DB-MLB-bjqw/05DB-MLB-bjqw-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "politics",
+        "catLabel": "Policy & Trade",
+        "impact": "Watch",
+        "impactColor": "rose",
+        "title": "Corrections, objections, payment plans: How parents are managing ATO bill blitz",
+        "summary": "The government has urged the tax office to “act with compassion” for tens of thousands of people facing unexpected tax bills.",
+        "source": "SMH Business",
+        "publishedAt": "2026-12-05T22:55:36.000Z",
+        "date": "06 Dec, 09:55 AEDT",
+        "url": "https://www.smh.com.au/business/consumer-affairs/corrections-objections-payment-plans-how-parents-are-managing-ato-bill-blitz-20261206-p61ip3.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_0.51708984375%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_110/t_crop_custom/q_86%2Cf_auto/656477496933b90694b0cbd6f74f0b833d5969d28ad67c479df68bac5f45f29b"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Backlash begins as sacked staff take on KPMG",
+        "summary": "The embattled firm is facing action from former executives in Fair Work as well as legal action by some of its former top executives.",
+        "source": "SMH Business",
+        "publishedAt": "2026-12-05T22:47:00.000Z",
+        "date": "06 Dec, 09:47 AEDT",
+        "url": "https://www.smh.com.au/business/companies/backlash-begins-as-sacked-staff-take-on-kpmg-20261206-p61ivo.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_0.2989%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Cf_auto/929b3382b0e5f3cdd8674863240d31b9681765f2"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "Skydance Has a New Co-C.E.O. Some Call Him the Terminator.",
+        "summary": "When David Ellison needed someone to clean up his messy merger, he turned to Ynon Kreiz, a no-nonsense executive known for cost-cutting.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-05T19:59:07.000Z",
+        "date": "06 Dec, 06:59 AEDT",
+        "url": "https://www.nytimes.com/2026/12/05/business/media/ynon-kreiz-skydance.html",
+        "image": "https://static01.nyt.com/images/2026/12/01/multimedia/BIZ-SKYDANCE-1-01-gpkm/BIZ-SKYDANCE-1-01-gpkm-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Uncrustables Announced a Possible Shortage. Cue Panic.",
+        "summary": "Smucker’s, which makes the peanut butter and jelly snacks, stoked worry among parents, athletes and others when it said it was struggling to keep up with…",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-05T19:15:45.000Z",
+        "date": "06 Dec, 06:15 AEDT",
+        "url": "https://www.nytimes.com/2026/12/05/business/uncrustables-smuckers-shortage.html",
+        "image": "https://static01.nyt.com/images/2026/12/04/multimedia/04xp-crustables-kjcv/04xp-crustables-kjcv-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Alan Kohler: A lot of people are in deep trouble. It depends on who you are",
+        "summary": "The economy is slowing down and there’s a fair chance of a recession. For many people, it is a recession already.",
+        "source": "SMH Business",
+        "publishedAt": "2026-12-05T18:00:00.000Z",
+        "date": "06 Dec, 05:00 AEDT",
+        "url": "https://www.smh.com.au/business/the-economy/alan-kohler-a-lot-of-people-are-in-deep-trouble-it-depends-on-who-you-are-20261206-p61jsf.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_0.19794392523364485%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_71/t_crop_custom/q_86%2Cf_auto/1ed95e45f2ab455b3e83b32cbf61bd1a9bc0f3eb"
+      },
       {
         "cat": "rates",
         "catLabel": "Rates & Macro",
@@ -4816,45 +4894,6 @@
         "date": "06 Dec, 03:58 AEDT",
         "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
         "image": "https://image.cnbcfm.com/api/v1/image/108564970-1796416248594-gettyimages-2308125660-1r1_4332_npawjxit.jpeg?v=1796416295&w=1920&h=1080"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Uncrustables Announced a Possible Shortage. Cue Panic.",
-        "summary": "Smucker’s, which makes the peanut butter and jelly snacks, stoked worry among parents, athletes and others when it said it was struggling to keep up with…",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-05T13:47:08.000Z",
-        "date": "06 Dec, 24:47 AEDT",
-        "url": "https://www.nytimes.com/2026/12/05/business/uncrustables-smuckers-shortage.html",
-        "image": "https://static01.nyt.com/images/2026/12/04/multimedia/04xp-crustables-kjcv/04xp-crustables-kjcv-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
-        "title": "Skydance Has a New Co-C.E.O. Some Call Him the Terminator.",
-        "summary": "When David Ellison needed someone to clean up his messy merger, he turned to Ynon Kreiz, a no-nonsense executive known for cost-cutting.",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-05T13:13:50.000Z",
-        "date": "06 Dec, 24:13 AEDT",
-        "url": "https://www.nytimes.com/2026/12/05/business/media/ynon-kreiz-skydance.html",
-        "image": "https://static01.nyt.com/images/2026/12/01/multimedia/BIZ-SKYDANCE-1-01-gpkm/BIZ-SKYDANCE-1-01-gpkm-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "M.L.B. Is in Another Painful Lockout. This Time Wall Street Is a Player.",
-        "summary": "Team owners have different incentives.",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-05T13:00:07.000Z",
-        "date": "06 Dec, 24:00 AEDT",
-        "url": "https://www.nytimes.com/2026/12/05/business/dealbook/mlb-lockout-owners.html",
-        "image": "https://static01.nyt.com/images/2026/12/05/multimedia/05DB-MLB-bjqw/05DB-MLB-bjqw-mediumSquareAt3X.jpg"
       },
       {
         "cat": "ai",
@@ -4991,32 +5030,6 @@
         "catLabel": "Markets & Global",
         "impact": "Live",
         "impactColor": "emerald",
-        "title": "New-look Zenith sharpens focus on WA gold development",
-        "summary": "Zenith Minerals has recast its WA gold resource at 470,000 ounces under tighter economic parameters as majority shareholder Forrestania advances its…",
-        "source": "SMH Business",
-        "publishedAt": "2026-12-04T05:35:57.000Z",
-        "date": "04 Dec, 16:35 AEDT",
-        "url": "https://www.smh.com.au/business/companies/new-look-zenith-sharpens-focus-on-wa-gold-development-20261204-p61jyw.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.7354%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_109/t_crop_custom/q_86%2Cf_auto/17154ef354dc6993a795c25be2dea126b59bba9804db18ac807609587bb0f6c4"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
-        "title": "ASX Runners of the Week: Green & Gold, Evion, Boresight & Maronan",
-        "summary": "The Bulls N’ Bears ASX Runner of the Week is Green & Gold Minerals after a bonanza six-metre hit grading 28.58g/t gold from just 36m downhole sent its…",
-        "source": "SMH Business",
-        "publishedAt": "2026-12-04T05:21:54.000Z",
-        "date": "04 Dec, 16:21 AEDT",
-        "url": "https://www.smh.com.au/business/companies/asx-runners-of-the-week-green-and-gold-evion-boresight-and-maronan-20261204-p61jyn.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.7354%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Ce_sharpen:60%2Cf_auto/cae3abfb48930899316b4eed01c7e4870951a188390849d2faf159e831bd6b98"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
         "title": "Top Chinese golf courses shut abruptly in 'biggest scale' crackdown",
         "summary": "Golf has long had a tenuous relationship with Beijing, which has sought to build international champions while restricting golf course development.",
         "source": "CNBC Markets",
@@ -5024,22 +5037,61 @@
         "date": "04 Dec, 16:17 AEDT",
         "url": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
         "image": "https://image.cnbcfm.com/api/v1/image/108560546-1796023052671-IMG_5148.jpg?v=1796095575&w=1920&h=1080"
-      },
-      {
-        "cat": "rates",
-        "catLabel": "Rates & Macro",
-        "impact": "Macro",
-        "impactColor": "amber",
-        "title": "Woolworths customers’ data seized in cyber hack",
-        "summary": "The supermarket giant revealed it had been hit by a cyberattack just hours after a landmark Federal Court loss over misleading conduct.",
-        "source": "SMH Business",
-        "publishedAt": "2026-12-04T04:34:05.000Z",
-        "date": "04 Dec, 15:34 AEDT",
-        "url": "https://www.smh.com.au/business/companies/woolworths-customers-data-seized-in-cyber-hack-20261204-p61jy2.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.4993%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_95/t_crop_custom/q_86%2Cf_auto/894779890b429492300e428628e99e8632840b6aadbd39cbf812891d9d0ac480"
       }
     ],
     "crypto": [
+      {
+        "cat": "eth",
+        "catLabel": "ETH & DeFi",
+        "impact": "Alts",
+        "impactColor": "indigo",
+        "title": "Firelight drew nearly $45 million in requests to renew DeFi protection as XRP fell",
+        "summary": "Firelight logged $44.7 million in renewal requests before its December rollover as higher leverage cushioned the price decline’s effect on modeled…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-05T23:30:00.000Z",
+        "date": "06 Dec, 10:30 AEDT",
+        "url": "https://cryptoslate.com/firelight-drew-nearly-45-million-in-requests-to-renew-defi-protection-as-xrp-fell/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/xrp-cover-safety-net.webp"
+      },
+      {
+        "cat": "btc",
+        "catLabel": "Bitcoin",
+        "impact": "BTC",
+        "impactColor": "amber",
+        "title": "“Not Satoshi” – Bitcoin wallet moves 50 BTC mined in 2009",
+        "summary": "After Lookonchain reported an earlier Satoshi label, Arkham said the spend likely came from the entity behind similar transfers. Read the full story on…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-05T22:50:49.000Z",
+        "date": "06 Dec, 09:50 AEDT",
+        "url": "https://cryptoslate.com/not-satoshi-bitcoin-wallet-moves-50-btc-mined-in-2009/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/bitcoin-reward-time-capsule.webp"
+      },
+      {
+        "cat": "btc",
+        "catLabel": "Bitcoin",
+        "impact": "BTC",
+        "impactColor": "amber",
+        "title": "Anthropic, OpenAI Say AI-Found Encryption Flaws Pose No Immediate Threat",
+        "summary": "Bitcoin Magazine Anthropic, OpenAI Say AI-Found Encryption Flaws Pose No Immediate Threat Anthropic and OpenAI said the cryptography weaknesses their AI…",
+        "source": "Bitcoin Magazine",
+        "publishedAt": "2026-12-05T19:48:22.000Z",
+        "date": "06 Dec, 06:48 AEDT",
+        "url": "https://bitcoinmagazine.com/news/anthropic-openai-encryption-no-threat",
+        "image": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Anthropic-OpenAI-Say-AI-Found-Encryption-Flaws-Pose-No-Immediate-Threat.jpg"
+      },
+      {
+        "cat": "reg",
+        "catLabel": "Regulation",
+        "impact": "Policy",
+        "impactColor": "rose",
+        "title": "Eclair’s Lightning security patch requires Bitcoin Core 32.x",
+        "summary": "Eclair 0.14.8 fixes a crash during payment cleanup after a restart and follows a patch for bugs that could force channels to close. Read the full story on…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-05T18:20:37.000Z",
+        "date": "06 Dec, 05:20 AEDT",
+        "url": "https://cryptoslate.com/eclairs-lightning-security-patch-requires-bitcoin-core-32-x/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/bitcoin-core-upgrade.webp"
+      },
       {
         "cat": "eth",
         "catLabel": "ETH & DeFi",
@@ -5132,45 +5184,6 @@
         "image": "https://cdn.decrypt.co/wp-content/uploads/2026/04/quantum-decrypt-style-gID_7.jpg"
       },
       {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
-        "title": "I called a $49,000 Bitcoin bottom. It fell below $42,000",
-        "summary": "The first-half window for my forecast closed months ago. Now I want to know who buys Bitcoin on the next weak day. Read the full story on CryptoSlate…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-05T14:00:25.000Z",
-        "date": "06 Dec, 01:00 AEDT",
-        "url": "https://cryptoslate.com/i-called-a-49000-bitcoin-bottom-it-fell-below-42000/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/bitcoin-forecast-timing.webp"
-      },
-      {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
-        "title": "Metaplanet could sell thousands of Bitcoin just as it stops letting investors track its wallets",
-        "summary": "Shareholders now see a company-reported total in place of the wallet addresses they used to check balances on-chain. Read the full story on CryptoSlate…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-05T12:00:11.000Z",
-        "date": "05 Dec, 23:00 AEDT",
-        "url": "https://cryptoslate.com/metaplanet-could-sell-thousands-of-bitcoin-just-as-it-stops-letting-investors-track-its-wallets/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/metaplanet-wallet-visibility.webp"
-      },
-      {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
-        "title": "Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
-        "summary": "Bitcoin fell below $42,000 on Friday as crypto liquidations topped $7 billion over two days, according to Alphractal’s tally. Data from Alphractal showed…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-05T11:00:46.000Z",
-        "date": "05 Dec, 22:00 AEDT",
-        "url": "https://cryptoslate.com/bitcoin-drops-below-42000-as-two-days-of-crypto-liquidations-top-7-billion/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/bitcoin-liquidation-cascade.webp"
-      },
-      {
         "cat": "reg",
         "catLabel": "Regulation",
         "impact": "Policy",
@@ -5260,22 +5273,22 @@
         "date": "05 Dec, 09:46 AEDT",
         "url": "https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
         "image": "https://s3-images.ctmedia.io/media/article-covers/2026/09/01M2X3YT6NGAV29VGER3AJRNFW/hi-metaplanet-seeks-bitcoin-1.jpg"
-      },
-      {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
-        "title": "Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
-        "summary": "The Bitcoin index specified in Trump Media’s loan agreement fell below an independently estimated liquidation range.",
-        "source": "Decrypt",
-        "publishedAt": "2026-12-04T22:06:02.000Z",
-        "date": "05 Dec, 09:06 AEDT",
-        "url": "https://decrypt.co/384617/trump-media-could-get-rekt-bitcoin-breaches-estimated-loan-liquidation",
-        "image": "https://cdn.decrypt.co/wp-content/uploads/2025/05/trump-decrypt-style-01-gID_7.png"
       }
     ],
     "housing": [
+      {
+        "cat": "housing",
+        "catLabel": "AU Property",
+        "impact": "Housing",
+        "impactColor": "emerald",
+        "title": "Meat king tipped to be the buyer of Michael Clarke’s Vaucluse home",
+        "summary": "The director of a family business is rumoured to have bought the $15 million-plus mansion that comes with a swanky lower-level entertainment zone.",
+        "source": "SMH Property",
+        "publishedAt": "2026-12-05T18:00:00.000Z",
+        "date": "06 Dec, 05:00 AEDT",
+        "url": "https://www.smh.com.au/property/news/meat-king-tipped-to-be-the-buyer-of-michael-clarke-s-vaucluse-home-20261206-p61icc.html?ref=rss&utm_medium=rss&utm_source=rss_property",
+        "image": "https://static.ffx.io/images/$zoom_0.654107473749228%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_55/t_crop_custom/q_86%2Cf_auto/900fb03215f77a77fdd8171fe87d1b118514d673"
+      },
       {
         "cat": "housing",
         "catLabel": "AU Property",
@@ -5327,19 +5340,6 @@
         "date": "05 Dec, 05:00 AEDT",
         "url": "https://www.smh.com.au/property/news/buyers-have-pressed-pause-sydney-suburbs-where-it-takes-longest-to-sell-a-home-20261205-p61ip8.html?ref=rss&utm_medium=rss&utm_source=rss_property",
         "image": "https://static.ffx.io/images/$zoom_0.1783%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Cf_auto/a91206cf2044776b2a0439ff4c16f0fcbf394e59"
-      },
-      {
-        "cat": "housing",
-        "catLabel": "AU Property",
-        "impact": "Housing",
-        "impactColor": "emerald",
-        "title": "The Melbourne suburbs where homes take the longest to sell",
-        "summary": "Premium and holiday home markets dominate the list of areas where homes can sit on the market for almost double the Melbourne average.",
-        "source": "SMH Property",
-        "publishedAt": "2026-12-04T18:00:00.000Z",
-        "date": "05 Dec, 05:00 AEDT",
-        "url": "https://www.smh.com.au/property/news/they-just-sit-there-the-melbourne-suburbs-where-homes-take-the-longest-to-sell-20261205-p61j3i.html?ref=rss&utm_medium=rss&utm_source=rss_property",
-        "image": "https://static.ffx.io/images/$zoom_0.1336%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_110/t_crop_custom/q_86%2Cf_auto/d138eeb05104cece04f97de4a89070efeb897199"
       },
       {
         "cat": "housing",
