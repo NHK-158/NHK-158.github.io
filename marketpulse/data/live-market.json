@@ -1,6 +1,6 @@
 {
-  "updatedAtIso": "2026-12-06T22:40:10.005Z",
-  "updatedAtAedt": "07 Dec, 09:40 AEDT",
+  "updatedAtIso": "2026-12-07T04:03:40.263Z",
+  "updatedAtAedt": "07 Dec, 15:03 AEDT",
   "audPerUsd": 1.5152,
   "macro": {
     "sp500": {
@@ -85,11 +85,11 @@
     },
     "asx200": {
       "symbol": "^AXJO",
-      "price": 9161.9,
-      "chg": 0,
+      "price": 9154.4,
+      "chg": -0.08,
       "cur": "AUD",
-      "dayHigh": 9194.8,
-      "dayLow": 9121.6,
+      "dayHigh": 9200.1,
+      "dayLow": 9142,
       "series": [
         8822,
         8730,
@@ -104,7 +104,7 @@
         9066,
         9122,
         9162,
-        9162
+        9154
       ],
       "labels": [
         "17 Nov",
@@ -120,7 +120,7 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "us10y": {
@@ -165,13 +165,12 @@
     },
     "gold": {
       "symbol": "GC=F",
-      "price": 3783.3,
-      "chg": 0.33,
+      "price": 3790.2,
+      "chg": 0.19,
       "cur": "USD",
-      "dayHigh": 3821.8,
-      "dayLow": 3653.6,
+      "dayHigh": 3847.8,
+      "dayLow": 3779.5,
       "series": [
-        3853,
         3864,
         3742,
         3686,
@@ -184,10 +183,10 @@
         3628,
         3680,
         3771,
-        3783
+        3783,
+        3790
       ],
       "labels": [
-        "16 Nov",
         "17 Nov",
         "18 Nov",
         "19 Nov",
@@ -200,7 +199,8 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "audusd": {
@@ -208,8 +208,8 @@
       "price": 0.66,
       "chg": -0.18,
       "cur": "USD",
-      "dayHigh": 0.6591,
-      "dayLow": 0.6581,
+      "dayHigh": 0.6593,
+      "dayLow": 0.6574,
       "series": [
         0.67,
         0.67,
@@ -240,7 +240,7 @@
         "2 Dec",
         "3 Dec",
         "4 Dec",
-        "6 Dec"
+        "7 Dec"
       ]
     },
     "vnm": {
@@ -285,11 +285,10 @@
     },
     "vnindex": {
       "symbol": "VN-INDEX",
-      "price": 1659.55,
-      "chg": 0.59,
+      "price": 1654.83,
+      "chg": -0.28,
       "cur": "PTS",
       "series": [
-        1736.89,
         1726.72,
         1703.01,
         1689.62,
@@ -302,10 +301,10 @@
         1676.07,
         1669.74,
         1649.74,
-        1659.55
+        1659.55,
+        1654.83
       ],
       "labels": [
-        "16 Nov",
         "17 Nov",
         "18 Nov",
         "19 Nov",
@@ -318,7 +317,8 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     }
   },
@@ -1925,11 +1925,11 @@
     },
     "CBA.AX": {
       "symbol": "CBA.AX",
-      "price": 176.74,
-      "chg": 0,
+      "price": 173.63,
+      "chg": -1.76,
       "cur": "AUD",
-      "dayHigh": 176.74,
-      "dayLow": 174,
+      "dayHigh": 176.13,
+      "dayLow": 172.7,
       "series": [
         170.88,
         171.63,
@@ -1944,7 +1944,7 @@
         172.95,
         174.92,
         176.74,
-        176.74
+        173.63
       ],
       "labels": [
         "17 Nov",
@@ -1960,16 +1960,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "BHP.AX": {
       "symbol": "BHP.AX",
-      "price": 57.09,
-      "chg": 0,
+      "price": 58,
+      "chg": 1.59,
       "cur": "AUD",
-      "dayHigh": 58.07,
-      "dayLow": 56.82,
+      "dayHigh": 58.42,
+      "dayLow": 57.72,
       "series": [
         54.34,
         52.34,
@@ -1984,7 +1984,7 @@
         56.27,
         57.41,
         57.09,
-        57.09
+        58
       ],
       "labels": [
         "17 Nov",
@@ -2000,16 +2000,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "CSL.AX": {
       "symbol": "CSL.AX",
-      "price": 196,
-      "chg": 0,
+      "price": 200.98,
+      "chg": 2.54,
       "cur": "AUD",
-      "dayHigh": 196.455,
-      "dayLow": 190.28,
+      "dayHigh": 201.75,
+      "dayLow": 198.36,
       "series": [
         199.38,
         199.85,
@@ -2024,7 +2024,7 @@
         207.61,
         190.2,
         196,
-        196
+        200.98
       ],
       "labels": [
         "17 Nov",
@@ -2040,16 +2040,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "MQG.AX": {
       "symbol": "MQG.AX",
-      "price": 244.13,
-      "chg": 0,
+      "price": 240.41,
+      "chg": -1.52,
       "cur": "AUD",
-      "dayHigh": 245.18,
-      "dayLow": 241,
+      "dayHigh": 243.82,
+      "dayLow": 239.85,
       "series": [
         230.52,
         224.92,
@@ -2064,7 +2064,7 @@
         240.2,
         244.75,
         244.13,
-        244.13
+        240.41
       ],
       "labels": [
         "17 Nov",
@@ -2080,16 +2080,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "NEM.AX": {
       "symbol": "NEM.AX",
-      "price": 166.4,
-      "chg": 0,
+      "price": 174.82,
+      "chg": 5.06,
       "cur": "AUD",
-      "dayHigh": 169.82,
-      "dayLow": 165.89,
+      "dayHigh": 177.13,
+      "dayLow": 173.05,
       "series": [
         160.59,
         153.27,
@@ -2104,7 +2104,7 @@
         161.14,
         164.6,
         166.4,
-        166.4
+        174.82
       ],
       "labels": [
         "17 Nov",
@@ -2120,16 +2120,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "RIO.AX": {
       "symbol": "RIO.AX",
-      "price": 148.67,
-      "chg": 0,
+      "price": 150.1,
+      "chg": 0.96,
       "cur": "AUD",
-      "dayHigh": 151.29,
-      "dayLow": 148.67,
+      "dayHigh": 151.275,
+      "dayLow": 149.35,
       "series": [
         140.72,
         135,
@@ -2144,7 +2144,7 @@
         147.19,
         148.73,
         148.67,
-        148.67
+        150.1
       ],
       "labels": [
         "17 Nov",
@@ -2160,16 +2160,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "XYZ.AX": {
       "symbol": "XYZ.AX",
-      "price": 117.79,
-      "chg": 0,
+      "price": 116.37,
+      "chg": -1.21,
       "cur": "AUD",
-      "dayHigh": 118.58,
-      "dayLow": 117.04,
+      "dayHigh": 117.79,
+      "dayLow": 116.03,
       "series": [
         118.83,
         119.07,
@@ -2184,7 +2184,7 @@
         118.75,
         121.33,
         117.79,
-        117.79
+        116.37
       ],
       "labels": [
         "17 Nov",
@@ -2200,16 +2200,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "WES.AX": {
       "symbol": "WES.AX",
-      "price": 79.23,
-      "chg": 0,
+      "price": 77.02,
+      "chg": -2.79,
       "cur": "AUD",
-      "dayHigh": 79.69,
-      "dayLow": 77.46,
+      "dayHigh": 79.2,
+      "dayLow": 76.85,
       "series": [
         78.18,
         77.51,
@@ -2224,7 +2224,7 @@
         78.39,
         78.29,
         79.23,
-        79.23
+        77.02
       ],
       "labels": [
         "17 Nov",
@@ -2240,16 +2240,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "HUB.AX": {
       "symbol": "HUB.AX",
-      "price": 73.19,
-      "chg": 0,
+      "price": 70.24,
+      "chg": -4.03,
       "cur": "AUD",
-      "dayHigh": 73.955,
-      "dayLow": 72.4,
+      "dayHigh": 73.7,
+      "dayLow": 70.11,
       "series": [
         74.25,
         72.98,
@@ -2264,7 +2264,7 @@
         73.44,
         71.98,
         73.19,
-        73.19
+        70.24
       ],
       "labels": [
         "17 Nov",
@@ -2280,16 +2280,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "NAB.AX": {
       "symbol": "NAB.AX",
-      "price": 38.57,
-      "chg": 0,
+      "price": 38.17,
+      "chg": -1.04,
       "cur": "AUD",
-      "dayHigh": 38.88,
-      "dayLow": 38.385,
+      "dayHigh": 38.65,
+      "dayLow": 37.945,
       "series": [
         37.04,
         36.72,
@@ -2304,7 +2304,7 @@
         37.61,
         38.76,
         38.57,
-        38.57
+        38.17
       ],
       "labels": [
         "17 Nov",
@@ -2320,16 +2320,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "ANZ.AX": {
       "symbol": "ANZ.AX",
-      "price": 41.09,
-      "chg": 0,
+      "price": 40.14,
+      "chg": -2.31,
       "cur": "AUD",
-      "dayHigh": 41.19,
-      "dayLow": 40.525,
+      "dayHigh": 41.04,
+      "dayLow": 40.02,
       "series": [
         39.02,
         39,
@@ -2344,7 +2344,7 @@
         40.15,
         40.75,
         41.09,
-        41.09
+        40.14
       ],
       "labels": [
         "17 Nov",
@@ -2360,16 +2360,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "WOW.AX": {
       "symbol": "WOW.AX",
-      "price": 42,
-      "chg": 0,
+      "price": 42.08,
+      "chg": 0.19,
       "cur": "AUD",
-      "dayHigh": 42.08,
-      "dayLow": 41.06,
+      "dayHigh": 42.46,
+      "dayLow": 41.76,
       "series": [
         41.99,
         42.25,
@@ -2384,7 +2384,7 @@
         42.38,
         42,
         42,
-        42
+        42.08
       ],
       "labels": [
         "17 Nov",
@@ -2400,16 +2400,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "WBC.AX": {
       "symbol": "WBC.AX",
-      "price": 37.72,
-      "chg": 0,
+      "price": 36.78,
+      "chg": -2.49,
       "cur": "AUD",
-      "dayHigh": 37.79,
-      "dayLow": 37.27,
+      "dayHigh": 37.75,
+      "dayLow": 36.66,
       "series": [
         36.82,
         36.76,
@@ -2424,7 +2424,7 @@
         36.79,
         37.51,
         37.72,
-        37.72
+        36.78
       ],
       "labels": [
         "17 Nov",
@@ -2440,16 +2440,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "RMD.AX": {
       "symbol": "RMD.AX",
-      "price": 35.78,
-      "chg": 0,
+      "price": 36.09,
+      "chg": 0.85,
       "cur": "AUD",
-      "dayHigh": 35.78,
-      "dayLow": 35.355,
+      "dayHigh": 36.28,
+      "dayLow": 36.02,
       "series": [
         35.5,
         36.41,
@@ -2464,7 +2464,7 @@
         35.6,
         35.44,
         35.78,
-        35.78
+        36.08
       ],
       "labels": [
         "17 Nov",
@@ -2480,16 +2480,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "WDS.AX": {
       "symbol": "WDS.AX",
-      "price": 33.58,
-      "chg": 0,
+      "price": 34.05,
+      "chg": 1.4,
       "cur": "AUD",
-      "dayHigh": 33.86,
-      "dayLow": 33.3,
+      "dayHigh": 34.12,
+      "dayLow": 33.39,
       "series": [
         30.79,
         30.19,
@@ -2504,7 +2504,7 @@
         33.66,
         33.9,
         33.58,
-        33.58
+        34.05
       ],
       "labels": [
         "17 Nov",
@@ -2520,16 +2520,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "GMG.AX": {
       "symbol": "GMG.AX",
-      "price": 28.58,
-      "chg": 0,
+      "price": 28.42,
+      "chg": -0.56,
       "cur": "AUD",
-      "dayHigh": 29.13,
-      "dayLow": 28.55,
+      "dayHigh": 28.78,
+      "dayLow": 28.37,
       "series": [
         28.67,
         28.02,
@@ -2544,7 +2544,7 @@
         28.34,
         28.87,
         28.58,
-        28.58
+        28.42
       ],
       "labels": [
         "17 Nov",
@@ -2560,16 +2560,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "QBE.AX": {
       "symbol": "QBE.AX",
-      "price": 28.9,
-      "chg": 0,
+      "price": 28.98,
+      "chg": 0.28,
       "cur": "AUD",
-      "dayHigh": 29.04,
-      "dayLow": 28.39,
+      "dayHigh": 29.17,
+      "dayLow": 28.89,
       "series": [
         26.47,
         26.27,
@@ -2584,7 +2584,7 @@
         28.12,
         28.31,
         28.9,
-        28.9
+        28.98
       ],
       "labels": [
         "17 Nov",
@@ -2600,16 +2600,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "FMG.AX": {
       "symbol": "FMG.AX",
-      "price": 14.51,
-      "chg": 0,
+      "price": 14.62,
+      "chg": 0.76,
       "cur": "AUD",
-      "dayHigh": 14.97,
-      "dayLow": 14.48,
+      "dayHigh": 14.68,
+      "dayLow": 14.55,
       "series": [
         13.49,
         13.16,
@@ -2624,7 +2624,7 @@
         14.37,
         14.8,
         14.51,
-        14.51
+        14.62
       ],
       "labels": [
         "17 Nov",
@@ -2640,16 +2640,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "TCL.AX": {
       "symbol": "TCL.AX",
-      "price": 15.29,
-      "chg": 0,
+      "price": 15.35,
+      "chg": 0.36,
       "cur": "AUD",
       "dayHigh": 15.38,
-      "dayLow": 14.96,
+      "dayLow": 15.24,
       "series": [
         15.26,
         15.05,
@@ -2664,7 +2664,7 @@
         15.01,
         15,
         15.29,
-        15.29
+        15.35
       ],
       "labels": [
         "17 Nov",
@@ -2680,16 +2680,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "TLS.AX": {
       "symbol": "TLS.AX",
-      "price": 5.26,
-      "chg": 0,
+      "price": 5.21,
+      "chg": -0.95,
       "cur": "AUD",
-      "dayHigh": 5.29,
-      "dayLow": 5.15,
+      "dayHigh": 5.26,
+      "dayLow": 5.19,
       "series": [
         5.15,
         5.23,
@@ -2704,7 +2704,7 @@
         5.27,
         5.19,
         5.26,
-        5.26
+        5.21
       ],
       "labels": [
         "17 Nov",
@@ -2720,16 +2720,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "VAS.AX": {
       "symbol": "VAS.AX",
-      "price": 113.48,
-      "chg": 0,
+      "price": 113.46,
+      "chg": -0.02,
       "cur": "AUD",
-      "dayHigh": 113.99,
-      "dayLow": 113.25,
+      "dayHigh": 114.05,
+      "dayLow": 113.28,
       "series": [
         109.36,
         108.2,
@@ -2744,7 +2744,7 @@
         112.3,
         113.08,
         113.48,
-        113.48
+        113.46
       ],
       "labels": [
         "17 Nov",
@@ -2760,16 +2760,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "VGS.AX": {
       "symbol": "VGS.AX",
-      "price": 165.06,
-      "chg": 0,
+      "price": 164.67,
+      "chg": -0.24,
       "cur": "AUD",
-      "dayHigh": 166.1,
-      "dayLow": 164.93,
+      "dayHigh": 165.49,
+      "dayLow": 164.34,
       "series": [
         162.19,
         163.14,
@@ -2784,7 +2784,7 @@
         164.71,
         166.05,
         165.06,
-        165.06
+        164.67
       ],
       "labels": [
         "17 Nov",
@@ -2800,16 +2800,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "A200.AX": {
       "symbol": "A200.AX",
-      "price": 153.51,
-      "chg": 0,
+      "price": 153.33,
+      "chg": -0.12,
       "cur": "AUD",
-      "dayHigh": 154.05,
-      "dayLow": 153.07,
+      "dayHigh": 154.17,
+      "dayLow": 153.12,
       "series": [
         147.76,
         146.27,
@@ -2824,7 +2824,7 @@
         151.92,
         152.86,
         153.51,
-        153.51
+        153.33
       ],
       "labels": [
         "17 Nov",
@@ -2840,16 +2840,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "VHY.AX": {
       "symbol": "VHY.AX",
-      "price": 87.52,
-      "chg": 0,
+      "price": 87.44,
+      "chg": -0.09,
       "cur": "AUD",
-      "dayHigh": 87.8,
-      "dayLow": 87.08,
+      "dayHigh": 87.72,
+      "dayLow": 87.18,
       "series": [
         84.25,
         83.51,
@@ -2864,7 +2864,7 @@
         86.8,
         87.14,
         87.52,
-        87.52
+        87.44
       ],
       "labels": [
         "17 Nov",
@@ -2880,16 +2880,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "STW.AX": {
       "symbol": "STW.AX",
-      "price": 82.11,
-      "chg": 0,
+      "price": 82.06,
+      "chg": -0.06,
       "cur": "AUD",
-      "dayHigh": 82.48,
-      "dayLow": 81.92,
+      "dayHigh": 82.5,
+      "dayLow": 81.95,
       "series": [
         79.13,
         78.73,
@@ -2904,7 +2904,7 @@
         81.29,
         81.81,
         82.11,
-        82.11
+        82.06
       ],
       "labels": [
         "17 Nov",
@@ -2920,7 +2920,7 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "IOZ.AX": {
@@ -2928,8 +2928,8 @@
       "price": 36.76,
       "chg": 0,
       "cur": "AUD",
-      "dayHigh": 36.94,
-      "dayLow": 36.69,
+      "dayHigh": 36.95,
+      "dayLow": 36.7,
       "series": [
         35.41,
         35.06,
@@ -2960,16 +2960,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "DHHF.AX": {
       "symbol": "DHHF.AX",
-      "price": 42.66,
-      "chg": 0,
+      "price": 42.55,
+      "chg": -0.26,
       "cur": "AUD",
-      "dayHigh": 42.93,
-      "dayLow": 42.64,
+      "dayHigh": 42.77,
+      "dayLow": 42.48,
       "series": [
         41.42,
         41.44,
@@ -2984,7 +2984,7 @@
         42.44,
         42.72,
         42.66,
-        42.66
+        42.55
       ],
       "labels": [
         "17 Nov",
@@ -3000,16 +3000,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "VDHG.AX": {
       "symbol": "VDHG.AX",
-      "price": 77.35,
-      "chg": 0,
+      "price": 77.15,
+      "chg": -0.26,
       "cur": "AUD",
-      "dayHigh": 77.74,
-      "dayLow": 77.3,
+      "dayHigh": 77.49,
+      "dayLow": 77.05,
       "series": [
         75.56,
         75.43,
@@ -3024,7 +3024,7 @@
         76.95,
         77.5,
         77.35,
-        77.35
+        77.15
       ],
       "labels": [
         "17 Nov",
@@ -3040,16 +3040,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "IVV.AX": {
       "symbol": "IVV.AX",
-      "price": 73.96,
-      "chg": 0,
+      "price": 73.66,
+      "chg": -0.41,
       "cur": "AUD",
-      "dayHigh": 74.5,
-      "dayLow": 73.88,
+      "dayHigh": 74.03,
+      "dayLow": 73.48,
       "series": [
         72.8,
         73.4,
@@ -3064,7 +3064,7 @@
         74.09,
         74.58,
         73.96,
-        73.96
+        73.66
       ],
       "labels": [
         "17 Nov",
@@ -3080,16 +3080,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "NDQ.AX": {
       "symbol": "NDQ.AX",
-      "price": 59.59,
-      "chg": 0,
+      "price": 59.18,
+      "chg": -0.69,
       "cur": "AUD",
-      "dayHigh": 60.83,
-      "dayLow": 59.54,
+      "dayHigh": 59.77,
+      "dayLow": 58.78,
       "series": [
         58.6,
         59.6,
@@ -3104,7 +3104,7 @@
         59.83,
         60.49,
         59.59,
-        59.59
+        59.18
       ],
       "labels": [
         "17 Nov",
@@ -3120,16 +3120,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "BGBL.AX": {
       "symbol": "BGBL.AX",
-      "price": 87.68,
-      "chg": 0,
+      "price": 87.43,
+      "chg": -0.29,
       "cur": "AUD",
-      "dayHigh": 88.31,
-      "dayLow": 87.6,
+      "dayHigh": 87.84,
+      "dayLow": 87.23,
       "series": [
         86.21,
         86.65,
@@ -3144,7 +3144,7 @@
         87.59,
         88.18,
         87.68,
-        87.68
+        87.43
       ],
       "labels": [
         "17 Nov",
@@ -3160,16 +3160,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "HACK.AX": {
       "symbol": "HACK.AX",
-      "price": 21,
-      "chg": 0,
+      "price": 21.67,
+      "chg": 3.19,
       "cur": "AUD",
-      "dayHigh": 21.49,
-      "dayLow": 21,
+      "dayHigh": 21.77,
+      "dayLow": 21.41,
       "series": [
         17.46,
         18.78,
@@ -3184,7 +3184,7 @@
         19.25,
         19.95,
         21,
-        21
+        21.67
       ],
       "labels": [
         "17 Nov",
@@ -3200,16 +3200,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "IHOO.AX": {
       "symbol": "IHOO.AX",
-      "price": 231.69,
-      "chg": 0,
+      "price": 228.65,
+      "chg": -1.31,
       "cur": "AUD",
-      "dayHigh": 234.1,
-      "dayLow": 231.35,
+      "dayHigh": 230.1,
+      "dayLow": 228.02,
       "series": [
         234.85,
         234.46,
@@ -3224,7 +3224,7 @@
         234.81,
         234.88,
         231.69,
-        231.69
+        228.65
       ],
       "labels": [
         "17 Nov",
@@ -3240,16 +3240,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "BUGG.AX": {
       "symbol": "BUGG.AX",
-      "price": 19.92,
-      "chg": 0,
+      "price": 20.67,
+      "chg": 3.77,
       "cur": "AUD",
-      "dayHigh": 20.36,
-      "dayLow": 19.88,
+      "dayHigh": 21.25,
+      "dayLow": 20.49,
       "series": [
         15.14,
         16.73,
@@ -3264,7 +3264,7 @@
         17.6,
         18.39,
         19.92,
-        19.92
+        20.67
       ],
       "labels": [
         "17 Nov",
@@ -3280,16 +3280,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "EMKT.AX": {
       "symbol": "EMKT.AX",
-      "price": 33.74,
-      "chg": 0,
+      "price": 33.3,
+      "chg": -1.3,
       "cur": "AUD",
-      "dayHigh": 34.92,
-      "dayLow": 33.65,
+      "dayHigh": 33.77,
+      "dayLow": 32.92,
       "series": [
         32.68,
         32.25,
@@ -3304,7 +3304,7 @@
         33.82,
         34.31,
         33.74,
-        33.74
+        33.3
       ],
       "labels": [
         "17 Nov",
@@ -3320,7 +3320,7 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "AAA.AX": {
@@ -3329,7 +3329,7 @@
       "chg": 0,
       "cur": "AUD",
       "dayHigh": 50.1,
-      "dayLow": 50.08,
+      "dayLow": 50.09,
       "series": [
         50.17,
         50.19,
@@ -3360,16 +3360,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "VDGR.AX": {
       "symbol": "VDGR.AX",
-      "price": 68.71,
-      "chg": 0,
+      "price": 68.64,
+      "chg": -0.1,
       "cur": "AUD",
-      "dayHigh": 68.99,
-      "dayLow": 68.71,
+      "dayHigh": 68.92,
+      "dayLow": 68.57,
       "series": [
         67.39,
         67.34,
@@ -3384,7 +3384,7 @@
         68.39,
         68.85,
         68.71,
-        68.71
+        68.64
       ],
       "labels": [
         "17 Nov",
@@ -3400,16 +3400,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "HVST.AX": {
       "symbol": "HVST.AX",
-      "price": 13.55,
-      "chg": 0,
+      "price": 13.52,
+      "chg": -0.22,
       "cur": "AUD",
       "dayHigh": 13.58,
-      "dayLow": 13.48,
+      "dayLow": 13.2,
       "series": [
         13.18,
         12.96,
@@ -3424,7 +3424,7 @@
         13.41,
         13.46,
         13.55,
-        13.55
+        13.52
       ],
       "labels": [
         "17 Nov",
@@ -3440,16 +3440,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "SYI.AX": {
       "symbol": "SYI.AX",
-      "price": 34.68,
-      "chg": 0,
+      "price": 34.58,
+      "chg": -0.29,
       "cur": "AUD",
-      "dayHigh": 34.77,
-      "dayLow": 34.41,
+      "dayHigh": 34.71,
+      "dayLow": 34.5,
       "series": [
         33.04,
         32.87,
@@ -3464,7 +3464,7 @@
         34.31,
         34.42,
         34.68,
-        34.68
+        34.58
       ],
       "labels": [
         "17 Nov",
@@ -3480,16 +3480,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "GOLD.AX": {
       "symbol": "GOLD.AX",
-      "price": 50.81,
-      "chg": 0,
+      "price": 52.27,
+      "chg": 2.87,
       "cur": "AUD",
-      "dayHigh": 51.79,
-      "dayLow": 50.81,
+      "dayHigh": 53,
+      "dayLow": 52.16,
       "series": [
         51.41,
         51,
@@ -3504,7 +3504,7 @@
         49.6,
         50.42,
         50.81,
-        50.81
+        52.27
       ],
       "labels": [
         "17 Nov",
@@ -3520,18 +3520,17 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "7 Dec"
       ]
     },
     "VIC.VN": {
       "symbol": "VIC.VN",
-      "price": 236000,
-      "chg": 0,
+      "price": 234700,
+      "chg": -0.55,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 235600,
+      "dayLow": 233000,
       "series": [
-        248000,
         245000,
         240000,
         241900,
@@ -3544,10 +3543,10 @@
         237000,
         237700,
         236000,
-        236000
+        236000,
+        234700
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3560,18 +3559,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "MCH.VN": {
       "symbol": "MCH.VN",
-      "price": 133000,
-      "chg": 3.91,
+      "price": 129000,
+      "chg": -3.01,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 131500,
+      "dayLow": 128100,
       "series": [
-        131800,
         132200,
         132300,
         132000,
@@ -3584,10 +3583,10 @@
         130000,
         129300,
         128000,
-        133000
+        133000,
+        129000
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3600,18 +3599,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "GAS.VN": {
       "symbol": "GAS.VN",
-      "price": 72000,
-      "chg": 1.55,
+      "price": 71600,
+      "chg": -0.56,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 72600,
+      "dayLow": 71400,
       "series": [
-        70000,
         69900,
         69300,
         70500,
@@ -3624,10 +3623,10 @@
         72000,
         72100,
         70900,
-        72000
+        72000,
+        71600
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3640,18 +3639,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "MSN.VN": {
       "symbol": "MSN.VN",
-      "price": 67600,
-      "chg": 0.9,
+      "price": 67400,
+      "chg": -0.3,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 67600,
+      "dayLow": 67100,
       "series": [
-        71700,
         70700,
         70100,
         69900,
@@ -3664,10 +3663,10 @@
         69500,
         68200,
         67000,
-        67600
+        67600,
+        67400
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3680,18 +3679,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "VHM.VN": {
       "symbol": "VHM.VN",
-      "price": 55000,
-      "chg": 0,
+      "price": 52800,
+      "chg": -4,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 54700,
+      "dayLow": 52600,
       "series": [
-        61800,
         60800,
         60400,
         60400,
@@ -3704,10 +3703,10 @@
         59000,
         59000,
         55000,
-        55000
+        55000,
+        52800
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3720,18 +3719,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "VCB.VN": {
       "symbol": "VCB.VN",
-      "price": 49800,
-      "chg": 1.22,
+      "price": 49950,
+      "chg": 0.3,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 50600,
+      "dayLow": 49800,
       "series": [
-        52100,
         50800,
         50800,
         50200,
@@ -3744,10 +3743,10 @@
         50300,
         49500,
         49200,
-        49800
+        49800,
+        49950
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3760,18 +3759,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "FPT.VN": {
       "symbol": "FPT.VN",
-      "price": 46800,
-      "chg": 2.63,
+      "price": 46900,
+      "chg": 0.21,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 47150,
+      "dayLow": 46550,
       "series": [
-        48500,
         46950,
         45700,
         45000,
@@ -3784,10 +3783,10 @@
         45600,
         45100,
         45600,
-        46800
+        46800,
+        46900
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3800,18 +3799,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "CTG.VN": {
       "symbol": "CTG.VN",
-      "price": 30100,
-      "chg": 0.17,
+      "price": 30000,
+      "chg": -0.33,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 30150,
+      "dayLow": 29900,
       "series": [
-        30950,
         30500,
         30000,
         30100,
@@ -3824,10 +3823,10 @@
         30300,
         30350,
         30050,
-        30100
+        30100,
+        30000
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3840,18 +3839,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "BID.VN": {
       "symbol": "BID.VN",
-      "price": 29900,
-      "chg": 1.01,
+      "price": 29650,
+      "chg": -0.84,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 30150,
+      "dayLow": 29500,
       "series": [
-        31000,
         30400,
         30550,
         30050,
@@ -3864,10 +3863,10 @@
         30200,
         29900,
         29600,
-        29900
+        29900,
+        29650
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3880,18 +3879,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "HDB.VN": {
       "symbol": "HDB.VN",
-      "price": 21100,
-      "chg": 0.48,
+      "price": 20950,
+      "chg": -0.71,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 21050,
+      "dayLow": 20700,
       "series": [
-        22400,
         22250,
         22150,
         21800,
@@ -3904,10 +3903,10 @@
         21350,
         21200,
         21000,
-        21100
+        21100,
+        20950
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3920,18 +3919,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "TCB.VN": {
       "symbol": "TCB.VN",
-      "price": 21400,
-      "chg": 1.9,
+      "price": 21300,
+      "chg": -0.47,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 21350,
+      "dayLow": 21000,
       "series": [
-        21150,
         20750,
         20600,
         21200,
@@ -3944,10 +3943,10 @@
         21600,
         21200,
         21000,
-        21400
+        21400,
+        21300
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -3960,18 +3959,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "VPB.VN": {
       "symbol": "VPB.VN",
-      "price": 20350,
-      "chg": 0.74,
+      "price": 20200,
+      "chg": -0.74,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 20450,
+      "dayLow": 20050,
       "series": [
-        21600,
         21000,
         20900,
         20500,
@@ -3984,10 +3983,10 @@
         20700,
         20100,
         20200,
-        20350
+        20350,
+        20200
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4000,18 +3999,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "HPG.VN": {
       "symbol": "HPG.VN",
-      "price": 20000,
-      "chg": -0.5,
+      "price": 20050,
+      "chg": 0.25,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 20100,
+      "dayLow": 19900,
       "series": [
-        21000,
         20450,
         20450,
         20450,
@@ -4024,10 +4023,10 @@
         20300,
         20050,
         20100,
-        20000
+        20000,
+        20050
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4040,18 +4039,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "MBB.VN": {
       "symbol": "MBB.VN",
-      "price": 18500,
-      "chg": 0.82,
+      "price": 18400,
+      "chg": -0.54,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 18450,
+      "dayLow": 18250,
       "series": [
-        18950,
         18800,
         18700,
         18250,
@@ -4064,10 +4063,10 @@
         18700,
         18550,
         18350,
-        18500
+        18500,
+        18400
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4080,18 +4079,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "PNJ.VN": {
       "symbol": "PNJ.VN",
-      "price": 11750,
-      "chg": -3.29,
+      "price": 11800,
+      "chg": 0.43,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 12000,
+      "dayLow": 11650,
       "series": [
-        14400,
         13700,
         13800,
         13500,
@@ -4104,10 +4103,10 @@
         12350,
         12400,
         12150,
-        11750
+        11750,
+        11800
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4120,18 +4119,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "MWG.VN": {
       "symbol": "MWG.VN",
-      "price": 69100,
-      "chg": 2.37,
+      "price": 68600,
+      "chg": -0.72,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 69400,
+      "dayLow": 68500,
       "series": [
-        73000,
         72600,
         72100,
         71700,
@@ -4144,10 +4143,10 @@
         69300,
         68700,
         67500,
-        69100
+        69100,
+        68600
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4160,18 +4159,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "SSI.VN": {
       "symbol": "SSI.VN",
-      "price": 18800,
-      "chg": 0.27,
+      "price": 18700,
+      "chg": -0.53,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 18850,
+      "dayLow": 18650,
       "series": [
-        19850,
         19550,
         19550,
         20000,
@@ -4184,10 +4183,10 @@
         19250,
         18950,
         18750,
-        18800
+        18800,
+        18700
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4200,18 +4199,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "STB.VN": {
       "symbol": "STB.VN",
-      "price": 70800,
-      "chg": 1.87,
+      "price": 73200,
+      "chg": 3.39,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 73200,
+      "dayLow": 69800,
       "series": [
-        72000,
         70200,
         69000,
         70800,
@@ -4224,10 +4223,10 @@
         71400,
         71500,
         69500,
-        70800
+        70800,
+        73200
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4240,18 +4239,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "ACB.VN": {
       "symbol": "ACB.VN",
-      "price": 20100,
-      "chg": 1.26,
+      "price": 20000,
+      "chg": -0.5,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 20050,
+      "dayLow": 19950,
       "series": [
-        20350,
         20250,
         20050,
         19600,
@@ -4264,10 +4263,10 @@
         19800,
         20350,
         19850,
-        20100
+        20100,
+        20000
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4280,18 +4279,18 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "VNM.VN": {
       "symbol": "VNM.VN",
-      "price": 54500,
-      "chg": -1.27,
+      "price": 55100,
+      "chg": 1.1,
       "cur": "VND",
-      "dayHigh": 0,
-      "dayLow": 0,
+      "dayHigh": 55200,
+      "dayLow": 54200,
       "series": [
-        53200,
         52000,
         51100,
         51400,
@@ -4304,10 +4303,10 @@
         54000,
         54300,
         55200,
-        54500
+        54500,
+        55100
       ],
       "labels": [
-        "17 Nov",
         "18 Nov",
         "19 Nov",
         "20 Nov",
@@ -4320,16 +4319,16 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     },
     "VN-INDEX": {
       "symbol": "VN-INDEX",
-      "price": 1659.55,
-      "chg": 0.59,
+      "price": 1654.83,
+      "chg": -0.28,
       "cur": "PTS",
       "series": [
-        1736.89,
         1726.72,
         1703.01,
         1689.62,
@@ -4342,10 +4341,10 @@
         1676.07,
         1669.74,
         1649.74,
-        1659.55
+        1659.55,
+        1654.83
       ],
       "labels": [
-        "16 Nov",
         "17 Nov",
         "18 Nov",
         "19 Nov",
@@ -4358,7 +4357,8 @@
         "1 Dec",
         "2 Dec",
         "3 Dec",
-        "4 Dec"
+        "4 Dec",
+        "7 Dec"
       ]
     }
   },
@@ -4369,12 +4369,11 @@
         "symbol": "BTC",
         "name": "Bitcoin",
         "image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
-        "price": 45792,
-        "change24h": 5.49238,
-        "change7d": -22.7506,
-        "mcap": 920608296301,
+        "price": 47171,
+        "change24h": 6.84897,
+        "change7d": -21.913,
+        "mcap": 949132355655,
         "sparkline": [
-          58943.17186537033,
           60499.7638739983,
           60922.76002272689,
           60988.68897906901,
@@ -4397,7 +4396,8 @@
           43612.39652090186,
           44121.40617594242,
           44568.96592630187,
-          46396.76840213511
+          46396.76840213511,
+          46496.95114972535
         ]
       },
       {
@@ -4405,12 +4405,11 @@
         "symbol": "ETH",
         "name": "Ethereum",
         "image": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
-        "price": 1428.25,
-        "change24h": 7.07885,
-        "change7d": -13.4722,
-        "mcap": 174553743042,
+        "price": 1467.6,
+        "change24h": 5.36274,
+        "change7d": -12.1485,
+        "mcap": 179459901018,
         "sparkline": [
-          1645.252524242009,
           1704.2005737264692,
           1702.1545383613975,
           1698.3821755832755,
@@ -4433,7 +4432,8 @@
           1337.894657680374,
           1391.3077359062434,
           1406.7743795086428,
-          1435.2647301116444
+          1435.2647301116444,
+          1439.6263787143557
         ]
       },
       {
@@ -4441,12 +4441,11 @@
         "symbol": "USDT",
         "name": "Tether",
         "image": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
-        "price": 0.999315,
-        "change24h": 0.01024,
-        "change7d": -0.009,
-        "mcap": 172554546162,
+        "price": 0.999378,
+        "change24h": 0.02271,
+        "change7d": 0.0044,
+        "mcap": 172571317991,
         "sparkline": [
-          0.998953790517827,
           0.9990080374753522,
           0.9991734865650624,
           0.999246539104725,
@@ -4469,7 +4468,8 @@
           0.999059534805742,
           0.9991550759202494,
           0.9992305280057491,
-          0.9992352089235823
+          0.9992352089235823,
+          0.9993133747921054
         ]
       },
       {
@@ -4477,12 +4477,11 @@
         "symbol": "USDC",
         "name": "USDC",
         "image": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
-        "price": 0.999667,
-        "change24h": 0.00063,
-        "change7d": 0.0031,
-        "mcap": 68820830366,
+        "price": 0.99971,
+        "change24h": 0.01848,
+        "change7d": 0.0085,
+        "mcap": 68843833513,
         "sparkline": [
-          0.9994887342870733,
           0.9994699482883778,
           0.999556802177024,
           0.9995900814557274,
@@ -4505,7 +4504,8 @@
           0.9995274455932481,
           0.9995441055782128,
           0.999554777706573,
-          0.9996314575879012
+          0.9996314575879012,
+          0.9996789815134395
         ]
       },
       {
@@ -4513,12 +4513,11 @@
         "symbol": "BNB",
         "name": "BNB",
         "image": "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
-        "price": 455.72,
-        "change24h": 6.8983,
-        "change7d": -17.233,
-        "mcap": 59915778557,
+        "price": 459.98,
+        "change24h": 4.74101,
+        "change7d": -17.5756,
+        "mcap": 60487699966,
         "sparkline": [
-          550.6758164848524,
           565.3092827286841,
           563.7770963061345,
           562.6070885359686,
@@ -4541,7 +4540,8 @@
           427.835992541979,
           438.6154221056821,
           442.66625048159153,
-          456.30499766496354
+          456.30499766496354,
+          460.61634221885794
         ]
       },
       {
@@ -4549,12 +4549,11 @@
         "symbol": "XRP",
         "name": "XRP",
         "image": "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
-        "price": 0.766698,
-        "change24h": 4.23989,
-        "change7d": -18.0894,
-        "mcap": 48677968640,
+        "price": 0.7769,
+        "change24h": 4.51574,
+        "change7d": -17.5466,
+        "mcap": 49340682820,
         "sparkline": [
-          0.933408837107579,
           0.9561134983384294,
           0.9576775668293371,
           0.9562539938532951,
@@ -4577,7 +4576,8 @@
           0.7414984806664227,
           0.7428031201025616,
           0.7466943021243652,
-          0.7778700454425022
+          0.7778700454425022,
+          0.772802810485361
         ]
       },
       {
@@ -4585,12 +4585,11 @@
         "symbol": "SOL",
         "name": "Solana",
         "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
-        "price": 61.11,
-        "change24h": 7.80654,
-        "change7d": -14.4035,
-        "mcap": 36225293220,
+        "price": 61.41,
+        "change24h": 3.63555,
+        "change7d": -14.492,
+        "mcap": 36459657265,
         "sparkline": [
-          71.37035811096756,
           73.84498870159273,
           73.39430195146183,
           73.39387142791713,
@@ -4613,7 +4612,8 @@
           57.1706360335156,
           59.153961473891776,
           59.384313113082996,
-          61.69480957427488
+          61.69480957427488,
+          61.527147495369825
         ]
       },
       {
@@ -4622,9 +4622,9 @@
         "name": "Figure Heloc",
         "image": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
         "price": 1.022,
-        "change24h": -3.98352,
-        "change7d": -3.7914,
-        "mcap": 28364397942,
+        "change24h": -4.01185,
+        "change7d": -3.8019,
+        "mcap": 28361519020,
         "sparkline": [
           1.0759796515062232,
           1.0651440754249133,
@@ -4647,7 +4647,8 @@
           1.0426068228902723,
           1.0392492983138606,
           1.0647354449759792,
-          1.0646516175108134
+          1.0646516175108134,
+          1.0220524728127083
         ]
       },
       {
@@ -4655,12 +4656,11 @@
         "symbol": "TRX",
         "name": "TRON",
         "image": "https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311",
-        "price": 0.262898,
-        "change24h": 3.06835,
-        "change7d": -11.974,
-        "mcap": 24991792364,
+        "price": 0.26385,
+        "change24h": 2.45644,
+        "change7d": -11.4812,
+        "mcap": 25085502580,
         "sparkline": [
-          0.29425068015377315,
           0.2882271621998546,
           0.28980968924014733,
           0.28961889505177196,
@@ -4683,7 +4683,8 @@
           0.2555767445475954,
           0.25751619960725297,
           0.2589736972735794,
-          0.2627218295341525
+          0.2627218295341525,
+          0.26325057197275514
         ]
       },
       {
@@ -4691,12 +4692,11 @@
         "symbol": "HYPE",
         "name": "Hyperliquid",
         "image": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
-        "price": 62.26,
-        "change24h": 4.90012,
-        "change7d": -3.4823,
-        "mcap": 14791617942,
+        "price": 61.71,
+        "change24h": 1.32817,
+        "change7d": -6.7914,
+        "mcap": 14656240185,
         "sparkline": [
-          65.72088216800503,
           69.2655171105642,
           69.36645852343054,
           69.62318328353716,
@@ -4719,7 +4719,8 @@
           59.97761475228631,
           60.94272605194744,
           61.42740992786023,
-          61.689292978817086
+          61.689292978817086,
+          63.04021333541725
         ]
       },
       {
@@ -4727,12 +4728,11 @@
         "symbol": "ZEC",
         "name": "Zcash",
         "image": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
-        "price": 827.27,
-        "change24h": -2.92193,
-        "change7d": 9.6698,
-        "mcap": 14140662360,
+        "price": 803.14,
+        "change24h": -3.03151,
+        "change7d": 4.7531,
+        "mcap": 13718173682,
         "sparkline": [
-          790.5947201717111,
           849.2897922446398,
           836.6620926350281,
           846.5952758109364,
@@ -4755,7 +4755,8 @@
           852.5025028596467,
           825.7466826341279,
           810.1940102752717,
-          826.4439411066853
+          826.4439411066853,
+          814.379457302326
         ]
       },
       {
@@ -4763,12 +4764,11 @@
         "symbol": "LEO",
         "name": "LEO Token",
         "image": "https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607",
-        "price": 8.89,
-        "change24h": 0.46911,
-        "change7d": -3.0348,
-        "mcap": 8178791125,
+        "price": 8.96,
+        "change24h": 0.28826,
+        "change7d": -2.2628,
+        "mcap": 8242724833,
         "sparkline": [
-          9.166600766300158,
           9.324767937420164,
           9.333699143933195,
           9.3381413694361,
@@ -4791,15 +4791,16 @@
           8.852773478978749,
           8.931822882028587,
           8.993502938024982,
-          8.949423259149196
+          8.949423259149196,
+          8.893491767072268
         ]
       }
     ],
     "global": {
-      "totalMcapUsd": 1719811917392.023,
-      "mcapChange24h": 1.606638797778979,
-      "btcDominance": 53.60397796577661,
-      "ethDominance": 10.142549407451128
+      "totalMcapUsd": 1753151921491.5583,
+      "mcapChange24h": 1.862483849001487,
+      "btcDominance": 54.044534590382796,
+      "ethDominance": 10.218938161428424
     }
   },
   "news": {
@@ -4809,13 +4810,117 @@
         "catLabel": "AI & Tech",
         "impact": "Tech",
         "impactColor": "sky",
-        "title": "ASX eyes gains, tech stocks slump in US; Wall Street to start 23-hour trading",
-        "summary": "Sharp drops for stocks tied to the artificial intelligence industry on Friday wiped out Wall Street’s gains for the week.",
+        "title": "McLaren eyes downstream riches with new processing tech",
+        "summary": "McLaren Minerals is trialling new leaching tech at its huge WA titanium project, looking to unlock high-value critical minerals and boost project…",
         "source": "SMH Business",
-        "publishedAt": "2026-12-06T22:03:23.000Z",
-        "date": "07 Dec, 09:03 AEDT",
-        "url": "https://www.smh.com.au/business/markets/asx-eyes-gains-tech-stocks-weigh-down-wall-street-20261207-p61k96.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.1491%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_73%2C$y_41/t_crop_custom/q_86%2Cf_auto/d6cf3b2915ee8577bdac25b92ff27fe71300ac12"
+        "publishedAt": "2026-12-07T03:58:57.000Z",
+        "date": "07 Dec, 14:58 AEDT",
+        "url": "https://www.smh.com.au/business/companies/mclaren-eyes-downstream-riches-with-new-processing-tech-20261207-p61kgu.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_0.7354%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_81/t_crop_custom/q_86%2Cf_auto/e72be24990bb80a4fb6b27777636110a169835a62f889f700295d4a3a839bf95"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "New 23-hour-a-day Wall Street trading kicks off in Asia",
+        "summary": "It is now easier for investors in key Asian financial hubs to trade US shares during their own working day.",
+        "source": "BBC Business",
+        "publishedAt": "2026-12-07T03:47:59.000Z",
+        "date": "07 Dec, 14:47 AEDT",
+        "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
+        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7dff/live/17848fb0-f1ee-11f1-8a6a-99a06e0f920d.png"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Rich Pilbara manganese bands put direct shipping in play for Mango",
+        "summary": "Mango Metals unveiled preliminary CSIRO scan grades of up to 62.2 per cent manganese at its Area 42 deposit in WA, pointing to potential premium DSO and…",
+        "source": "SMH Business",
+        "publishedAt": "2026-12-07T03:06:09.000Z",
+        "date": "07 Dec, 14:06 AEDT",
+        "url": "https://www.smh.com.au/business/companies/rich-pilbara-manganese-bands-put-direct-shipping-in-play-for-mango-20261207-p61kfy.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_0.7354%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_109/t_crop_custom/q_86%2Cf_auto/a465bbfc7d27aa7138efc992ae53597cb1e10da55a0af9d307547566e6c77668"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Five-metal bounty opens new growth avenues for Orbit in NSW",
+        "summary": "Orbit Resources has landed 30.8m at 3.13g/t gold equivalent at Lewis Ponds in NSW, with final assays also revealing fresh growth potential outside its…",
+        "source": "SMH Business",
+        "publishedAt": "2026-12-07T02:13:54.000Z",
+        "date": "07 Dec, 13:13 AEDT",
+        "url": "https://www.smh.com.au/business/companies/five-metal-bounty-opens-new-growth-avenues-for-orbit-in-nsw-20261207-p61kf8.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_0.7354%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_95/t_crop_custom/q_86%2Cf_auto/1fa2395f71f08dc0edbe8fb8c035e7cfb065293d58bf388768f19c7e9be6da41"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "WA chips in $100k as Dalaroo saddles up for deeper Gascoyne gold hunt",
+        "summary": "A $100,000 WA grant will help Dalaroo Metals drill beneath shallow gold hits at Goodbody West, where fresh access will give the drill bit a better angle…",
+        "source": "SMH Business",
+        "publishedAt": "2026-12-07T02:06:44.000Z",
+        "date": "07 Dec, 13:06 AEDT",
+        "url": "https://www.smh.com.au/business/companies/wa-chips-in-100k-as-dalaroo-saddles-up-for-deeper-gascoyne-gold-hunt-20261207-p61kf4.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_1%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_19%2C$y_41/t_crop_custom/q_86%2Cf_auto/56eec03eb0748e6d791b10bcd0f80dea3ebf80bd78c05bb510b2cc4954fd999d"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Woolworths customer data allegedly published in dark web ad after hack",
+        "summary": "The supermarket giant’s loyalty portal remains disabled after cyber criminals accessed 14 million customers’ data last week.",
+        "source": "SMH Business",
+        "publishedAt": "2026-12-07T01:56:29.000Z",
+        "date": "07 Dec, 12:56 AEDT",
+        "url": "https://www.smh.com.au/business/companies/woolworths-customer-data-allegedly-published-in-dark-web-ad-after-hack-20261207-p61kek.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "image": "https://static.ffx.io/images/$zoom_0.1765%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Cf_auto/18eb831948f07ee8674946e2a81ea113aa28825e"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "China’s $3 trillion succession-planning test for Beijing’s ‘common prosperity’",
+        "summary": "Modern China's first generation of entrepreneurs face a business transition test.",
+        "source": "CNBC Markets",
+        "publishedAt": "2026-12-07T00:52:54.000Z",
+        "date": "07 Dec, 11:52 AEDT",
+        "url": "https://www.cnbc.com/2026/12/07/china-wealth-succession-common-prosperity.html",
+        "image": "https://image.cnbcfm.com/api/v1/image/108563174-1796283613464-gettyimages-2256640969-Exchange_Rate.jpeg?v=1796283704&w=1920&h=1080"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Will more budget airlines go bankrupt and ticket prices go up?",
+        "summary": "Airlines are struggling with a deep and sustained rise in fuel costs triggered by the Middle East conflict.",
+        "source": "BBC Business",
+        "publishedAt": "2026-12-07T00:05:38.000Z",
+        "date": "07 Dec, 11:05 AEDT",
+        "url": "https://www.bbc.co.uk/news/articles/cklyew7pg22go?at_medium=RSS&at_campaign=rss",
+        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/77df/live/530b81d0-f165-11f1-8477-69f8b8f099c0.jpg"
+      },
+      {
+        "cat": "politics",
+        "catLabel": "Policy & Trade",
+        "impact": "Watch",
+        "impactColor": "rose",
+        "title": "Dodging rounds and ditching impulse buys – three ways to save in December",
+        "summary": "Sticking to a budget doesn't mean missing out and three experts share their tips on how to keep your spending in check.",
+        "source": "BBC Business",
+        "publishedAt": "2026-12-07T00:05:33.000Z",
+        "date": "07 Dec, 11:05 AEDT",
+        "url": "https://www.bbc.co.uk/news/articles/cm5y1qvxlvedo?at_medium=RSS&at_campaign=rss",
+        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c044/live/59b54cc0-ee34-11f1-9d3a-1beaa81e5006.jpg"
       },
       {
         "cat": "global",
@@ -4831,17 +4936,17 @@
         "image": "https://static01.nyt.com/images/2026/12/06/multimedia/06biz-kohls-rebound-fchp/06biz-kohls-rebound-fchp-mediumSquareAt3X.jpg"
       },
       {
-        "cat": "rates",
-        "catLabel": "Rates & Macro",
-        "impact": "Macro",
-        "impactColor": "amber",
-        "title": "Housing won’t have a V-shaped recovery, and that’s OK",
-        "summary": "Even if the Reserve Bank eventually cuts interest rates next year, economists say we shouldn’t expect the housing market to come roaring back.",
-        "source": "SMH Business",
-        "publishedAt": "2026-12-06T18:00:00.000Z",
-        "date": "07 Dec, 05:00 AEDT",
-        "url": "https://www.smh.com.au/business/the-economy/housing-won-t-have-a-v-shaped-recovery-and-that-s-ok-20261207-p61jq5.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.1902%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_41/t_crop_custom/q_86%2Cf_jpg/fea0826c47433f01b2d73a93f4b4eadffaa85bfc"
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "The powerful figures and detail behind Man City deception - over 958 pages",
+        "summary": "BBC Sport looks at the key points from the 958-page judgement of an independent commission into Man City's financial breaches.",
+        "source": "BBC Business",
+        "publishedAt": "2026-12-06T18:46:09.000Z",
+        "date": "07 Dec, 05:46 AEDT",
+        "url": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss",
+        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c1fe/live/03b2f6a0-f1b9-11f1-99b6-a35a62fa4264.jpg"
       },
       {
         "cat": "ai",
@@ -4870,19 +4975,6 @@
         "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ade9/live/391968f0-f16a-11f1-99b6-a35a62fa4264.jpg"
       },
       {
-        "cat": "politics",
-        "catLabel": "Policy & Trade",
-        "impact": "Watch",
-        "impactColor": "rose",
-        "title": "Australia leads the world on home batteries. Budget cuts could kill the boom",
-        "summary": "Industry leaders warn cutting battery subsidies threatens to block hundreds of thousands of households from power bill savings at the worst possible time.",
-        "source": "SMH Business",
-        "publishedAt": "2026-12-06T13:00:00.000Z",
-        "date": "07 Dec, 24:00 AEDT",
-        "url": "https://www.smh.com.au/business/consumer-affairs/australia-leads-the-world-on-home-batteries-budget-cuts-could-kill-the-boom-20261207-p61k53.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.2417%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Cf_auto/d77368131e994ee133a08f9924f33b0d4d7a6e51"
-      },
-      {
         "cat": "global",
         "catLabel": "Markets & Global",
         "impact": "Live",
@@ -4894,19 +4986,6 @@
         "date": "06 Dec, 23:12 AEDT",
         "url": "https://www.nytimes.com/2026/12/06/business/retirement-illness-cystic-fibrosis.html",
         "image": "https://static01.nyt.com/images/2026/12/06/multimedia/00bizsun-retiring-survive-02-gvzh/00bizsun-retiring-survive-02-gvzh-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Two British men freed after 18 years in Dubai prison",
-        "summary": "Ryan Cornelius and Charles Ridley completed their 10-year prison sentences in 2018, but UAE authorities extended their detention.",
-        "source": "BBC Business",
-        "publishedAt": "2026-12-06T11:04:08.000Z",
-        "date": "06 Dec, 22:04 AEDT",
-        "url": "https://www.bbc.co.uk/news/articles/c6x208vg39yvo?at_medium=RSS&at_campaign=rss",
-        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bfd2/live/38632200-f14e-11f1-9170-c12af563799c.jpg"
       },
       {
         "cat": "global",
@@ -4929,62 +5008,10 @@
         "title": "Wall Street’s Biggest Stock Markets Introduce Round-the-Clock Trading",
         "summary": "The New York Stock Exchange and the Nasdaq will enable investors to trade for 23 hours a day, five days a week, a momentous shift in how the venues work.",
         "source": "NYT Business",
-        "publishedAt": "2026-12-06T10:00:55.000Z",
+        "publishedAt": "2026-12-06T10:00:56.000Z",
         "date": "06 Dec, 21:00 AEDT",
         "url": "https://www.nytimes.com/2026/12/06/business/stock-market-iround-the-clock-trading.html",
         "image": "https://static01.nyt.com/images/2026/12/06/multimedia/06biz-overnight-trading-zhtp/06biz-overnight-trading-zhtp-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Jensen Huang's Senate grilling may be just a preview for what big tech has coming",
-        "summary": "Big Tech allied itself with Trump's Republicans. Soon, the Democrats will control Congress - and executives are rethinking",
-        "source": "BBC Business",
-        "publishedAt": "2026-12-06T01:04:36.000Z",
-        "date": "06 Dec, 12:04 AEDT",
-        "url": "https://www.bbc.co.uk/news/articles/cmlywz07290po?at_medium=RSS&at_campaign=rss",
-        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4d53/live/7eb12c50-f001-11f1-99b6-a35a62fa4264.jpg"
-      },
-      {
-        "cat": "politics",
-        "catLabel": "Policy & Trade",
-        "impact": "Watch",
-        "impactColor": "rose",
-        "title": "Do you need a back-up bank account? Why millions of people already have one",
-        "summary": "From putting money aside to making budgeting easier, there are plenty of reasons why people have more than one account.",
-        "source": "BBC Business",
-        "publishedAt": "2026-12-06T00:57:49.000Z",
-        "date": "06 Dec, 11:57 AEDT",
-        "url": "https://www.bbc.co.uk/news/articles/c6174zezjlvzo?at_medium=RSS&at_campaign=rss",
-        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/23c0/live/a4fd8d00-efe7-11f1-a094-5fdc692f3e33.jpg"
-      },
-      {
-        "cat": "politics",
-        "catLabel": "Policy & Trade",
-        "impact": "Watch",
-        "impactColor": "rose",
-        "title": "Corrections, objections, payment plans: How parents are managing ATO bill blitz",
-        "summary": "The government has urged the tax office to “act with compassion” for tens of thousands of people facing unexpected tax bills.",
-        "source": "SMH Business",
-        "publishedAt": "2026-12-05T22:55:36.000Z",
-        "date": "06 Dec, 09:55 AEDT",
-        "url": "https://www.smh.com.au/business/consumer-affairs/corrections-objections-payment-plans-how-parents-are-managing-ato-bill-blitz-20261206-p61ip3.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.51708984375%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_110/t_crop_custom/q_86%2Cf_auto/656477496933b90694b0cbd6f74f0b833d5969d28ad67c479df68bac5f45f29b"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Backlash begins as sacked staff take on KPMG",
-        "summary": "The embattled firm is facing action from former executives in Fair Work as well as legal action by some of its former top executives.",
-        "source": "SMH Business",
-        "publishedAt": "2026-12-05T22:47:00.000Z",
-        "date": "06 Dec, 09:47 AEDT",
-        "url": "https://www.smh.com.au/business/companies/backlash-begins-as-sacked-staff-take-on-kpmg-20261206-p61ivo.html?ref=rss&utm_medium=rss&utm_source=rss_business",
-        "image": "https://static.ffx.io/images/$zoom_0.2989%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Cf_auto/929b3382b0e5f3cdd8674863240d31b9681765f2"
       },
       {
         "cat": "rates",
@@ -5011,35 +5038,48 @@
         "date": "05 Dec, 09:49 AEDT",
         "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
         "image": "https://image.cnbcfm.com/api/v1/image/108563771-1796317997524-gettyimages-2308100083-kbd27735_baiphn4f.jpeg?v=1796408880&w=1920&h=1080"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Wall Street to launch all-night share trading",
-        "summary": "Round the clock trading will kick off this Sunday for five US stock exchanges, including the tech-heavy Nasdaq.",
-        "source": "BBC Business",
-        "publishedAt": "2026-12-04T13:26:00.000Z",
-        "date": "05 Dec, 24:26 AEDT",
-        "url": "https://www.bbc.co.uk/news/articles/c94gnlype6g8o?at_medium=RSS&at_campaign=rss",
-        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8123/live/5ebcbde0-efdb-11f1-a14b-41252eb5a417.jpg"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
-        "title": "Top Chinese golf courses shut abruptly in 'biggest scale' crackdown",
-        "summary": "Golf has long had a tenuous relationship with Beijing, which has sought to build international champions while restricting golf course development.",
-        "source": "CNBC Markets",
-        "publishedAt": "2026-12-04T05:17:33.000Z",
-        "date": "04 Dec, 16:17 AEDT",
-        "url": "https://www.cnbc.com/2026/12/04/china-golf-course-shutdown.html",
-        "image": "https://image.cnbcfm.com/api/v1/image/108560546-1796023052671-IMG_5148.jpg?v=1796095575&w=1920&h=1080"
       }
     ],
     "crypto": [
+      {
+        "cat": "reg",
+        "catLabel": "Regulation",
+        "impact": "Policy",
+        "impactColor": "rose",
+        "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
+        "summary": "Google, OpenAI and Anthropic have reportedly already paused certain cryptography research at the request of the US National Security Agency.",
+        "source": "Cointelegraph",
+        "publishedAt": "2026-12-07T00:57:00.000Z",
+        "date": "07 Dec, 11:57 AEDT",
+        "url": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M96Z1J3CV893ZSX8XSEYEYZW/hi-irs-crypto-broker-rules-explained-1.jpg"
+      },
+      {
+        "cat": "reg",
+        "catLabel": "Regulation",
+        "impact": "Policy",
+        "impactColor": "rose",
+        "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
+        "summary": "Cryptographers have however questioned the assumptions behind the Ethereum Foundation’s latest security warning.",
+        "source": "Cointelegraph",
+        "publishedAt": "2026-12-06T23:49:31.000Z",
+        "date": "07 Dec, 10:49 AEDT",
+        "url": "https://cointelegraph.com/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M96VXX2TNB9MNAN2GM37R951/hi-someone-drained-your-exchange-account-heres-the-emergency-playbook.jpg"
+      },
+      {
+        "cat": "reg",
+        "catLabel": "Regulation",
+        "impact": "Policy",
+        "impactColor": "rose",
+        "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
+        "summary": "The crypto industry is in the fight of its life as the race to PQAI begins. Some cryptographers and politicians believe AI may be uncovering attacks…",
+        "source": "Cointelegraph",
+        "publishedAt": "2026-12-06T23:18:18.000Z",
+        "date": "07 Dec, 10:18 AEDT",
+        "url": "https://cointelegraph.com/magazine/crypto-fights-back-did-ai-find-a-secret-nsa-backdoor-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M96K0GYCS8MRXPFTPDS193Y4/screenshot-2026-12-07-080840.jpg"
+      },
       {
         "cat": "reg",
         "catLabel": "Regulation",
@@ -5197,19 +5237,6 @@
         "image": "https://cdn.decrypt.co/wp-content/uploads/2026/12/amazon-ergo-decrypt-palette-gID_4-pID_6.png"
       },
       {
-        "cat": "reg",
-        "catLabel": "Regulation",
-        "impact": "Policy",
-        "impactColor": "rose",
-        "title": "France’s DeFi liability proposal could leave platforms paying",
-        "summary": "France’s proposed DeFi rules could make licensed crypto platforms liable for protocol failures, pushing European users towards less regulated access.",
-        "source": "Cointelegraph",
-        "publishedAt": "2026-12-06T14:00:00.000Z",
-        "date": "07 Dec, 01:00 AEDT",
-        "url": "https://cointelegraph.com/opinion/frances-defi-liability-proposal-could-leave-platforms-paying?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/11/01M8BN3HMD2ZCX1QFS6EHB64FF/hi-setting-court-precedent-for-mica-1.jpg"
-      },
-      {
         "cat": "btc",
         "catLabel": "Bitcoin",
         "impact": "BTC",
@@ -5221,32 +5248,6 @@
         "date": "06 Dec, 22:37 AEDT",
         "url": "https://decrypt.co/384652/ai-found-cryptography-weaknesses-not-an-immediate-threat-say-anthropic-and-openai",
         "image": "https://cdn.decrypt.co/wp-content/uploads/2025/05/AI-decrypt-style-03-gID_7.png"
-      },
-      {
-        "cat": "reg",
-        "catLabel": "Regulation",
-        "impact": "Policy",
-        "impactColor": "rose",
-        "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
-        "summary": "Regulations went into effect last December to address concerns about children’s health.",
-        "source": "Cointelegraph",
-        "publishedAt": "2026-12-06T10:40:00.000Z",
-        "date": "06 Dec, 21:40 AEDT",
-        "url": "https://cointelegraph.com/news/meta-has-cut-15m-teen-accounts-following-australia-social-media-ban-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M95F0MX1166SFQPZ12FXWFD1/judge-hammer-regulation-court-law-judgment-australia.jpg"
-      },
-      {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
-        "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
-        "summary": "The AI companies said mathematical weaknesses have always existed and backed faster transition to post-quantum cryptography.",
-        "source": "Cointelegraph",
-        "publishedAt": "2026-12-06T07:40:00.000Z",
-        "date": "06 Dec, 18:40 AEDT",
-        "url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M954KMKS9XK886C4016VPJN1/16codemonitor2.jpg"
       },
       {
         "cat": "btc",
@@ -5281,6 +5282,45 @@
         "catLabel": "AU Property",
         "impact": "Housing",
         "impactColor": "emerald",
+        "title": "Alderley Queenslander sells for $1.6m, defying Brisbane’s 20% auction slump",
+        "summary": "A nine-way bidding war pushed the home $300,000 over reserve during weekend property auctions.",
+        "source": "SMH Property",
+        "publishedAt": "2026-12-07T01:01:00.000Z",
+        "date": "07 Dec, 12:01 AEDT",
+        "url": "https://www.smh.com.au/property/news/alderley-queenslander-sells-for-1-6m-defying-brisbane-s-20-percent-auction-slump-20261207-p61kb8.html?ref=rss&utm_medium=rss&utm_source=rss_property",
+        "image": "https://static.ffx.io/images/$zoom_1.4708333333333332%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_306/t_crop_custom/q_86%2Cf_auto/d35d6f63220d5178990e2dbacb93f08805014cb8"
+      },
+      {
+        "cat": "housing",
+        "catLabel": "AU Property",
+        "impact": "Housing",
+        "impactColor": "emerald",
+        "title": "Inner west pad in ‘tightly held building’ fetches $876,000 at auction",
+        "summary": "Most of the interest came from first home buyers as Sydney’s auction market recorded some of its weakest results in six years.",
+        "source": "SMH Property",
+        "publishedAt": "2026-12-07T00:58:53.000Z",
+        "date": "07 Dec, 11:58 AEDT",
+        "url": "https://www.smh.com.au/property/news/inner-west-pad-in-tightly-held-building-fetches-876-000-at-auction-20261207-p61kb6.html?ref=rss&utm_medium=rss&utm_source=rss_property",
+        "image": "https://static.ffx.io/images/$zoom_0.654107473749228%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_55/t_crop_custom/q_86%2Cf_auto/cf2639ed911a7d582846a972c7560d92f63e3a7b"
+      },
+      {
+        "cat": "housing",
+        "catLabel": "AU Property",
+        "impact": "Housing",
+        "impactColor": "emerald",
+        "title": "Inner-west home touted as a $3m buy sells for $2.44m after auction",
+        "summary": "A family secured the Edwardian home at $10,000 below its reserve, but the selling agent said had it been listed in a better market, it could have fetched…",
+        "source": "SMH Property",
+        "publishedAt": "2026-12-07T00:49:00.000Z",
+        "date": "07 Dec, 11:49 AEDT",
+        "url": "https://www.smh.com.au/property/news/inner-west-home-touted-as-a-3m-buy-sells-for-2-44m-after-auction-20261207-p61kb7.html?ref=rss&utm_medium=rss&utm_source=rss_property",
+        "image": "https://static.ffx.io/images/$zoom_0.661875%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_0/t_crop_custom/q_86%2Cf_auto/c401af8a88edc02046577af38b1728a128fc6acc"
+      },
+      {
+        "cat": "housing",
+        "catLabel": "AU Property",
+        "impact": "Housing",
+        "impactColor": "emerald",
         "title": "Yarraville home with reserve under $1 million fails to sell at auction",
         "summary": "The cute-as-a-button Victorian property had been fully renovated, but buyers weren’t comfortable buying under the hammer.",
         "source": "SMH Property",
@@ -5301,45 +5341,6 @@
         "date": "06 Dec, 16:09 AEDT",
         "url": "https://www.smh.com.au/property/news/family-nabs-art-deco-double-bay-three-bedder-for-1-47m-20261206-p61k4f.html?ref=rss&utm_medium=rss&utm_source=rss_property",
         "image": "https://static.ffx.io/images/$zoom_0.6533%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_109/t_crop_custom/q_86%2Cf_auto/e2a1e3e7e503a67c316e2c0ecaeca387d359b881"
-      },
-      {
-        "cat": "housing",
-        "catLabel": "AU Property",
-        "impact": "Housing",
-        "impactColor": "emerald",
-        "title": "Meat king tipped to be the buyer of Michael Clarke’s Vaucluse home",
-        "summary": "The director of a family business is rumoured to have bought the $15 million-plus mansion that comes with a swanky lower-level entertainment zone.",
-        "source": "SMH Property",
-        "publishedAt": "2026-12-05T18:00:00.000Z",
-        "date": "06 Dec, 05:00 AEDT",
-        "url": "https://www.smh.com.au/property/news/meat-king-tipped-to-be-the-buyer-of-michael-clarke-s-vaucluse-home-20261206-p61icc.html?ref=rss&utm_medium=rss&utm_source=rss_property",
-        "image": "https://static.ffx.io/images/$zoom_0.654107473749228%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_55/t_crop_custom/q_86%2Cf_auto/900fb03215f77a77fdd8171fe87d1b118514d673"
-      },
-      {
-        "cat": "housing",
-        "catLabel": "AU Property",
-        "impact": "Housing",
-        "impactColor": "emerald",
-        "title": "First home buyer pays $980k for 39sqm inner-city terrace",
-        "summary": "The home’s footprint may be tiny, but the city is in walking distance, with a laneway garden and cafes nearby. It was what was missing that won the buyer…",
-        "source": "SMH Property",
-        "publishedAt": "2026-12-05T05:27:52.000Z",
-        "date": "05 Dec, 16:27 AEDT",
-        "url": "https://www.smh.com.au/property/news/north-shore-home-sells-for-more-than-3-2-million-after-50-bids-20261205-p61jn8.html?ref=rss&utm_medium=rss&utm_source=rss_property",
-        "image": "https://static.ffx.io/images/$zoom_1.765%2C$multiply_0.3720%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_55/t_crop_custom/q_86%2Cf_auto/c4667dec9fa4d31217c47a33bde43710fd911a4d05df08cd40d865bb434e8bc6"
-      },
-      {
-        "cat": "housing",
-        "catLabel": "AU Property",
-        "impact": "Housing",
-        "impactColor": "emerald",
-        "title": "Clifton Hill Edwardian sells for $85,000 less than reserve after auction",
-        "summary": "The three-bedroom weatherboard home passed in on a vendor bid, but negotiations sealed the deal within half an hour of the auction ending.",
-        "source": "SMH Property",
-        "publishedAt": "2026-12-05T02:36:10.000Z",
-        "date": "05 Dec, 13:36 AEDT",
-        "url": "https://www.smh.com.au/property/news/the-only-genuine-family-home-in-ripponlea-passed-in-on-1-9m-vendor-bid-20261205-p61jn7.html?ref=rss&utm_medium=rss&utm_source=rss_property",
-        "image": "https://static.ffx.io/images/$zoom_0.6619%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_109/t_crop_custom/q_86%2Cf_auto/41e137894928140c12043572ed14a3e6016cc259"
       },
       {
         "cat": "housing",
