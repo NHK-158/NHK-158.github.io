@@ -216,12 +216,12 @@
           NHK <span id="heroHubWord" class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">HUB</span>
         </h1>
         <p class="mt-2.5 text-xs sm:text-sm text-slate-400">
-          Your personal portal &amp; live weather centre — launch a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-amber-300">2</span>, <span class="font-mono text-rose-300">3</span>, <span class="font-mono text-violet-300">4</span>, <span class="font-mono text-emerald-300">5</span>).
+          Your personal portal &amp; live weather centre — launch a workspace below (or press <span class="font-mono text-cyan-300">1</span>, <span class="font-mono text-amber-300">2</span>, <span class="font-mono text-rose-300">3</span>, <span class="font-mono text-violet-300">4</span>).
         </p>
       </div>
 
-      <!-- 3 Dashboard Buttons -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="dashboardGrid">
+      <!-- 4 Dashboard Buttons -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" id="dashboardGrid">
         <!-- Button 1: Live News -->
         <a
           id="btn-pulse"
@@ -289,41 +289,6 @@
           <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-violet-300">
             <span>Launch Terminal</span>
             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300"></i>
-          </div>
-        </a>
-
-        <!-- Button 3: Daily Finance Log (Dave's Finance) -->
-        <a
-          id="btn-finance"
-          data-key="finance"
-          data-title="Daily Finance Log"
-          data-status="OPENING ENCRYPTED FINANCE VAULT..."
-          data-color="emerald"
-          href="https://nhk-158.github.io/daves-finance/"
-          class="launcher-btn launcher-emerald stagger-5 md:col-span-2 lg:col-span-1 rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[175px] sm:min-h-[195px] group cursor-pointer"
-        >
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
-                <i data-lucide="wallet" class="w-5 h-5"></i>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span class="last-badge hidden px-2 py-0.5 rounded-md text-[9px] font-mono uppercase bg-white/10 text-white border border-white/20">Last Used</span>
-                <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-                  05 • Encrypted Vault
-                </span>
-              </div>
-            </div>
-            <h2 class="mt-4 text-xl font-bold text-white group-hover:text-emerald-200 transition">
-              Daily Finance Log
-            </h2>
-            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Dave's Finance — personal cashflow, budget vs actuals, Afterpay tracking &amp; AES-256-GCM encrypted transaction records.
-            </p>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-emerald-300">
-            <span>Open Vault</span>
-            <i data-lucide="lock" class="w-4 h-4 group-hover:scale-110 transition"></i>
           </div>
         </a>
       </div>
@@ -540,7 +505,7 @@
 
   <!-- Minimal Footer -->
   <footer class="max-w-7xl w-full mx-auto pt-4 border-t border-slate-800/70 text-center text-[11px] font-mono text-slate-500">
-    NHK HUB • Unified Portal for Live News, European Football, UFC &amp; Boxing, MarketPulse Live, Daily Finance Log &amp; Live Weather
+    NHK HUB • Unified Portal for Live News, European Football, UFC &amp; Boxing, MarketPulse Live &amp; Live Weather
   </footer>
 
   <!-- Cyber Warp Transition Overlay -->
@@ -575,10 +540,6 @@
           <label for="inputMarketsUrl" class="block font-mono text-violet-300 mb-1">MarketPulse Live URL</label>
           <input id="inputMarketsUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-violet-400" />
         </div>
-        <div>
-          <label for="inputFinanceUrl" class="block font-mono text-emerald-300 mb-1">Daily Finance Log URL</label>
-          <input id="inputFinanceUrl" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-400" />
-        </div>
       </div>
       <div class="flex items-center justify-between gap-2 pt-2">
         <button id="resetLinksBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-300 hover:text-white">Reset</button>
@@ -593,8 +554,7 @@
     // =========================================================================
     const IS_GH_PAGES = window.location.hostname === 'nhk-158.github.io'; const PULSE_BASE = IS_GH_PAGES ? 'https://nhk-158.github.io/Nexus-pulse' : `${window.location.origin}/news`; const DEFAULT_LINKS = {
       pulse: `${PULSE_BASE}/`, football: `${PULSE_BASE}/?view=football`, combat: `${PULSE_BASE}/?view=combat`,
-      markets: `${window.location.origin}/marketpulse/`,
-      finance: `${window.location.origin}/daves-finance/`
+      markets: `${window.location.origin}/marketpulse/`
     };
 
     function loadLinks() {
@@ -608,10 +568,8 @@
     function applyLinks(links) {
       const p = document.getElementById('btn-pulse');       const fo = document.getElementById('btn-football');       const c = document.getElementById('btn-combat');
       const m = document.getElementById('btn-markets');
-      const f = document.getElementById('btn-finance');
       if (p) p.setAttribute('href', links.pulse);       if (fo) fo.setAttribute('href', links.football);       if (c) c.setAttribute('href', links.combat);
       if (m) m.setAttribute('href', links.markets);
-      if (f) f.setAttribute('href', links.finance);
     }
 
     function updateLastUsedUI() {
@@ -1450,12 +1408,11 @@
         });
       });
 
-      // Keyboard shortcuts: 1, 2, 3, 4, 5
+      // Keyboard shortcuts: 1, 2, 3, 4
       document.addEventListener('keydown', e => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
         if (e.key === '1') launchWithWarp(document.getElementById('btn-pulse'));
         if (e.key === '2') launchWithWarp(document.getElementById('btn-football'));         if (e.key === '3') launchWithWarp(document.getElementById('btn-combat'));         if (e.key === '4') launchWithWarp(document.getElementById('btn-markets'));
-        if (e.key === '5') launchWithWarp(document.getElementById('btn-finance'));
       });
 
       // Location switcher & pin/unpin
@@ -1553,9 +1510,8 @@
       const modal = document.getElementById('settingsModal');
       const inP = document.getElementById('inputPulseUrl');       const inFo = document.getElementById('inputFootballUrl');       const inC = document.getElementById('inputCombatUrl');
       const inM = document.getElementById('inputMarketsUrl');
-      const inF = document.getElementById('inputFinanceUrl');
       document.getElementById('openSettingsBtn').addEventListener('click', () => {
-        inP.value = links.pulse; inFo.value = links.football; inC.value = links.combat; inM.value = links.markets; inF.value = links.finance;
+        inP.value = links.pulse; inFo.value = links.football; inC.value = links.combat; inM.value = links.markets;
         modal.classList.remove('hidden');
       });
       document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.add('hidden'));
@@ -1563,8 +1519,7 @@
       document.getElementById('saveLinksBtn').addEventListener('click', () => {
         links = {
           pulse: inP.value.trim() || DEFAULT_LINKS.pulse,           football: inFo.value.trim() || DEFAULT_LINKS.football,           combat: inC.value.trim() || DEFAULT_LINKS.combat,
-          markets: inM.value.trim() || DEFAULT_LINKS.markets,
-          finance: inF.value.trim() || DEFAULT_LINKS.finance
+          markets: inM.value.trim() || DEFAULT_LINKS.markets
         };
         try { localStorage.setItem('nexus_command_links_v2', JSON.stringify(links)); } catch (e) {}
         applyLinks(links);
@@ -1574,7 +1529,7 @@
         links = { ...DEFAULT_LINKS };
         try { localStorage.removeItem('nexus_command_links_v2'); } catch (e) {}
         applyLinks(links);
-        inP.value = links.pulse; inFo.value = links.football; inC.value = links.combat; inM.value = links.markets; inF.value = links.finance;
+        inP.value = links.pulse; inFo.value = links.football; inC.value = links.combat; inM.value = links.markets;
       });
 
       const THEME_KEY = 'nhk_hub_theme_v1'; const THEME_META = { midnight: { label: 'Midnight', toast: 'Midnight Cyber', dot: 'linear-gradient(135deg,#06b6d4,#8b5cf6)', color: '#050814' }, executive: { label: 'Light', toast: 'Executive Light', dot: '#f8fafc', color: '#f8fafc' }, obsidian: { label: 'Obsidian', toast: 'Obsidian Gold', dot: 'linear-gradient(135deg,#13151c,#d4af37)', color: '#0b0c10' } }; function applyTheme(t, announce) { if (announce) { document.documentElement.classList.add('theme-transitioning'); clearTimeout(window._nhkThemeT); window._nhkThemeT = setTimeout(() => document.documentElement.classList.remove('theme-transitioning'), 320); } const theme = THEME_META[t] ? t : 'midnight'; document.documentElement.dataset.theme = theme; const metaEl = document.getElementById('themeColorMeta'); if (metaEl) metaEl.setAttribute('content', THEME_META[theme].color); const lbl = document.getElementById('themeToggleLabel'); if (lbl) lbl.textContent = THEME_META[theme].label; const dot = document.getElementById('themeSwatchDot'); if (dot) dot.style.background = THEME_META[theme].dot; document.querySelectorAll('.theme-option').forEach(opt => { const active = opt.dataset.themeChoice === theme; opt.classList.toggle('font-bold', active); const chk = opt.querySelector('.theme-check'); if (chk) chk.style.opacity = active ? '1' : '0'; }); try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} if (announce && typeof showToast === 'function') showToast('Theme: ' + THEME_META[theme].toast); } applyTheme(document.documentElement.dataset.theme || 'midnight', false); const themeBtn = document.getElementById('themeToggleBtn'); const themeMenu = document.getElementById('themeMenu'); if (themeBtn && themeMenu) { themeBtn.addEventListener('click', e => { e.stopPropagation(); const open = themeMenu.classList.toggle('hidden') === false; themeBtn.setAttribute('aria-expanded', String(open)); }); document.querySelectorAll('.theme-option').forEach(opt => { opt.addEventListener('click', () => { applyTheme(opt.dataset.themeChoice, true); themeMenu.classList.add('hidden'); themeBtn.setAttribute('aria-expanded', 'false'); }); }); document.addEventListener('click', e => { if (!themeMenu.classList.contains('hidden') && !e.target.closest('#themeSwitcherWrap')) { themeMenu.classList.add('hidden'); themeBtn.setAttribute('aria-expanded', 'false'); } }); document.addEventListener('keydown', e => { if (e.key === 'Escape' && !themeMenu.classList.contains('hidden')) { themeMenu.classList.add('hidden'); themeBtn.setAttribute('aria-expanded', 'false'); } }); } if ('serviceWorker' in navigator) {
