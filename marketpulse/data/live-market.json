@@ -1,6 +1,6 @@
 {
-  "updatedAtIso": "2026-12-19T07:32:17.462Z",
-  "updatedAtAedt": "19 Dec, 18:32 AEDT",
+  "updatedAtIso": "2026-12-19T13:53:55.180Z",
+  "updatedAtAedt": "20 Dec, 24:53 AEDT",
   "audPerUsd": 1.5385,
   "macro": {
     "sp500": {
@@ -4369,12 +4369,11 @@
         "symbol": "BTC",
         "name": "Bitcoin",
         "image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
-        "price": 47090,
-        "change24h": 5.18992,
-        "change7d": -0.9022,
-        "mcap": 947662259344,
+        "price": 47272,
+        "change24h": 7.54299,
+        "change7d": -1.0544,
+        "mcap": 951325883159,
         "sparkline": [
-          48350.34438289853,
           47740.45483004739,
           47973.04497020553,
           47677.586708901115,
@@ -4397,7 +4396,8 @@
           44789.54036708819,
           44276.09188833463,
           45745.55484432731,
-          46217.16850597744
+          46217.16850597744,
+          47029.54972923611
         ]
       },
       {
@@ -4405,12 +4405,11 @@
         "symbol": "ETH",
         "name": "Ethereum",
         "image": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
-        "price": 1564.97,
-        "change24h": 9.61489,
-        "change7d": 7.3479,
-        "mcap": 191423290823,
+        "price": 1562.29,
+        "change24h": 9.76687,
+        "change7d": 6.7034,
+        "mcap": 191094971877,
         "sparkline": [
-          1486.0544658082683,
           1472.3106482916771,
           1477.1327329434914,
           1474.8594546242593,
@@ -4433,7 +4432,8 @@
           1427.7627765634281,
           1430.2675675834103,
           1499.6524419421103,
-          1542.1267182456697
+          1542.1267182456697,
+          1564.7833540948125
         ]
       },
       {
@@ -4441,12 +4441,11 @@
         "symbol": "USDT",
         "name": "Tether",
         "image": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
-        "price": 0.99939,
-        "change24h": 0.05726,
-        "change7d": -0.0281,
-        "mcap": 170076052903,
+        "price": 0.999484,
+        "change24h": 0.05055,
+        "change7d": -0.0221,
+        "mcap": 170091920876,
         "sparkline": [
-          0.9996212132909352,
           0.9996542374338342,
           0.9994702014040149,
           0.9996197130267831,
@@ -4469,7 +4468,8 @@
           0.9987879441857817,
           0.9990536812016697,
           0.9991456968417072,
-          0.9992423134018757
+          0.9992423134018757,
+          0.9993408707477219
         ]
       },
       {
@@ -4477,12 +4477,11 @@
         "symbol": "USDC",
         "name": "USDC",
         "image": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
-        "price": 0.999709,
-        "change24h": 0.03056,
-        "change7d": -0.0162,
-        "mcap": 69272961160,
+        "price": 0.999742,
+        "change24h": 0.02372,
+        "change7d": -0.0096,
+        "mcap": 69391454380,
         "sparkline": [
-          0.9997867505990745,
           0.9998067860519328,
           0.9996887769695204,
           0.9997042924456444,
@@ -4505,7 +4504,8 @@
           0.9993829918594385,
           0.9995371048386956,
           0.9995477094201636,
-          0.9996561599131258
+          0.9996561599131258,
+          0.9997056818924303
         ]
       },
       {
@@ -4513,12 +4513,11 @@
         "symbol": "BNB",
         "name": "BNB",
         "image": "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
-        "price": 454.33,
-        "change24h": 5.22194,
-        "change7d": 1.3639,
-        "mcap": 59747516906,
+        "price": 454.86,
+        "change24h": 6.11104,
+        "change7d": 1.0978,
+        "mcap": 59817237240,
         "sparkline": [
-          455.66881228796007,
           450.3924913146944,
           450.3050121194506,
           450.24386903810216,
@@ -4541,7 +4540,8 @@
           430.9306067147109,
           432.3709785168988,
           443.48248527245335,
-          447.2285033336589
+          447.2285033336589,
+          454.0969247216746
         ]
       },
       {
@@ -4549,12 +4549,11 @@
         "symbol": "XRP",
         "name": "XRP",
         "image": "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
-        "price": 0.793039,
-        "change24h": 4.28882,
-        "change7d": 1.8464,
-        "mcap": 50553558520,
+        "price": 0.79399,
+        "change24h": 5.79499,
+        "change7d": 1.8625,
+        "mcap": 50614169293,
         "sparkline": [
-          0.7904748807380859,
           0.7826708516179207,
           0.7891252844978938,
           0.7879146158957591,
@@ -4577,7 +4576,8 @@
           0.7621509484475146,
           0.7566683992613621,
           0.7707667733111009,
-          0.7798147849866914
+          0.7798147849866914,
+          0.7936104440495855
         ]
       },
       {
@@ -4585,12 +4585,11 @@
         "symbol": "SOL",
         "name": "Solana",
         "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
-        "price": 60.14,
-        "change24h": 8.26178,
-        "change7d": 3.9874,
-        "mcap": 35827571228,
+        "price": 60.24,
+        "change24h": 10.07454,
+        "change7d": 3.8104,
+        "mcap": 35886027614,
         "sparkline": [
-          58.0053694238734,
           57.51255158043949,
           57.752199728174894,
           57.540527973877076,
@@ -4613,7 +4612,8 @@
           55.68862261412426,
           55.149898095534276,
           57.85001025869082,
-          59.03212210229841
+          59.03212210229841,
+          60.08105589188061
         ]
       },
       {
@@ -4622,11 +4622,10 @@
         "name": "Figure Heloc",
         "image": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
         "price": 1.024,
-        "change24h": 1.03957,
-        "change7d": -2.2171,
-        "mcap": 29167165355,
+        "change24h": 1.06016,
+        "change7d": -2.2228,
+        "mcap": 29168238203,
         "sparkline": [
-          1.0476295090857337,
           1.0475275674994646,
           1.0409747382539811,
           1.059851429314153,
@@ -4649,7 +4648,8 @@
           1.0137916652795609,
           1.0111249887860467,
           1.0293382582393547,
-          1.0334262077365168
+          1.0334262077365168,
+          1.0243992151830839
         ]
       },
       {
@@ -4657,12 +4657,11 @@
         "symbol": "TRX",
         "name": "TRON",
         "image": "https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311",
-        "price": 0.282269,
-        "change24h": 0.76048,
-        "change7d": 4.9429,
-        "mcap": 26841946501,
+        "price": 0.282863,
+        "change24h": 0.94878,
+        "change7d": 4.3246,
+        "mcap": 26898414583,
         "sparkline": [
-          0.27497453388932164,
           0.27526041029765563,
           0.276464266489201,
           0.27643033967369196,
@@ -4685,7 +4684,8 @@
           0.2799263940613447,
           0.280913187431242,
           0.28108261335728624,
-          0.2808769468730653
+          0.2808769468730653,
+          0.2823565537396111
         ]
       },
       {
@@ -4693,12 +4693,11 @@
         "symbol": "HYPE",
         "name": "Hyperliquid",
         "image": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
-        "price": 66.12,
-        "change24h": 3.60212,
-        "change7d": 10.1584,
-        "mcap": 15562508887,
+        "price": 66.02,
+        "change24h": 4.25097,
+        "change7d": 9.0512,
+        "mcap": 15538795258,
         "sparkline": [
-          61.85496409129171,
           61.01718670367999,
           61.48671559459677,
           61.30311703425679,
@@ -4721,7 +4720,8 @@
           63.75220957466399,
           64.60416919940339,
           65.36450093362993,
-          66.19463485177894
+          66.19463485177894,
+          66.02207094951078
         ]
       },
       {
@@ -4729,12 +4729,11 @@
         "symbol": "ZEC",
         "name": "Zcash",
         "image": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
-        "price": 683.65,
-        "change24h": 5.75872,
-        "change7d": -7.7775,
-        "mcap": 11690990452,
+        "price": 669.56,
+        "change24h": 5.41224,
+        "change7d": -9.821,
+        "mcap": 11449959987,
         "sparkline": [
-          729.5442175644911,
           720.023562678969,
           725.6620624011645,
           722.2979534592287,
@@ -4757,7 +4756,8 @@
           646.3224325387972,
           643.9266203412831,
           656.1074814766383,
-          685.2047564519127
+          685.2047564519127,
+          682.9786183002701
         ]
       },
       {
@@ -4765,12 +4765,11 @@
         "symbol": "LEO",
         "name": "LEO Token",
         "image": "https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607",
-        "price": 9.04,
-        "change24h": 0.70317,
-        "change7d": -3.2004,
-        "mcap": 8312973842,
+        "price": 8.88,
+        "change24h": -1.0138,
+        "change7d": -4.2662,
+        "mcap": 8171623073,
         "sparkline": [
-          9.635279158457694,
           9.680128532535893,
           9.64089857897994,
           9.753528826709845,
@@ -4793,19 +4792,85 @@
           8.974316631601134,
           8.979927589659638,
           8.99302679135856,
-          8.990761743512579
+          8.990761743512579,
+          9.000207423343557
         ]
       }
     ],
     "global": {
-      "totalMcapUsd": 1773038297188.6128,
-      "mcapChange24h": 1.51431813359264,
-      "btcDominance": 53.43069775605701,
-      "ethDominance": 10.793896675130444
+      "totalMcapUsd": 1773042017690.4612,
+      "mcapChange24h": 2.1385297869199174,
+      "btcDominance": 53.517296665755055,
+      "ethDominance": 10.741748979937153
     }
   },
   "news": {
     "financial": [
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Holiday Catalogs Don’t Have Prices. Why?",
+        "summary": "Retailers like Amazon and Target are printing QR codes rather than prices, making it difficult for shoppers to know whether they are getting a bargain.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-19T13:26:14.000Z",
+        "date": "20 Dec, 24:26 AEDT",
+        "url": "https://www.nytimes.com/2026/12/19/business/shopping-catalogs-prices-codes.html",
+        "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19Biz-Catalog-Prices-01-bpcq/19Biz-Catalog-Prices-01-bpcq-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "A Record El Niño Is Here, and It’s Disrupting Global Markets",
+        "summary": "The effects of the climate pattern will continue rippling through the economy well into the new year.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-19T13:00:05.000Z",
+        "date": "20 Dec, 24:00 AEDT",
+        "url": "https://www.nytimes.com/2026/12/19/business/dealbook/el-nino-economy-business.html",
+        "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19DB-Weather-jzvb/19DB-Weather-jzvb-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings",
+        "summary": "Screenings were selling out for the simultaneous release of two blockbusters, “Avengers: Doomsday” and “Dune: Part Three.”",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-19T10:02:02.000Z",
+        "date": "19 Dec, 21:02 AEDT",
+        "url": "https://www.nytimes.com/2026/12/19/style/avengers-doomsday-dune-part-three-double-feature.html",
+        "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19ST-DUNESDAY-01-tcmj/19ST-DUNESDAY-01-tcmj-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "How Chinese 3-D Printers Helped Propel a Utah Couple’s Toy Company",
+        "summary": "The figurines, called Wigglitz, were named collectible of the year. The company that makes them leads a long-awaited rise in low-cost 3-D print farms in…",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-19T10:01:35.000Z",
+        "date": "19 Dec, 21:01 AEDT",
+        "url": "https://www.nytimes.com/2026/12/19/business/toys-3-d-printers-wigglitz.html",
+        "image": ""
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "Victoria’s Secret Is Moving Forward by Looking Back. Are Shoppers Buying It?",
+        "summary": "Under Hillary Super, the lingerie brand is attempting a gymnastic feat: returning to its roots while disavowing them.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-19T10:00:11.000Z",
+        "date": "19 Dec, 21:00 AEDT",
+        "url": "https://www.nytimes.com/2026/12/19/business/victorias-secret-hillary-super-business-model.html",
+        "image": "https://static01.nyt.com/images/2026/12/20/multimedia/18bizsun-victorias-secret-lede-tfmg/18bizsun-victorias-secret-lede-tfmg-mediumSquareAt3X.jpg"
+      },
       {
         "cat": "ai",
         "catLabel": "AI & Tech",
@@ -4824,32 +4889,6 @@
         "catLabel": "AI & Tech",
         "impact": "Tech",
         "impactColor": "sky",
-        "title": "F.A.A. Officials Privately Push for A.I. to Take Over Some Air Traffic Duties",
-        "summary": "In a recent meeting with air traffic leaders, a senior F.A.A. official described an initiative to use human controllers only by “exception” in the…",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-19T03:21:01.000Z",
-        "date": "19 Dec, 14:21 AEDT",
-        "url": "https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html",
-        "image": "https://static01.nyt.com/images/2026/12/18/multimedia/18dc-faa-ai-lgpq/18dc-faa-ai-lgpq-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "politics",
-        "catLabel": "Policy & Trade",
-        "impact": "Watch",
-        "impactColor": "rose",
-        "title": "U.S. Adds Dozens of Companies to Trade Blacklist",
-        "summary": "The Trump administration, facing criticism for not policing A.I. exports, restricted 47 targets. They included companies related to Megaspeed, a firm…",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-18T23:48:00.000Z",
-        "date": "19 Dec, 10:48 AEDT",
-        "url": "https://www.nytimes.com/2026/12/18/business/economy/commerce-entity-list.html",
-        "image": "https://static01.nyt.com/images/2026/12/18/multimedia/18dc-entity-list-01-pzgk/18dc-entity-list-01-pzgk-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
         "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
         "summary": "Lawmakers questioned Commerce Secretary Howard Lutnick over U.S. chip export controls. President Donald Trump said Lutnick defended himself well.",
         "source": "CNBC Markets",
@@ -4857,19 +4896,6 @@
         "date": "19 Dec, 09:43 AEDT",
         "url": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
         "image": "https://image.cnbcfm.com/api/v1/image/108573189-1797517402833-gettyimages-2310358544-1r5_9380_akedogny.jpeg?v=1797632135&w=1920&h=1080"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
-        "title": "What to Know About ‘Dunesday,’ the Parallel Releases of ‘Dune’ and ‘Avengers’",
-        "summary": "The simultaneous release of two megawatt films, “Avengers: Doomsday” and “Dune: Part Three,” has rivaled the fever of “Barbenheimer” — and will likely…",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-18T20:36:27.000Z",
-        "date": "19 Dec, 07:36 AEDT",
-        "url": "https://www.nytimes.com/2026/12/18/movies/avengers-doomsday-dune-part-three-dunesday-release.html",
-        "image": ""
       },
       {
         "cat": "ai",
@@ -4885,19 +4911,6 @@
         "image": ""
       },
       {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Two Years After Brian Thompson’s Killing, UnitedHealthcare Remains a Target of Consumer Outrage",
-        "summary": "Rising health care costs and delays in coverage for medical care have kept a spotlight on the insurance conglomerate.",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-18T18:13:57.000Z",
-        "date": "19 Dec, 05:13 AEDT",
-        "url": "https://www.nytimes.com/2026/12/18/nyregion/unitedhealthcare-cost-mangione-thompson.html",
-        "image": "https://static01.nyt.com/images/2026/12/18/multimedia/18met-mangione-uhc-wqft/18met-mangione-uhc-wqft-mediumSquareAt3X.jpg"
-      },
-      {
         "cat": "rates",
         "catLabel": "Rates & Macro",
         "impact": "Macro",
@@ -4909,19 +4922,6 @@
         "date": "19 Dec, 05:00 AEDT",
         "url": "https://www.smh.com.au/business/markets/bitcoin-might-really-be-dead-this-time-20261219-p61l3k.html?ref=rss&utm_medium=rss&utm_source=rss_business",
         "image": "https://static.ffx.io/images/$zoom_0.5295%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_105/t_crop_custom/q_86%2Cf_auto/52754ac521a187cb8a271f479d3a3ea786fe8f1f"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Who Should Have Stopped Nvidia Chips From Reaching China?",
-        "summary": "At a heated Senate hearing, Commerce Secretary Howard Lutnick blamed other Trump administration officials and Nvidia for how advanced chips ended up in…",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-18T17:42:05.000Z",
-        "date": "19 Dec, 04:42 AEDT",
-        "url": "https://www.nytimes.com/video/business/100000011350267/who-should-have-stopped-nvidia-chips-from-reaching-china.html",
-        "image": ""
       },
       {
         "cat": "ai",
@@ -5043,6 +5043,19 @@
     ],
     "crypto": [
       {
+        "cat": "eth",
+        "catLabel": "ETH & DeFi",
+        "impact": "Alts",
+        "impactColor": "indigo",
+        "title": "Why Evernorth needed 20 million more XRP just to stand still",
+        "summary": "Anyone holding 100 shares of Evernorth when the company completed its public merger in October held an indirect claim on roughly 607 XRP inside its…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-19T08:30:39.000Z",
+        "date": "19 Dec, 19:30 AEDT",
+        "url": "https://cryptoslate.com/why-evernorth-needed-20-million-more-xrp-just-to-stand-still/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/evernorth-xrp-share-press.webp"
+      },
+      {
         "cat": "reg",
         "catLabel": "Regulation",
         "impact": "Policy",
@@ -5093,19 +5106,6 @@
         "date": "19 Dec, 10:40 AEDT",
         "url": "https://cryptoslate.com/bitcoin-users-may-need-custodians-to-prove-their-wallets-have-quantum-protection/",
         "image": "https://cryptoslate.com/wp-content/uploads/2026/12/bitcoin-archive-reserve-layer.webp"
-      },
-      {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
-        "title": "Block estimated suspected unemployment fraud accounted for 15.4% of its Bitcoin profits in one quarter",
-        "summary": "A Cash App employee estimated that suspect unemployment payments converted to Bitcoin for withdrawal accounted for 15.4% of Block’s Q2 2020 Bitcoin…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-18T22:30:12.000Z",
-        "date": "19 Dec, 09:30 AEDT",
-        "url": "https://cryptoslate.com/block-estimated-suspected-unemployment-fraud-accounted-for-15-4-of-its-bitcoin-profits-in-one-quarter/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/cash-app-audit-dossier.webp"
       },
       {
         "cat": "reg",
