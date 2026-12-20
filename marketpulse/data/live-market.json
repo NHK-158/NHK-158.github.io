@@ -1,6 +1,6 @@
 {
-  "updatedAtIso": "2026-12-20T05:56:19.406Z",
-  "updatedAtAedt": "20 Dec, 16:56 AEDT",
+  "updatedAtIso": "2026-12-20T11:50:18.766Z",
+  "updatedAtAedt": "20 Dec, 22:50 AEDT",
   "audPerUsd": 1.5385,
   "macro": {
     "sp500": {
@@ -4369,12 +4369,11 @@
         "symbol": "BTC",
         "name": "Bitcoin",
         "image": "https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?1696501400",
-        "price": 46400,
-        "change24h": -1.46899,
-        "change7d": -3.3077,
-        "mcap": 933562947877,
+        "price": 46493,
+        "change24h": -1.4549,
+        "change7d": -3.8314,
+        "mcap": 935635226263,
         "sparkline": [
-          47275.52509912682,
           46859.90975123656,
           46808.370790388,
           45258.996502287504,
@@ -4397,7 +4396,8 @@
           46878.389264870966,
           47123.2826903968,
           47151.354956699004,
-          47129.14071060918
+          47129.14071060918,
+          46367.423845670695
         ]
       },
       {
@@ -4405,12 +4405,11 @@
         "symbol": "ETH",
         "name": "Ethereum",
         "image": "https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?1696501628",
-        "price": 1544.39,
-        "change24h": -1.50351,
-        "change7d": 4.9659,
-        "mcap": 188861497863,
+        "price": 1551.13,
+        "change24h": -0.84392,
+        "change7d": 4.0544,
+        "mcap": 189734903045,
         "sparkline": [
-          1472.540112618193,
           1454.979508805453,
           1447.0229925167528,
           1373.5074901673331,
@@ -4433,7 +4432,8 @@
           1555.6411638799766,
           1567.942151260227,
           1561.4011319747885,
-          1561.1719371134095
+          1561.1719371134095,
+          1543.706975473619
         ]
       },
       {
@@ -4441,12 +4441,11 @@
         "symbol": "USDT",
         "name": "Tether",
         "image": "https://coin-images.coingecko.com/coins/images/325/large/Tether.png?1696501661",
-        "price": 0.999377,
-        "change24h": 0.01247,
-        "change7d": -0.0308,
-        "mcap": 170067034748,
+        "price": 0.999503,
+        "change24h": 0.01306,
+        "change7d": -0.0172,
+        "mcap": 170087970194,
         "sparkline": [
-          0.9994999781299222,
           0.999552748223705,
           0.9994882197057322,
           0.9993919428332018,
@@ -4469,7 +4468,8 @@
           0.9992153271372547,
           0.9993429189075864,
           0.9994145111146333,
-          0.9994351976267877
+          0.9994351976267877,
+          0.9993917466883758
         ]
       },
       {
@@ -4477,12 +4477,11 @@
         "symbol": "USDC",
         "name": "USDC",
         "image": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
-        "price": 0.999669,
-        "change24h": 0.00277,
-        "change7d": -0.0171,
-        "mcap": 69316147858,
+        "price": 0.99974,
+        "change24h": -0.00099,
+        "change7d": -0.0089,
+        "mcap": 69353141351,
         "sparkline": [
-          0.9996677053529442,
           0.999761641456937,
           0.9997552507380484,
           0.9997456487726075,
@@ -4505,7 +4504,8 @@
           0.999614123219696,
           0.999688037115702,
           0.9997253020165323,
-          0.9997036470363968
+          0.9997036470363968,
+          0.9996828991843273
         ]
       },
       {
@@ -4513,12 +4513,11 @@
         "symbol": "BNB",
         "name": "BNB",
         "image": "https://coin-images.coingecko.com/coins/images/825/large/bnb-icon2_2x.png?1696501970",
-        "price": 449.49,
-        "change24h": -0.89218,
-        "change7d": -0.8363,
-        "mcap": 59097751385,
+        "price": 451.38,
+        "change24h": -0.78763,
+        "change7d": -0.5548,
+        "mcap": 59360545939,
         "sparkline": [
-          445.1995582590243,
           444.58261088013234,
           444.61179045018724,
           431.8148457619764,
@@ -4541,7 +4540,8 @@
           452.25613546666176,
           456.083548089493,
           455.1186216184052,
-          454.05606360713847
+          454.05606360713847,
+          449.4994146835932
         ]
       },
       {
@@ -4549,12 +4549,11 @@
         "symbol": "XRP",
         "name": "XRP",
         "image": "https://coin-images.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png?1696501442",
-        "price": 0.780747,
-        "change24h": -1.56643,
-        "change7d": -0.1057,
-        "mcap": 49761313304,
+        "price": 0.783334,
+        "change24h": -1.9232,
+        "change7d": -0.6527,
+        "mcap": 49934891321,
         "sparkline": [
-          0.7847872171629711,
           0.7757238457097471,
           0.7662286926378221,
           0.7426166906250629,
@@ -4577,7 +4576,8 @@
           0.7906883267607405,
           0.7965960206348635,
           0.7969492564454731,
-          0.7936887958079539
+          0.7936887958079539,
+          0.781213099773821
         ]
       },
       {
@@ -4585,12 +4585,11 @@
         "symbol": "SOL",
         "name": "Solana",
         "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
-        "price": 59.23,
-        "change24h": -1.65791,
-        "change7d": 2.9579,
-        "mcap": 35291425373,
+        "price": 59.85,
+        "change24h": -0.67113,
+        "change7d": 2.8121,
+        "mcap": 35660475057,
         "sparkline": [
-          57.90396440694712,
           57.2666231265904,
           57.11231869261979,
           55.13217018687089,
@@ -4613,7 +4612,8 @@
           59.67229960994062,
           59.968590514983,
           60.17434031281603,
-          60.16758525588477
+          60.16758525588477,
+          59.24940572147955
         ]
       },
       {
@@ -4622,11 +4622,10 @@
         "name": "Figure Heloc",
         "image": "https://coin-images.coingecko.com/coins/images/68480/large/figure.png?1755863954",
         "price": 1.065,
-        "change24h": 3.14052,
-        "change7d": 0.5239,
-        "mcap": 30386938648,
+        "change24h": 4.00942,
+        "change7d": 0.0054,
+        "mcap": 30386997043,
         "sparkline": [
-          1.0560984056271123,
           1.0653981669833765,
           1.0383819508255598,
           1.057435455526045,
@@ -4657,12 +4656,11 @@
         "symbol": "TRX",
         "name": "TRON",
         "image": "https://coin-images.coingecko.com/coins/images/1094/large/photo_2026-04-13_09-59-16.png?1776048311",
-        "price": 0.282967,
-        "change24h": 0.296,
-        "change7d": 3.1787,
-        "mcap": 26909816181,
+        "price": 0.28121,
+        "change24h": -0.56637,
+        "change7d": 2.2286,
+        "mcap": 26741231002,
         "sparkline": [
-          0.2775086239695578,
           0.2775516781397274,
           0.27787980610675733,
           0.2776248556843582,
@@ -4685,7 +4683,8 @@
           0.2820313046271463,
           0.28271048464518345,
           0.28307909628857,
-          0.28319933361075944
+          0.28319933361075944,
+          0.28273132445274857
         ]
       },
       {
@@ -4693,12 +4692,11 @@
         "symbol": "HYPE",
         "name": "Hyperliquid",
         "image": "https://coin-images.coingecko.com/coins/images/50882/large/hyperliquid.jpg?1729431300",
-        "price": 65.8,
-        "change24h": -0.53168,
-        "change7d": 9.5251,
-        "mcap": 15484098739,
+        "price": 66.34,
+        "change24h": 0.08862,
+        "change7d": 8.2599,
+        "mcap": 15612344887,
         "sparkline": [
-          60.98857468724577,
           61.53392413742618,
           62.479014113444386,
           60.57754198321714,
@@ -4721,7 +4719,8 @@
           66.0248248206422,
           66.48521410780917,
           65.95651678420434,
-          66.38382464603934
+          66.38382464603934,
+          65.89920965553831
         ]
       },
       {
@@ -4729,12 +4728,11 @@
         "symbol": "ZEC",
         "name": "Zcash",
         "image": "https://coin-images.coingecko.com/coins/images/486/large/Brandmark-Yellow_%281%29.png?1785810558",
-        "price": 664.59,
-        "change24h": -3.51393,
-        "change7d": -8.1453,
-        "mcap": 11360487205,
+        "price": 671.08,
+        "change24h": -0.37931,
+        "change7d": -8.3055,
+        "mcap": 11475953606,
         "sparkline": [
-          714.7373431027526,
           715.0815732805538,
           689.6863814682334,
           632.7241636126489,
@@ -4757,7 +4755,8 @@
           679.2862817221169,
           677.1026221548831,
           665.6774249224268,
-          679.4258619515275
+          679.4258619515275,
+          660.1683549537311
         ]
       },
       {
@@ -4766,11 +4765,10 @@
         "name": "LEO Token",
         "image": "https://coin-images.coingecko.com/coins/images/8418/large/leo-token.png?1696508607",
         "price": 8.89,
-        "change24h": -1.24617,
-        "change7d": -7.3598,
-        "mcap": 8175386719,
+        "change24h": -0.91226,
+        "change7d": -7.6038,
+        "mcap": 8179536517,
         "sparkline": [
-          9.534572439830137,
           9.502625044911394,
           9.56220376611799,
           9.60646611600596,
@@ -4793,19 +4791,98 @@
           8.999280096746077,
           8.97464237649503,
           8.927103736721321,
-          8.895822870602464
+          8.895822870602464,
+          8.91706410735447
         ]
       }
     ],
     "global": {
-      "totalMcapUsd": 1752006572654.594,
-      "mcapChange24h": -3.6863244523530465,
-      "btcDominance": 53.211062301509905,
-      "ethDominance": 10.758111068719007
+      "totalMcapUsd": 1725886244590.6418,
+      "mcapChange24h": -5.524357034038434,
+      "btcDominance": 54.144642350282055,
+      "ethDominance": 10.980129382881762
     }
   },
   "news": {
     "financial": [
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "Do My Colleagues Want to Ruin My Health?",
+        "summary": "Plus: Surprise days off and a co-worker who throws herself a party.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-20T10:01:43.000Z",
+        "date": "20 Dec, 21:01 AEDT",
+        "url": "https://www.nytimes.com/2026/12/20/business/office-snacks-sugar-advice.html",
+        "image": "https://static01.nyt.com/images/2026/12/20/multimedia/20bizsun-workfriend-kcvl/20bizsun-workfriend-kcvl-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "After Food Stamp Cuts, Everyone Is Asking This Grocer for Help",
+        "summary": "As benefits shrank, Mario Berlanga covered for customers and employees who could no longer afford groceries. Now he’s falling behind too.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-20T10:01:38.000Z",
+        "date": "20 Dec, 21:01 AEDT",
+        "url": "https://www.nytimes.com/2026/12/20/us/food-stamp-cuts-grocer-nevada.html",
+        "image": "https://static01.nyt.com/images/2026/12/20/multimedia/00Marios-SNAP-14-SUB-tvkb/00Marios-SNAP-14-SUB-tvkb-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "Forced to Take Early Retirement, and Taking a Hit to Their Savings",
+        "summary": "Some people over 55 who lose their jobs can have difficulty finding a new role, and are sometimes forced to quit working. Their retirement savings can…",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-20T10:00:45.000Z",
+        "date": "20 Dec, 21:00 AEDT",
+        "url": "https://www.nytimes.com/2026/12/20/business/forced-retirement-laid-off.html",
+        "image": "https://static01.nyt.com/images/2026/12/20/multimedia/20bizsun-retiring-forced-out-01-mvtc/20bizsun-retiring-forced-out-01-mvtc-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "ai",
+        "catLabel": "AI & Tech",
+        "impact": "Tech",
+        "impactColor": "sky",
+        "title": "Venezuela Gave Trump the Control Over Oil He Has Long Coveted",
+        "summary": "President Trump’s highly unorthodox deal with a Venezuelan billionaire put him closer to his long-sought goal of exerting U.S. control over foreign oil.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-20T10:00:38.000Z",
+        "date": "20 Dec, 21:00 AEDT",
+        "url": "https://www.nytimes.com/2026/12/20/business/energy-environment/trump-veneuela-oil-betancourt.html",
+        "image": "https://static01.nyt.com/images/2026/12/17/multimedia/00biz-trump-oil--01-vmjg/00biz-trump-oil--01-vmjg-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "politics",
+        "catLabel": "Policy & Trade",
+        "impact": "Watch",
+        "impactColor": "rose",
+        "title": "Lost Grants, Changed Rules: Cancer Research Has Been Disrupted Under Trump",
+        "summary": "At a moment of major breakthroughs, the National Cancer Institute is caught in the Trump administration’s push to overhaul science funding.",
+        "source": "NYT Business",
+        "publishedAt": "2026-12-20T10:00:19.000Z",
+        "date": "20 Dec, 21:00 AEDT",
+        "url": "https://www.nytimes.com/2026/12/20/us/politics/cancer-research-trump.html",
+        "image": "https://static01.nyt.com/images/2026/10/29/multimedia/cancer-promo-fbhc/cancer-promo-fbhc-mediumSquareAt3X.jpg"
+      },
+      {
+        "cat": "global",
+        "catLabel": "Markets & Global",
+        "impact": "Live",
+        "impactColor": "emerald",
+        "title": "Iran bans sale of GTA 6 over violence and nudity",
+        "summary": "The country's gaming regulator says it also features \"unconventional relationships\" unsuitable for children.",
+        "source": "BBC Business",
+        "publishedAt": "2026-12-20T09:37:08.000Z",
+        "date": "20 Dec, 20:37 AEDT",
+        "url": "https://www.bbc.co.uk/news/articles/ckddd77d0769o?at_medium=RSS&at_campaign=rss",
+        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/eb19/live/fd3fb1c0-fc4c-11f1-83aa-1be806eb3ef7.jpg"
+      },
       {
         "cat": "global",
         "catLabel": "Markets & Global",
@@ -4820,30 +4897,17 @@
         "image": "https://static.ffx.io/images/$zoom_0.2735%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_110/t_crop_custom/q_86%2Cf_auto/dda59a3917ca789b9798a87db48d8b715b82110f"
       },
       {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
-        "title": "‘Avengers: Doomsday’ Heads for a Box Office Record Despite Poor Reviews",
-        "summary": "The Marvel movie was on pace to collect $380 million in North America. “Dune: Part Three” was headed for a blockbuster $80 million debut of its own.",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-19T21:38:35.000Z",
-        "date": "20 Dec, 08:38 AEDT",
-        "url": "https://www.nytimes.com/2026/12/19/business/media/avengers-doomsday-dune-part-three-box-office.html",
-        "image": "https://static01.nyt.com/images/2026/12/20/multimedia/20biz-avengers-dune-tphv/20biz-avengers-dune-tphv-mediumSquareAt3X.jpg"
-      },
-      {
         "cat": "ai",
         "catLabel": "AI & Tech",
         "impact": "Tech",
         "impactColor": "sky",
-        "title": "Holiday Catalogs Don’t Have Prices. Why?",
-        "summary": "Retailers like Amazon and Target are printing QR codes rather than prices, making it difficult for shoppers to know whether they are getting a bargain.",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-19T19:20:42.000Z",
-        "date": "20 Dec, 06:20 AEDT",
-        "url": "https://www.nytimes.com/2026/12/19/business/shopping-catalogs-prices-codes.html",
-        "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19Biz-Catalog-Prices-01-bpcq/19Biz-Catalog-Prices-01-bpcq-mediumSquareAt3X.jpg"
+        "title": "I asked an AI bot to make my phone calls. Here's what happened",
+        "summary": "AI bots are making phone calls on behalf of humans in their millions - but there's a warning.",
+        "source": "BBC Business",
+        "publishedAt": "2026-12-20T00:40:33.000Z",
+        "date": "20 Dec, 11:40 AEDT",
+        "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro?at_medium=RSS&at_campaign=rss",
+        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0a71/live/b9f56f30-faf4-11f1-80c4-a99833a66197.jpg"
       },
       {
         "cat": "ai",
@@ -4857,45 +4921,6 @@
         "date": "20 Dec, 05:00 AEDT",
         "url": "https://www.smh.com.au/business/companies/how-the-year-of-ai-pocalypse-ate-your-christmas-lunch-20261220-p61j82.html?ref=rss&utm_medium=rss&utm_source=rss_business",
         "image": "https://static.ffx.io/images/$zoom_0.51708984375%2C$multiply_0.7554%2C$ratio_1.777778%2C$width_1059%2C$x_0%2C$y_89/t_crop_custom/q_86%2Cf_auto/ae892b4e42f18863cf5f8b17c523e359dcfa7a59c39b1ea0e3e96226f4cdd7c7"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
-        "title": "A Record El Niño Is Here, and It’s Disrupting Global Markets",
-        "summary": "The effects of the climate pattern will continue rippling through the economy well into the new year.",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-19T13:00:05.000Z",
-        "date": "20 Dec, 24:00 AEDT",
-        "url": "https://www.nytimes.com/2026/12/19/business/dealbook/el-nino-economy-business.html",
-        "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19DB-Weather-jzvb/19DB-Weather-jzvb-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
-        "title": "‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings",
-        "summary": "Screenings were selling out for the simultaneous release of two blockbusters, “Avengers: Doomsday” and “Dune: Part Three.”",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-19T10:02:02.000Z",
-        "date": "19 Dec, 21:02 AEDT",
-        "url": "https://www.nytimes.com/2026/12/19/style/avengers-doomsday-dune-part-three-double-feature.html",
-        "image": "https://static01.nyt.com/images/2026/12/19/multimedia/19ST-DUNESDAY-01-tcmj/19ST-DUNESDAY-01-tcmj-mediumSquareAt3X.jpg"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "How Chinese 3-D Printers Helped Propel a Utah Couple’s Toy Company",
-        "summary": "The figurines, called Wigglitz, were named collectible of the year. The company that makes them leads a long-awaited rise in low-cost 3-D print farms in…",
-        "source": "NYT Business",
-        "publishedAt": "2026-12-19T10:01:35.000Z",
-        "date": "19 Dec, 21:01 AEDT",
-        "url": "https://www.nytimes.com/2026/12/19/business/toys-3-d-printers-wigglitz.html",
-        "image": ""
       },
       {
         "cat": "ai",
@@ -4967,19 +4992,6 @@
         "catLabel": "Markets & Global",
         "impact": "Live",
         "impactColor": "emerald",
-        "title": "We have never seen this many cyber-attacks. This is why they're happening",
-        "summary": "There has been an explosion in hacking in the last two months, hitting services and big brands alike.",
-        "source": "BBC Business",
-        "publishedAt": "2026-12-18T16:25:48.000Z",
-        "date": "19 Dec, 03:25 AEDT",
-        "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
-        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a3c7/live/4480ceb0-fa3c-11f1-9bf3-3358e77b22d3.jpg"
-      },
-      {
-        "cat": "global",
-        "catLabel": "Markets & Global",
-        "impact": "Live",
-        "impactColor": "emerald",
         "title": "Cartel of building firms overcharged for schools and hospitals, regulator says",
         "summary": "An illegal cartel in the construction industry rigged bids for public projects, the Competition and Markets Authority has found.",
         "source": "BBC Business",
@@ -5000,19 +5012,6 @@
         "date": "18 Dec, 21:28 AEDT",
         "url": "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o?at_medium=RSS&at_campaign=rss",
         "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d625/live/51af4ca0-faba-11f1-ae35-e9a3296410f4.jpg"
-      },
-      {
-        "cat": "ai",
-        "catLabel": "AI & Tech",
-        "impact": "Tech",
-        "impactColor": "sky",
-        "title": "Japan lifts interest rate again, ending the year with most hikes since 1989",
-        "summary": "The move is the third time the BoJ has lifted borrowing costs this year as it grapples with controlling inflation.",
-        "source": "BBC Business",
-        "publishedAt": "2026-12-18T08:12:12.000Z",
-        "date": "18 Dec, 19:12 AEDT",
-        "url": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
-        "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3981/live/a2b240c0-fa98-11f1-b982-b1a5039789b5.jpg"
       },
       {
         "cat": "rates",
@@ -5043,6 +5042,84 @@
     ],
     "crypto": [
       {
+        "cat": "etf",
+        "catLabel": "ETFs & Macro",
+        "impact": "Flows",
+        "impactColor": "sky",
+        "title": "BlackRock’s Bitcoin ETF drew $19 million. The other 11 had $6 million in net outflows",
+        "summary": "The group recorded a $12.6 million net inflow Friday, with BlackRock leading the four funds that posted net inflows. Read the full story on CryptoSlate…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-20T11:12:09.000Z",
+        "date": "20 Dec, 22:12 AEDT",
+        "url": "https://cryptoslate.com/blackrocks-bitcoin-etf-drew-19-million-the-other-11-had-6-million-in-net-outflows/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/bitcoin-etf-drained-reservoir.webp"
+      },
+      {
+        "cat": "eth",
+        "catLabel": "ETH & DeFi",
+        "impact": "Alts",
+        "impactColor": "indigo",
+        "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+        "summary": "Developers have scheduled two upgrades for the Hegótá fork next year",
+        "source": "Cointelegraph",
+        "publishedAt": "2026-12-20T09:05:00.000Z",
+        "date": "20 Dec, 20:05 AEDT",
+        "url": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MA9AYBHNMCQM2DNRH5R69MCS/gym-up-eth-1.jpg"
+      },
+      {
+        "cat": "btc",
+        "catLabel": "Bitcoin",
+        "impact": "BTC",
+        "impactColor": "amber",
+        "title": "Coinbase could withhold 24% of your Bitcoin sale even if you sell at a loss",
+        "summary": "Selling Bitcoin on Coinbase could become much more complicated for some Americans next year, even those who've used the exchange for years. Starting Jan.…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-20T08:30:31.000Z",
+        "date": "20 Dec, 19:30 AEDT",
+        "url": "https://cryptoslate.com/coinbase-could-block-your-first-bitcoin-sale-of-2027/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/coinbase-bitcoin-sale-turnstile.webp"
+      },
+      {
+        "cat": "btc",
+        "catLabel": "Bitcoin",
+        "impact": "BTC",
+        "impactColor": "amber",
+        "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+        "summary": "Investors 40 and above make up about 80 percent of crypto holdings in Korea.",
+        "source": "Cointelegraph",
+        "publishedAt": "2026-12-20T07:43:00.000Z",
+        "date": "20 Dec, 18:43 AEDT",
+        "url": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MA96CT5JH6P1DWGR5YGPN86Z/hi-why-south-korea-is-struggling-to-decide-who-can-issue-stablecoins-variant.jpg"
+      },
+      {
+        "cat": "btc",
+        "catLabel": "Bitcoin",
+        "impact": "BTC",
+        "impactColor": "amber",
+        "title": "AI cut the cost of converting a batch of images from $6.23 to 34 cents",
+        "summary": "TinkerBench shows how a specialist can lower the cost of converting images and why the savings depend on quality and volume. Read the full story on…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-20T07:30:16.000Z",
+        "date": "20 Dec, 18:30 AEDT",
+        "url": "https://cryptoslate.com/ai-cut-the-cost-of-converting-a-batch-of-images-from-6-23-to-34-cents/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/ai-apprentice-first-print.webp"
+      },
+      {
+        "cat": "reg",
+        "catLabel": "Regulation",
+        "impact": "Policy",
+        "impactColor": "rose",
+        "title": "Kraken plans 24/7 trading for private stock tokens. What if nobody bids?",
+        "summary": "Payward expects its first xPO sales in January, and holders who want out while a company stays private will have to rely on secondary buyers. Read the…",
+        "source": "CryptoSlate",
+        "publishedAt": "2026-12-20T06:30:00.000Z",
+        "date": "20 Dec, 17:30 AEDT",
+        "url": "https://cryptoslate.com/kraken-plans-24-7-trading-for-private-stock-tokens-what-if-nobody-bids/",
+        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/kraken-one-way-escalator.webp"
+      },
+      {
         "cat": "eth",
         "catLabel": "ETH & DeFi",
         "impact": "Alts",
@@ -5056,45 +5133,6 @@
         "image": "https://cryptoslate.com/wp-content/uploads/2026/12/stablecoin-reserve-specimen-drawers.webp"
       },
       {
-        "cat": "eth",
-        "catLabel": "ETH & DeFi",
-        "impact": "Alts",
-        "impactColor": "indigo",
-        "title": "How Solana lost market share even as its tokenized stock trading grew 28-fold",
-        "summary": "Solana led by holding addresses, while after-close Tesla and Nvidia quotes showed how the swap route varied by token and trade direction. Read the full…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-19T20:30:04.000Z",
-        "date": "20 Dec, 07:30 AEDT",
-        "url": "https://cryptoslate.com/how-solana-lost-market-share-even-as-its-tokenized-stock-trading-grew-28-fold/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/solana-trading-loading-platform.webp"
-      },
-      {
-        "cat": "etf",
-        "catLabel": "ETFs & Macro",
-        "impact": "Flows",
-        "impactColor": "sky",
-        "title": "Japan could allow Bitcoin ETFs and still leave them out of NISA’s growth allowance",
-        "summary": "The coalition’s Dec. 18 proposal would exclude covered crypto funds from NISA if Japan amends its investment-trust rules. Read the full story on…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-19T19:30:12.000Z",
-        "date": "20 Dec, 06:30 AEDT",
-        "url": "https://cryptoslate.com/japan-could-allow-bitcoin-etfs-and-still-leave-them-out-of-nisas-growth-allowance/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/japan-bitcoin-etf-passage.webp"
-      },
-      {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
-        "title": "Bitcoin options expire 16 hours apart this Christmas. When does your hedge end?",
-        "summary": "CME’s standard December futures and monthly options settle on Christmas Eve, 16 hours before Deribit’s inverse Bitcoin options expire. Read the full story…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-19T18:30:43.000Z",
-        "date": "20 Dec, 05:30 AEDT",
-        "url": "https://cryptoslate.com/bitcoin-options-expire-16-hours-apart-this-christmas-when-does-your-hedge-end/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/bitcoin-christmas-expiry-cover.webp"
-      },
-      {
         "cat": "btc",
         "catLabel": "Bitcoin",
         "impact": "BTC",
@@ -5106,19 +5144,6 @@
         "date": "20 Dec, 05:30 AEDT",
         "url": "https://bitcoinmagazine.com/videos/americas-energy-bottleneck-is-forcing-a-race-for-the-arctic",
         "image": "https://img.youtube.com/vi/2zOgSpP1Bfg/hqdefault.jpg"
-      },
-      {
-        "cat": "etf",
-        "catLabel": "ETFs & Macro",
-        "impact": "Flows",
-        "impactColor": "sky",
-        "title": "Trump-linked USD1 holders had no claim on a potential $108 million in annual reserve income",
-        "summary": "Nearly $2.8 billion backing Donald Trump's USD1 stablecoin was invested in a single Fidelity money market fund at the end of October. At the prevailing…",
-        "source": "CryptoSlate",
-        "publishedAt": "2026-12-19T17:30:06.000Z",
-        "date": "20 Dec, 04:30 AEDT",
-        "url": "https://cryptoslate.com/trump-stablecoin-reserve-interest/",
-        "image": "https://cryptoslate.com/wp-content/uploads/2026/12/usd1-holder-yield-access.webp"
       },
       {
         "cat": "etf",
@@ -5203,19 +5228,6 @@
         "catLabel": "Bitcoin",
         "impact": "BTC",
         "impactColor": "amber",
-        "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
-        "summary": "The rules could drive up electricity costs for large power users, despite opposition from the Trump family-backed mining company American Bitcoin.",
-        "source": "Cointelegraph",
-        "publishedAt": "2026-12-18T21:09:22.000Z",
-        "date": "19 Dec, 08:09 AEDT",
-        "url": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/11/01M7JEWHRV64CGR31PRV4XXWS7/hi-the-power-in-energy-and-how-new-technologies-can-shift-bitcoin-ai.jpg"
-      },
-      {
-        "cat": "btc",
-        "catLabel": "Bitcoin",
-        "impact": "BTC",
-        "impactColor": "amber",
         "title": "Marty Bent: The Real Endgame Behind the AI and Quantum Panic",
         "summary": "▶ Bitcoin Magazine Marty Bent: The Real Endgame Behind the AI and Quantum Panic TFTC founder Marty Bent argues frontier AI labs and the government have a…",
         "source": "Bitcoin Magazine",
@@ -5223,19 +5235,6 @@
         "date": "19 Dec, 08:00 AEDT",
         "url": "https://bitcoinmagazine.com/videos/marty-bent-the-real-endgame-behind-the-ai-and-quantum-panic",
         "image": "https://img.youtube.com/vi/192E5RG-slE/hqdefault.jpg"
-      },
-      {
-        "cat": "reg",
-        "catLabel": "Regulation",
-        "impact": "Policy",
-        "impactColor": "rose",
-        "title": "French Parliament passes 2027 budget without stablecoin swap tax",
-        "summary": "A separate bill would tax gains on swaps into certain stablecoins and require wallet reporting if self-custodied holdings exceed 50,000 euros.",
-        "source": "Cointelegraph",
-        "publishedAt": "2026-12-18T20:49:01.000Z",
-        "date": "19 Dec, 07:49 AEDT",
-        "url": "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "image": "https://s3-images.ctmedia.io/media/article-covers/2026/10/01M4FT35RCS7WXQT4HAHHT14GK/regulations-france-crypto.jpg"
       },
       {
         "cat": "btc",
